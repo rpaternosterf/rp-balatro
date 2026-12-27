@@ -30,10 +30,15 @@ No necesitas instalar nada. Es un único archivo:
 ## 🛠️ Detalles técnicos
 - HTML + CSS + JavaScript puro, sin dependencias ni build.
 - Audio sintetizado con la Web Audio API (sin archivos de sonido externos).
-- 38 Jokers originales con efectos variados (por carta, por mano, cartas retenidas,
-  al descartar, crecimiento permanente, aleatorios…).
-- 23 cartas de consumo: planetas (suben niveles de mano) y tarots que mejoran o
+- 40 Jokers originales con efectos variados (por carta, por mano, cartas retenidas,
+  al descartar, crecimiento permanente, aleatorios, sinergias con ediciones/sellos…).
+- Cartas de consumo: planetas (suben niveles de mano) y tarots que mejoran o
   **transforman** tus cartas (subir valor, cambiar de palo, duplicar, destruir).
-- Mejoras de carta (Oro, Acero, Cristal) y 4 efectos de ciega jefe.
+- **Cartas Espectrales** (8): añaden ediciones y sellos a tus cartas, o crean cartas nuevas.
+- **Ediciones** (Foil, Holográfico, Policromático) para cartas y Jokers.
+- **Sellos** de carta: Rojo (se puntúa 2 veces), Dorado (+$3) y Azul (+40 fichas si lo retienes).
+- Mejoras de carta (Oro, Acero, Cristal).
+- **Vales** en la tienda: mejoras permanentes (+tamaño de mano, +manos, +descartes, interés…).
+- **9 efectos de ciega jefe** distintos.
 
 ¡Disfruta!

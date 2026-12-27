@@ -124,6 +124,15 @@
     width:16px; height:16px; display:flex; align-items:center; justify-content:center;
   }
   .card .enh { position:absolute; bottom:4px; right:4px; font-size:10px; }
+  .card .editbadge { position:absolute; top:3px; left:3px; font-size:11px; }
+  .card.ed-foil { box-shadow:0 5px 12px rgba(0,0,0,.45), 0 0 0 2px #7fb3ff inset; }
+  .card.ed-holo { box-shadow:0 5px 12px rgba(0,0,0,.45), 0 0 0 2px #ff7fe0 inset; }
+  .card.ed-poly { box-shadow:0 5px 12px rgba(0,0,0,.45), 0 0 10px 2px rgba(179,136,255,.7); animation:polyglow 2s linear infinite; }
+  @keyframes polyglow { 0%{box-shadow:0 5px 12px rgba(0,0,0,.45),0 0 10px 2px rgba(255,120,120,.7);} 33%{box-shadow:0 5px 12px rgba(0,0,0,.45),0 0 10px 2px rgba(120,255,160,.7);} 66%{box-shadow:0 5px 12px rgba(0,0,0,.45),0 0 10px 2px rgba(120,160,255,.7);} 100%{box-shadow:0 5px 12px rgba(0,0,0,.45),0 0 10px 2px rgba(255,120,120,.7);} }
+  .joker.ed-foil { border-color:#7fb3ff !important; }
+  .joker.ed-holo { border-color:#ff7fe0 !important; }
+  .joker.ed-poly { border-color:transparent !important; box-shadow:0 4px 10px rgba(0,0,0,.4), 0 0 10px 2px rgba(179,136,255,.7); }
+  .joker .edtag { position:absolute; top:-6px; left:-6px; font-size:11px; }
   .card.played { animation:pop .3s ease; }
   @keyframes pop { 0%{transform:scale(.6);} 60%{transform:scale(1.12);} 100%{transform:scale(1);} }
 
@@ -311,6 +320,8 @@
     <div id="shopitems"></div>
     <div class="sectitle" style="color:var(--muted); font-size:12px; margin:6px 0;">SOBRES</div>
     <div id="shopPacks" class="shopitems" style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:16px;"></div>
+    <div class="sectitle" style="color:var(--muted); font-size:12px; margin:6px 0;">VALES (mejoras permanentes)</div>
+    <div id="shopVouchers" style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:16px;"></div>
     <div style="display:flex; gap:12px; justify-content:center;">
       <button class="mini" id="rerollBtn" style="padding:12px 20px; font-size:14px;">Reroll ($<span id="rerollCost">5</span>)</button>
       <button class="bigbtn" id="nextRoundBtn">Siguiente ciega →</button>
@@ -617,6 +628,14 @@ const JOKER_POOL = [
   { id:'mecenas',   name:'Mecenas', art:'🎩', price:6, rarity:'poco común',
     desc:'Gana $6 extra al superar una Ciega Jefe.',
     onBlindWin:(st)=>{ if(st.blindType==='boss') st.money+=6; } },
+
+  /* --- sinergia con ediciones y sellos --- */
+  { id:'reflejo',   name:'Reflejo', art:'🪩', price:7, rarity:'raro',
+    desc:'×1.25 Mult por cada carta Policromática que puntúas.',
+    onScored:(ctx)=>{ if(ctx.card.edition==='poly') ctx.xMult(1.25); } },
+  { id:'anticuario',name:'Anticuario', art:'🏺', price:6, rarity:'poco común',
+    desc:'+40 Fichas por cada carta con sello que puntúas.',
+    onScored:(ctx)=>{ if(ctx.card.seal) ctx.addChips(40); } },
 ];
 
 /* ---------------- Consumibles (planetas / tarots originales) ---------------- */
@@ -677,6 +696,55 @@ const ENH_INFO = {
   cristal:{ sym:'🔵', scored:(ctx)=>ctx.addMult(4) },
 };
 
+/* ---------------- Ediciones (cartas y Jokers) ---------------- */
+const EDITIONS = {
+  foil: { sym:'📘', name:'Foil', desc:'+50 Fichas', apply:(ctx)=>ctx.addChips(50) },
+  holo: { sym:'✨', name:'Holográfico', desc:'+10 Mult', apply:(ctx)=>ctx.addMult(10) },
+  poly: { sym:'🌈', name:'Policromático', desc:'×1.5 Mult', apply:(ctx)=>ctx.xMult(1.5) },
+};
+/* ---------------- Sellos ---------------- */
+const SEAL_INFO = {
+  rojo:   { color:'#ff5d73', name:'Sello Rojo', desc:'Esta carta se puntúa 2 veces.' },
+  dorado: { color:'#ffd166', name:'Sello Dorado', desc:'Gana $3 cuando esta carta puntúa.' },
+  azul:   { color:'#4ea8de', name:'Sello Azul', desc:'+40 Fichas si retienes esta carta al puntuar.' },
+};
+
+/* ---------------- Cartas Espectrales (consumibles potentes) ---------------- */
+const SPECTRAL_POOL = [
+  { id:'sp_aura', kind:'espectral', name:'Aura', art:'🌈', price:4,
+    desc:'Añade edición Policromática (×1.5 Mult) a 1 carta seleccionada.', edition:'poly', max:1, needSel:true },
+  { id:'sp_foil', kind:'espectral', name:'Destello', art:'📘', price:4,
+    desc:'Añade edición Foil (+50 Fichas) a 1 carta seleccionada.', edition:'foil', max:1, needSel:true },
+  { id:'sp_holo', kind:'espectral', name:'Espejismo', art:'✨', price:4,
+    desc:'Añade edición Holográfica (+10 Mult) a 1 carta seleccionada.', edition:'holo', max:1, needSel:true },
+  { id:'sp_rojo', kind:'espectral', name:'Médium', art:'🩸', price:4,
+    desc:'Añade un Sello Rojo (se puntúa 2 veces) a 1 carta seleccionada.', seal:'rojo', max:1, needSel:true },
+  { id:'sp_dorado', kind:'espectral', name:'Talismán', art:'🔱', price:4,
+    desc:'Añade un Sello Dorado (+$3 al puntuar) a 1 carta seleccionada.', seal:'dorado', max:1, needSel:true },
+  { id:'sp_azul', kind:'espectral', name:'Clarividencia', art:'🫧', price:4,
+    desc:'Añade un Sello Azul (+40 Fichas si retienes) a 1 carta seleccionada.', seal:'azul', max:1, needSel:true },
+  { id:'sp_fantasma', kind:'espectral', name:'Fantasma', art:'👻', price:5,
+    desc:'Añade un As Policromático aleatorio a tu mazo.', special:'fantasma' },
+  { id:'sp_eclipse', kind:'espectral', name:'Eclipse Total', art:'🌚', price:6,
+    desc:'Convierte hasta 3 cartas seleccionadas en Cristal (+4 Mult).', enh:'cristal', max:3, needSel:true },
+];
+
+/* ---------------- Vales (mejoras permanentes de la tienda) ---------------- */
+const VOUCHER_POOL = [
+  { id:'v_lupa', name:'Lupa', art:'🔍', price:10,
+    desc:'+1 al tamaño de mano (robas 1 carta más cada ronda).', apply:(st)=>{ st.handSize++; } },
+  { id:'v_cafe', name:'Cafetera', art:'☕', price:10,
+    desc:'+1 mano por ronda.', apply:(st)=>{ st.handsBase++; } },
+  { id:'v_cuerno', name:'Cuerno de Abundancia', art:'🌽', price:10,
+    desc:'+1 descarte por ronda.', apply:(st)=>{ st.discardsBase++; } },
+  { id:'v_tel', name:'Telescopio', art:'🔭', price:8,
+    desc:'Los rerolls cuestan $2 menos (mín $1).', apply:(st)=>{ st.rerollDiscount=(st.rerollDiscount||0)+2; } },
+  { id:'v_banco', name:'Bono del Banco', art:'🏦', price:10,
+    desc:'El interés al final de ronda sube a $10.', apply:(st)=>{ st.interestCap=10; } },
+  { id:'v_mercader', name:'Mercader', art:'🛒', price:10,
+    desc:'La tienda muestra 1 Joker/consumible extra.', apply:(st)=>{ st.shopSlots=(st.shopSlots||3)+1; } },
+];
+
 /* ---------------- Estado del juego ---------------- */
 let S;
 function newGame(){
@@ -694,7 +762,10 @@ function newGame(){
     selected:new Set(),
     handSize:8,
     handTypesThisRound:[],
-    shop:{items:[], packs:[], rerollCost:5},
+    shop:{items:[], packs:[], vouchers:[], rerollCost:5},
+    vouchersOwned:[],
+    rerollDiscount:0, interestCap:5, shopSlots:3,
+    weakSuit:null,
     busy:false,
   };
   for(const h of HAND_ORDER) S.handLevels[h]=1;
@@ -749,11 +820,34 @@ function cardEl(card, where){
     e.textContent = ENH_INFO[card.enh]?.sym || '';
     el.appendChild(e);
   }
+  if(card.edition){
+    el.classList.add('ed-'+card.edition);
+    const ed=document.createElement('div'); ed.className='editbadge';
+    ed.textContent = EDITIONS[card.edition]?.sym || '';
+    el.appendChild(ed);
+  }
+  if(card.seal && SEAL_INFO[card.seal]){
+    const s=document.createElement('div'); s.className='seal';
+    s.style.background = SEAL_INFO[card.seal].color;
+    el.appendChild(s);
+  }
   if(where==='hand'){
     if(S.selected.has(card.uid)) el.classList.add('sel');
     el.addEventListener('click', ()=>toggleSelect(card.uid));
+    el.addEventListener('mousemove', e=>{ if(card.enh||card.edition||card.seal) showTip(e, cardTitle(card), cardDesc(card), ''); });
+    el.addEventListener('mouseleave', hideTip);
   }
   return el;
+}
+function cardTitle(card){
+  return card.rank.label + ' de ' + card.suit.name;
+}
+function cardDesc(card){
+  const parts=[];
+  if(card.enh) parts.push('Mejora: '+card.enh);
+  if(card.edition) parts.push(EDITIONS[card.edition].name+' ('+EDITIONS[card.edition].desc+')');
+  if(card.seal) parts.push(SEAL_INFO[card.seal].name+': '+SEAL_INFO[card.seal].desc);
+  return parts.join(' · ') || '—';
 }
 
 function renderHand(){
@@ -765,9 +859,11 @@ function renderJokers(){
   const box = $('jokerSlots'); box.innerHTML='';
   S.jokers.forEach((j,i)=>{
     const el = document.createElement('div');
-    el.className='joker';
-    el.innerHTML = `<div class="jname">${j.name}</div><div class="jart">${j.art}</div><div class="jsell" title="Vender">$</div>`;
-    el.addEventListener('mousemove', e=>showTip(e, j.name, tipDesc(j), `Vender por $${sellPrice(j)}`));
+    el.className='joker'+(j.edition?' ed-'+j.edition:'');
+    const edtag = j.edition ? `<div class="edtag">${EDITIONS[j.edition].sym}</div>` : '';
+    el.innerHTML = `${edtag}<div class="jname">${j.name}</div><div class="jart">${j.art}</div><div class="jsell" title="Vender">$</div>`;
+    const edDesc = j.edition ? ' · '+EDITIONS[j.edition].name+' ('+EDITIONS[j.edition].desc+')' : '';
+    el.addEventListener('mousemove', e=>showTip(e, j.name, tipDesc(j)+edDesc, `Vender por $${sellPrice(j)}`));
     el.addEventListener('mouseleave', hideTip);
     el.querySelector('.jsell').addEventListener('click', (e)=>{ e.stopPropagation(); sellJoker(i); });
     box.appendChild(el);
@@ -782,7 +878,7 @@ function renderConsumables(){
   const box = $('consSlots'); box.innerHTML='';
   S.consumables.forEach((c,i)=>{
     const el = document.createElement('div');
-    el.className='joker'; el.style.borderColor = c.kind==='planeta' ? 'var(--blue)' : 'var(--gold)';
+    el.className='joker'; el.style.borderColor = c.kind==='planeta' ? 'var(--blue)' : c.kind==='espectral' ? 'var(--purple)' : 'var(--gold)';
     el.innerHTML = `<div class="jname">${c.name}</div><div class="jart">${c.art}</div><div class="jsell" title="Vender">$</div>`;
     el.addEventListener('mousemove', e=>showTip(e, c.name, c.desc, 'Click para usar · botón $ vende'));
     el.addEventListener('mouseleave', hideTip);
@@ -881,6 +977,8 @@ function startRound(){
   // boss effects que modifican manos/descartes
   if(S.bossEffect==='menos_mano') S.hands=Math.max(1,S.handsBase-1);
   if(S.bossEffect==='menos_descarte') S.discards=Math.max(0,S.discardsBase-2);
+  if(S.bossEffect==='una_mano') S.hands=1;
+  if(S.bossEffect==='sin_descartes') S.discards=0;
   // reconstruir mazo de robo desde el mazo completo + mejoras aplicadas
   S.drawPile = shuffle(S.deck.map(c=>c)); // referencia a cartas (con enh persistente)
   S.hand=[]; S.discardPile=[];
@@ -928,36 +1026,49 @@ async function playHand(){
     xMult:(n)=>{ mult*=n; },
   };
 
-  // 1) cartas puntuadas: chips por valor + mejoras + jokers onScored
-  for(let i=0;i<ev.scoring.length;i++){
-    const card = ev.scoring[i];
+  // 1) cartas puntuadas. Cada carta puede re-puntuar (Sello Rojo = 2 veces).
+  const scoreOneCard = (card, i) => {
     let baseChips = card.rank.chips;
     // efectos de ciega jefe que anulan fichas base
     if(S.bossEffect==='corazones_debiles' && card.suit.id==='H') baseChips=0;
     if(S.bossEffect==='figuras_debiles' && [11,12,13].includes(card.rank.id)) baseChips=0;
+    if(S.bossEffect==='palo_debil' && card.suit.id===S.weakSuit) baseChips=0;
+    if(S.bossEffect==='bajas_debiles' && card.rank.id>=2 && card.rank.id<=8) baseChips=0;
     chips += baseChips + (card.bonusChips||0);
     popScore(findPlayedEl(els,playedCards,card), '+'+baseChips, 'var(--chip)');
     Sound.score(i);
     // mejora de la carta
     if(card.enh && ENH_INFO[card.enh]) ENH_INFO[card.enh].scored({...ctxBase, card});
+    // edición de la carta
+    if(card.edition && EDITIONS[card.edition]) EDITIONS[card.edition].apply({...ctxBase, card});
+    // sello dorado: dinero
+    if(card.seal==='dorado'){ S.money+=3; Sound.money(); }
     // jokers por carta
     for(const j of S.jokers) if(j.onScored) j.onScored({...ctxBase, card, joker:j});
-    await sleep(120);
+  };
+  for(let i=0;i<ev.scoring.length;i++){
+    const card = ev.scoring[i];
+    const times = card.seal==='rojo' ? 2 : 1; // Sello Rojo re-dispara
+    for(let t=0;t<times;t++){
+      scoreOneCard(card, i);
+      if(t<times-1){ popScore(findPlayedEl(els,playedCards,card), '↻', 'var(--red)'); }
+      await sleep(120);
+    }
   }
 
-  // 2) cartas retenidas en la mano (jokers onHeld)
+  // 2) cartas retenidas en la mano: sello azul + jokers onHeld
   for(const card of S.hand){
+    if(card.seal==='azul') chips += 40;
     for(const j of S.jokers) if(j.onHeld) j.onHeld({...ctxBase, card, joker:j});
   }
 
-  // 3) jokers onHand (orden de izquierda a derecha)
+  // 3) jokers onHand (orden izquierda->derecha). La edición del Joker se aplica tras su efecto.
   for(const j of S.jokers){
-    if(j.onHand){
-      const before={chips,mult};
-      j.onHand({...ctxBase, joker:j});
-      if(mult!==before.mult) Sound.mult();
-      if(chips!==before.chips) Sound.chip();
-    }
+    const before={chips,mult};
+    if(j.onHand) j.onHand({...ctxBase, joker:j});
+    if(j.edition && EDITIONS[j.edition]) EDITIONS[j.edition].apply({...ctxBase, joker:j});
+    if(mult!==before.mult) Sound.mult();
+    if(chips!==before.chips) Sound.chip();
   }
   $('chipBox').textContent = Math.floor(chips);
   $('multBox').textContent = +mult.toFixed(2);
@@ -1025,7 +1136,7 @@ function winRound(){
   // recompensa: base por tipo de ciega + $1 por mano restante + interés + jokers
   const blindReward = S.blindType==='small'?3 : S.blindType==='big'?4 : 5;
   const handsReward = S.hands; // $1 por mano no usada
-  let interestCap = 5;
+  let interestCap = S.interestCap || 5;
   for(const j of S.jokers) if(j.passiveInterestCap) interestCap=Math.max(interestCap,j.passiveInterestCap);
   const interest = Math.min(interestCap, Math.floor(S.money/5));
   // cartas de oro
@@ -1058,28 +1169,44 @@ function loseGame(){
 /* ---------------- Tienda ---------------- */
 function openShop(){
   hide('winOverlay');
+  S.shop.rerollCost=5; // el coste de reroll se reinicia cada tienda
   rollShop();
   $('shopMoney').textContent='$'+S.money;
   show('shopOverlay');
 }
 function ownedJokerIds(){ return new Set(S.jokers.map(j=>j.id)); }
+const CONS_ALL = () => CONSUMABLE_POOL.concat(SPECTRAL_POOL);
 function rollShop(){
-  // 2 jokers + 1 consumible aleatorios; 2 sobres
   const owned=ownedJokerIds();
   const avail = JOKER_POOL.filter(j=>!owned.has(j.id));
   shuffle(avail);
   const items=[];
-  const jk = avail.slice(0,2);
-  for(const j of jk) items.push({type:'joker', data:j, price:j.price});
-  // un consumible
-  const cons = CONSUMABLE_POOL[Math.floor(Math.random()*CONSUMABLE_POOL.length)];
+  // nº de huecos de Joker depende del vale Mercader (shopSlots)
+  const jokerCount = Math.max(1, (S.shopSlots||3) - 1);
+  for(const j of avail.slice(0,jokerCount)){
+    let edition=null, price=j.price;
+    const r=Math.random();
+    if(r<0.05){ edition='poly'; price+=4; }
+    else if(r<0.12){ edition='holo'; price+=3; }
+    else if(r<0.20){ edition='foil'; price+=2; }
+    items.push({type:'joker', data:j, price, edition});
+  }
+  // un consumible (tarot/planeta/espectral)
+  const pool=CONS_ALL();
+  const cons = pool[Math.floor(Math.random()*pool.length)];
   items.push({type:'consumable', data:cons, price:cons.price});
   S.shop.items=items;
-  // sobres
-  S.shop.packs=[
+  // sobres (incluye espectral ocasional)
+  const packs=[
     {type:'pack', kind:'joker', name:'Sobre de Jokers', art:'🎁', price:4, count:3, pick:1},
     {type:'pack', kind:'celestial', name:'Sobre Celestial', art:'🌌', price:4, count:3, pick:1},
   ];
+  if(Math.random()<0.5) packs.push({type:'pack', kind:'espectral', name:'Sobre Espectral', art:'🔮', price:5, count:3, pick:1});
+  S.shop.packs=packs;
+  // un vale no comprado (si quedan)
+  const ownedV=new Set(S.vouchersOwned);
+  const vAvail=VOUCHER_POOL.filter(v=>!ownedV.has(v.id)); shuffle(vAvail);
+  S.shop.vouchers = vAvail.length ? [vAvail[0]] : [];
   renderShop();
 }
 function renderShop(){
@@ -1088,13 +1215,16 @@ function renderShop(){
     if(!it) { return; }
     const d=it.data;
     const el=document.createElement('div'); el.className='shopcard';
-    const tag = it.type==='joker'? (d.rarity||'') : (d.kind||'');
-    el.innerHTML=`<div class="shopbig">${d.art}</div>
+    let tag = it.type==='joker'? (d.rarity||'') : (d.kind||'');
+    if(it.edition) tag = EDITIONS[it.edition].name;
+    const edMark = it.edition ? ` ${EDITIONS[it.edition].sym}` : '';
+    el.innerHTML=`<div class="shopbig">${d.art}${edMark}</div>
       <div style="font-weight:800; font-size:12px; margin-top:4px;">${d.name}</div>
-      <div style="font-size:9px; color:var(--muted); text-transform:uppercase;">${tag}</div>
+      <div style="font-size:9px; color:${it.edition?'var(--purple)':'var(--muted)'}; text-transform:uppercase;">${tag}</div>
       <div class="price">$${it.price}</div>
       <button class="buybtn" ${S.money<it.price?'disabled':''}>Comprar</button>`;
-    el.addEventListener('mousemove',e=>showTip(e,d.name, it.type==='joker'?tipDesc(d):d.desc, ''));
+    const edDesc = it.edition ? ' · '+EDITIONS[it.edition].name+' ('+EDITIONS[it.edition].desc+')' : '';
+    el.addEventListener('mousemove',e=>showTip(e,d.name, (it.type==='joker'?tipDesc(d):d.desc)+edDesc, ''));
     el.addEventListener('mouseleave',hideTip);
     el.querySelector('.buybtn').addEventListener('click',()=>buyShopItem(i));
     box.appendChild(el);
@@ -1111,9 +1241,38 @@ function renderShop(){
     el.querySelector('.buybtn').addEventListener('click',()=>buyPack(i));
     pbox.appendChild(el);
   });
-  $('rerollCost').textContent=S.shop.rerollCost;
-  $('rerollBtn').disabled = S.money<S.shop.rerollCost;
+  // vales
+  const vbox=$('shopVouchers'); vbox.innerHTML='';
+  if(!S.shop.vouchers || !S.shop.vouchers.length){
+    vbox.innerHTML='<div style="color:var(--muted); font-size:12px;">Ya tienes todos los vales.</div>';
+  } else {
+    S.shop.vouchers.forEach((v,i)=>{
+      if(!v) return;
+      const el=document.createElement('div'); el.className='shopcard'; el.style.borderColor='var(--gold)';
+      el.innerHTML=`<div class="shopbig">${v.art}</div>
+        <div style="font-weight:800; font-size:12px; margin-top:4px;">${v.name}</div>
+        <div style="font-size:9px; color:var(--muted);">VALE</div>
+        <div class="price">$${v.price}</div>
+        <button class="buybtn" ${S.money<v.price?'disabled':''}>Comprar</button>`;
+      el.addEventListener('mousemove',e=>showTip(e,v.name,v.desc,'Mejora permanente'));
+      el.addEventListener('mouseleave',hideTip);
+      el.querySelector('.buybtn').addEventListener('click',()=>buyVoucher(i));
+      vbox.appendChild(el);
+    });
+  }
+  const rc = rerollPrice();
+  $('rerollCost').textContent=rc;
+  $('rerollBtn').disabled = S.money<rc;
   $('shopMoney').textContent='$'+S.money;
+}
+function rerollPrice(){ return Math.max(1, S.shop.rerollCost - (S.rerollDiscount||0)); }
+function buyVoucher(i){
+  const v=S.shop.vouchers[i]; if(!v) return;
+  if(S.money<v.price){ toast('Sin dinero suficiente'); return; }
+  S.money-=v.price; v.apply(S); S.vouchersOwned.push(v.id);
+  S.shop.vouchers[i]=null; Sound.buy();
+  toast(v.name+' activado');
+  renderShop(); render();
 }
 function buyShopItem(i){
   const it=S.shop.items[i]; if(!it) return;
@@ -1121,7 +1280,9 @@ function buyShopItem(i){
   if(it.type==='joker'){
     if(S.jokers.length>=5){ toast('Máx. 5 Jokers'); return; }
     S.money-=it.price;
-    S.jokers.push(instantiateJoker(it.data));
+    const jk=instantiateJoker(it.data);
+    if(it.edition) jk.edition=it.edition;
+    S.jokers.push(jk);
   } else {
     if(S.consumables.length>=2){ toast('Máx. 2 consumibles'); return; }
     S.money-=it.price;
@@ -1147,8 +1308,9 @@ function sellJoker(i){
 }
 function sellPrice(j){ return Math.max(1, Math.floor((j.price||2)/2)); }
 $('rerollBtn')?.addEventListener('click',()=>{
-  if(S.money<S.shop.rerollCost) return;
-  S.money-=S.shop.rerollCost; S.shop.rerollCost+=1; Sound.buy(); rollShop();
+  const rc=rerollPrice();
+  if(S.money<rc) return;
+  S.money-=rc; S.shop.rerollCost+=1; Sound.buy(); rollShop();
 });
 
 /* ---------------- Sobres ---------------- */
@@ -1160,6 +1322,10 @@ function openPack(p){
     const avail=JOKER_POOL.filter(j=>!owned.has(j.id)); shuffle(avail);
     opts=avail.slice(0,p.count).map(d=>({type:'joker',data:d}));
     $('packTitle').textContent='Sobre de Jokers';
+  } else if(p.kind==='espectral'){
+    const sp=SPECTRAL_POOL.slice(); shuffle(sp);
+    opts=sp.slice(0,p.count).map(d=>({type:'consumable',data:d}));
+    $('packTitle').textContent='Sobre Espectral';
   } else {
     const planets=CONSUMABLE_POOL.filter(c=>c.kind==='planeta'); shuffle(planets);
     opts=planets.slice(0,p.count).map(d=>({type:'consumable',data:d}));
@@ -1205,9 +1371,17 @@ function useConsumable(i){
     Sound.buy(); toast(`${c.hand} subió a Nv.${S.handLevels[c.hand]}`);
     S.consumables.splice(i,1); render(); return;
   }
-  if(c.kind==='tarot'){
+  if(c.kind==='tarot' || c.kind==='espectral'){
     if(c.instant){ c.instant(S); Sound.money(); S.consumables.splice(i,1); render(); return; }
-    // tarots que actúan sobre cartas seleccionadas de la mano
+    // efectos especiales (p.ej. Fantasma crea una carta)
+    if(c.special==='fantasma'){
+      const suit = SUITS[Math.floor(Math.random()*SUITS.length)];
+      const nc = makeCard(RANKS[RANKS.length-1], suit); nc.edition='poly';
+      S.deck.push(nc); if(S.drawPile) S.drawPile.unshift(nc);
+      Sound.buy(); toast('As Policromático añadido al mazo');
+      S.consumables.splice(i,1); render(); return;
+    }
+    // efectos que actúan sobre cartas seleccionadas de la mano
     if(c.needSel){
       const sel=selectedCards();
       if(sel.length===0){ toast('Selecciona cartas en tu mano primero'); return; }
@@ -1216,12 +1390,16 @@ function useConsumable(i){
       for(let k=0;k<n;k++){
         const card=sel[k];
         if(c.enh){ card.enh=c.enh; }
+        if(c.edition){ card.edition=c.edition; }
+        if(c.seal){ card.seal=c.seal; }
         if(c.rankUp){ rankUpCard(card); }
         if(c.setSuit){ setSuitCard(card, c.setSuit); }
         if(c.duplicate){ duplicateCard(card); }
         if(c.destroy){ destroyCard(card); }
       }
       if(c.enh) msg=`${n} carta(s) mejorada(s)`;
+      else if(c.edition) msg=`${n} carta(s) con edición ${EDITIONS[c.edition].name}`;
+      else if(c.seal) msg=`${n} carta(s) con ${SEAL_INFO[c.seal].name}`;
       else if(c.rankUp) msg=`${n} carta(s) +1 de valor`;
       else if(c.setSuit) msg=`${n} carta(s) cambiada(s) de palo`;
       else if(c.duplicate) msg='Carta duplicada en el mazo';
@@ -1243,7 +1421,8 @@ function rankUpCard(card){
 }
 function setSuitCard(card, suitId){ card.suit = SUITS.find(s=>s.id===suitId); }
 function duplicateCard(card){
-  const nc = makeCard(card.rank, card.suit); nc.enh = card.enh;
+  const nc = makeCard(card.rank, card.suit);
+  nc.enh = card.enh; nc.edition = card.edition; nc.seal = card.seal;
   S.deck.push(nc);
   if(S.drawPile) S.drawPile.unshift(nc); // disponible también esta ronda
 }
@@ -1259,6 +1438,11 @@ const BOSS_EFFECTS = [
   {id:'menos_descarte', name:'La Muralla', art:'🧱', desc:'Empiezas con 2 descartes menos.'},
   {id:'corazones_debiles', name:'El Eclipse', art:'🌑', desc:'Las cartas de Corazones no dan fichas base.'},
   {id:'figuras_debiles', name:'El Juicio', art:'⚖️', desc:'Las figuras (J,Q,K) no dan fichas base.'},
+  {id:'una_mano', name:'El Reloj', art:'⏰', desc:'Solo tienes 1 mano para toda la ciega.'},
+  {id:'sin_descartes', name:'El Cepo', art:'🪤', desc:'No tienes descartes esta ciega.'},
+  {id:'palo_debil', name:'La Ventisca', art:'🌨️', desc:'Un palo al azar no da fichas base.'},
+  {id:'bajas_debiles', name:'El Abismo', art:'🕳️', desc:'Las cartas del 2 al 8 no dan fichas base.'},
+  {id:'objetivo_alto', name:'El Muro', art:'🧊', desc:'Objetivo ×1.5 adicional.', targetMult:1.5},
 ];
 function showBlindSelect(){
   // Determina qué ciega toca. Secuencia: pequeña -> grande -> jefe por ante.
@@ -1271,9 +1455,11 @@ function showBlindSelect(){
   else {
     const eff=BOSS_EFFECTS[Math.floor(Math.random()*BOSS_EFFECTS.length)];
     S._pendingBoss=eff.id;
+    S._pendingTargetMult=eff.targetMult||1;
     opt={type:'boss',name:'Ciega Jefe: '+eff.name,reward:5,desc:eff.desc,art:eff.art,canSkip:false};
   }
-  const target=targetFor(S.ante, opt.type);
+  let target=targetFor(S.ante, opt.type);
+  if(opt.type==='boss') target=Math.round(target*(S._pendingTargetMult||1));
   const el=document.createElement('div');
   el.className='blindopt'+(opt.type==='boss'?' boss':'');
   el.innerHTML=`<div style="font-size:30px">${opt.art}</div>
@@ -1292,6 +1478,12 @@ function showBlindSelect(){
 function beginBlind(opt,target){
   S.blindType=opt.type; S.blindName=opt.name; S.target=target;
   S.bossEffect = opt.type==='boss' ? S._pendingBoss : null;
+  S.weakSuit = null;
+  if(S.bossEffect==='palo_debil'){
+    const s=SUITS[Math.floor(Math.random()*SUITS.length)];
+    S.weakSuit=s.id;
+    S.blindName=opt.name+' ('+s.name+')';
+  }
   hide('blindOverlay');
   if(opt.type==='boss') Sound.boss();
   startRound();
