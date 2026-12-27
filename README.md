@@ -30,7 +30,10 @@ No necesitas instalar nada. Es un único archivo:
 ## 🛠️ Detalles técnicos
 - HTML + CSS + JavaScript puro, sin dependencias ni build.
 - Audio sintetizado con la Web Audio API (sin archivos de sonido externos).
-- 22 Jokers originales, consumibles (planetas y tarots), mejoras de carta (Oro, Acero, Cristal)
-  y 4 efectos de ciega jefe.
+- 38 Jokers originales con efectos variados (por carta, por mano, cartas retenidas,
+  al descartar, crecimiento permanente, aleatorios…).
+- 23 cartas de consumo: planetas (suben niveles de mano) y tarots que mejoran o
+  **transforman** tus cartas (subir valor, cambiar de palo, duplicar, destruir).
+- Mejoras de carta (Oro, Acero, Cristal) y 4 efectos de ciega jefe.
 
 ¡Disfruta!

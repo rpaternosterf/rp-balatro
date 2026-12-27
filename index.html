@@ -559,6 +559,64 @@ const JOKER_POOL = [
   { id:'banquero',  name:'Banquero', art:'🏦', price:7, rarity:'poco común',
     desc:'×1.5 Mult si tienes $30 o más.',
     onHand:(ctx)=>{ if(ctx.state.money>=30) ctx.xMult(1.5); } },
+
+  /* --- cartas puntuadas por valor --- */
+  { id:'impar',     name:'El Impar', art:'🎲', price:5, rarity:'común',
+    desc:'Cada carta impar (A,3,5,7,9) puntuada da +25 Fichas.',
+    onScored:(ctx)=>{ if([14,3,5,7,9].includes(ctx.card.rank.id)) ctx.addChips(25); } },
+  { id:'par',       name:'El Par', art:'🎯', price:5, rarity:'común',
+    desc:'Cada carta par (2,4,6,8,10) puntuada da +4 Mult.',
+    onScored:(ctx)=>{ if([2,4,6,8,10].includes(ctx.card.rank.id)) ctx.addMult(4); } },
+  { id:'fibonacci', name:'Fibonacci', art:'🐚', price:9, rarity:'raro',
+    desc:'Cada A, 2, 3, 5 u 8 puntuada da +6 Mult.',
+    onScored:(ctx)=>{ if([14,2,3,5,8].includes(ctx.card.rank.id)) ctx.addMult(6); } },
+  { id:'moneda',    name:'Moneda de la Suerte', art:'🍀', price:6, rarity:'poco común',
+    desc:'Gana $1 cada vez que puntúas un As.',
+    onScored:(ctx)=>{ if(ctx.card.rank.id===14) ctx.state.money+=1; } },
+
+  /* --- efectos de mano --- */
+  { id:'guante',    name:'Guante de Boxeo', art:'🥊', price:5, rarity:'común',
+    desc:'+15 Fichas por cada carta jugada que NO puntúa.',
+    onHand:(ctx)=>{ ctx.addChips((ctx.playedCount - ctx.scoring.length)*15); } },
+  { id:'bufon',     name:'Bufón', art:'🃏', price:4, rarity:'común',
+    desc:'+1 Mult por cada carta que retienes en la mano al puntuar.',
+    onHand:(ctx)=>{ ctx.addMult(ctx.handRemaining); } },
+  { id:'cuco',      name:'Reloj de Cuco', art:'🐦', price:4, rarity:'común',
+    desc:'+40 Fichas y +4 Mult en la primera mano de cada ronda.',
+    onHand:(ctx)=>{ if(ctx.state.handTypesThisRound.length===0){ ctx.addChips(40); ctx.addMult(4);} } },
+  { id:'coleccio',  name:'El Coleccionista', art:'🗃️', price:7, rarity:'poco común',
+    desc:'+3 Mult por cada valor distinto entre las cartas puntuadas.',
+    onHand:(ctx)=>{ const r=new Set(ctx.scoring.map(c=>c.rank.id)); ctx.addMult(r.size*3); } },
+  { id:'parasito',  name:'Parásito', art:'🦠', price:8, rarity:'raro',
+    desc:'Si tu mano jugada es Carta Alta, +100 Fichas y +12 Mult.',
+    onHand:(ctx)=>{ if(ctx.handType==='Carta Alta'){ ctx.addChips(100); ctx.addMult(12);} } },
+  { id:'arlequin',  name:'Arlequín', art:'🎭', price:7, rarity:'poco común',
+    desc:'×1.5 Mult si tienes 3 o más Jokers.',
+    onHand:(ctx)=>{ if(ctx.state.jokers.length>=3) ctx.xMult(1.5); } },
+  { id:'rayo',      name:'Rayo', art:'⚡', price:8, rarity:'raro',
+    desc:'×Mult +0.2 por cada mano que te quede esta ronda (incluida esta).',
+    onHand:(ctx)=>{ ctx.xMult(1 + ctx.state.hands*0.2); } },
+  { id:'dado',      name:'Dado Cargado', art:'🎰', price:6, rarity:'poco común',
+    desc:'25% de probabilidad de +40 Mult al jugar una mano.',
+    onHand:(ctx)=>{ if(Math.random()<0.25) ctx.addMult(40); } },
+
+  /* --- cartas retenidas en mano --- */
+  { id:'faro',      name:'Faro', art:'🗼', price:6, rarity:'poco común',
+    desc:'Cada figura (J,Q,K) que retienes en la mano da +15 Fichas al puntuar.',
+    onHeld:(ctx)=>{ if([11,12,13].includes(ctx.card.rank.id)) ctx.addChips(15); } },
+  { id:'acerero',   name:'Alma de Acero', art:'⚙️', price:7, rarity:'raro',
+    desc:'Cada carta de Acero que retienes en la mano da ×1.2 Mult.',
+    onHeld:(ctx)=>{ if(ctx.card.enh==='acero') ctx.xMult(1.2); } },
+
+  /* --- al descartar / al ganar --- */
+  { id:'cuervo',    name:'Cuervo Carroñero', art:'🐦‍⬛', price:6, rarity:'poco común',
+    desc:'Gana +0.2 Mult permanente cada vez que descartas una carta.', xtra:0,
+    onDiscard:(ctx)=>{ ctx.joker.xtra=(ctx.joker.xtra||0)+0.2; },
+    onHand:(ctx)=>{ ctx.addMult(ctx.joker.xtra||0); },
+    dynDesc:(j)=>`Actualmente +${(j.xtra||0).toFixed(1)} Mult.` },
+  { id:'mecenas',   name:'Mecenas', art:'🎩', price:6, rarity:'poco común',
+    desc:'Gana $6 extra al superar una Ciega Jefe.',
+    onBlindWin:(st)=>{ if(st.blindType==='boss') st.money+=6; } },
 ];
 
 /* ---------------- Consumibles (planetas / tarots originales) ---------------- */
@@ -578,15 +636,40 @@ const CONSUMABLE_POOL = [
     desc:'Sube el nivel de Full.' },
   { id:'pl_poker', kind:'planeta', name:'Orbe de Póker', art:'🪐', price:4, hand:'Póker',
     desc:'Sube el nivel de Póker.' },
+  { id:'pl_repoker', kind:'planeta', name:'Orbe de Repóker', art:'🌍', price:4, hand:'Repóker',
+    desc:'Sube el nivel de Repóker.' },
+  { id:'pl_ecolor', kind:'planeta', name:'Orbe de Escalera de Color', art:'🌍', price:4, hand:'Escalera de Color',
+    desc:'Sube el nivel de Escalera de Color.' },
+  { id:'pl_alta', kind:'planeta', name:'Orbe de Carta Alta', art:'🌑', price:3, hand:'Carta Alta',
+    desc:'Sube el nivel de Carta Alta.' },
+  { id:'pl_real', kind:'planeta', name:'Orbe de Escalera Real', art:'☀️', price:5, hand:'Escalera Real',
+    desc:'Sube el nivel de Escalera Real.' },
+
   // Tarots originales: mejoran cartas / dan dinero
   { id:'tr_oro', kind:'tarot', name:'El Alquimista', art:'⚗️', price:3,
-    desc:'Convierte hasta 2 cartas seleccionadas en Oro (+ $3 al retener al final de ronda).', enh:'oro', max:2 },
+    desc:'Convierte hasta 2 cartas seleccionadas en Oro (+ $3 al retener al final de ronda).', enh:'oro', max:2, needSel:true },
   { id:'tr_acero', kind:'tarot', name:'El Herrero', art:'🔨', price:3,
-    desc:'Convierte hasta 2 cartas seleccionadas en Acero (+30 Fichas al puntuar).', enh:'acero', max:2 },
+    desc:'Convierte hasta 2 cartas seleccionadas en Acero (+30 Fichas al puntuar).', enh:'acero', max:2, needSel:true },
   { id:'tr_cristal', kind:'tarot', name:'El Joyero', art:'💎', price:3,
-    desc:'Convierte hasta 2 cartas seleccionadas en Cristal (+4 Mult al puntuar).', enh:'cristal', max:2 },
+    desc:'Convierte hasta 2 cartas seleccionadas en Cristal (+4 Mult al puntuar).', enh:'cristal', max:2, needSel:true },
+  { id:'tr_mago', kind:'tarot', name:'El Mago', art:'🪄', price:3,
+    desc:'Sube +1 el valor de hasta 2 cartas seleccionadas de tu mano.', rankUp:true, max:2, needSel:true },
+  { id:'tr_rojo', kind:'tarot', name:'Pintor Carmesí', art:'🎨', price:3,
+    desc:'Convierte hasta 3 cartas seleccionadas en Corazones.', setSuit:'H', max:3, needSel:true },
+  { id:'tr_negro', kind:'tarot', name:'Pintor Obsidiana', art:'🖌️', price:3,
+    desc:'Convierte hasta 3 cartas seleccionadas en Picas.', setSuit:'S', max:3, needSel:true },
+  { id:'tr_azul', kind:'tarot', name:'Pintor Zafiro', art:'🖊️', price:3,
+    desc:'Convierte hasta 3 cartas seleccionadas en Diamantes.', setSuit:'D', max:3, needSel:true },
+  { id:'tr_verde', kind:'tarot', name:'Pintor Esmeralda', art:'✒️', price:3,
+    desc:'Convierte hasta 3 cartas seleccionadas en Tréboles.', setSuit:'C', max:3, needSel:true },
+  { id:'tr_clon', kind:'tarot', name:'El Espejo Negro', art:'🔮', price:4,
+    desc:'Crea una copia de 1 carta seleccionada y la añade a tu mazo.', duplicate:true, max:1, needSel:true },
+  { id:'tr_muerte', kind:'tarot', name:'El Segador', art:'💀', price:3,
+    desc:'Destruye 1 carta seleccionada de tu mazo (lo adelgaza).', destroy:true, max:1, needSel:true },
   { id:'tr_suerte', kind:'tarot', name:'La Fortuna', art:'🎰', price:3,
     desc:'Gana $4 al instante.', instant:(st)=>{ st.money+=4; } },
+  { id:'tr_herencia', kind:'tarot', name:'La Herencia', art:'💰', price:5,
+    desc:'Gana $8 al instante.', instant:(st)=>{ st.money+=8; } },
 ];
 const ENH_INFO = {
   oro:    { sym:'🟡', scored:(ctx)=>{} },
@@ -862,7 +945,12 @@ async function playHand(){
     await sleep(120);
   }
 
-  // 2) jokers onHand (orden de izquierda a derecha)
+  // 2) cartas retenidas en la mano (jokers onHeld)
+  for(const card of S.hand){
+    for(const j of S.jokers) if(j.onHeld) j.onHeld({...ctxBase, card, joker:j});
+  }
+
+  // 3) jokers onHand (orden de izquierda a derecha)
   for(const j of S.jokers){
     if(j.onHand){
       const before={chips,mult};
@@ -917,6 +1005,8 @@ async function discard(){
   const sel = selectedCards();
   if(sel.length===0 || S.discards<=0) return;
   S.busy=true; Sound.discard();
+  // jokers que se disparan al descartar
+  for(const c of sel) for(const j of S.jokers) if(j.onDiscard) j.onDiscard({state:S, card:c, joker:j});
   S.hand = S.hand.filter(c=>!S.selected.has(c.uid));
   // las descartadas van al fondo del discardPile (no vuelven esta ronda)
   S.discardPile.push(...sel);
@@ -1117,16 +1207,50 @@ function useConsumable(i){
   }
   if(c.kind==='tarot'){
     if(c.instant){ c.instant(S); Sound.money(); S.consumables.splice(i,1); render(); return; }
-    // tarot que mejora cartas seleccionadas
-    const sel=selectedCards();
-    if(sel.length===0){ toast('Selecciona cartas en tu mano primero'); return; }
-    const n=Math.min(c.max||2, sel.length);
-    for(let k=0;k<n;k++){ sel[k].enh=c.enh; }
-    Sound.buy(); toast(`${n} carta(s) mejorada(s)`);
-    S.consumables.splice(i,1);
-    S.selected.clear();
-    render(); return;
+    // tarots que actúan sobre cartas seleccionadas de la mano
+    if(c.needSel){
+      const sel=selectedCards();
+      if(sel.length===0){ toast('Selecciona cartas en tu mano primero'); return; }
+      const n=Math.min(c.max||2, sel.length);
+      let msg='';
+      for(let k=0;k<n;k++){
+        const card=sel[k];
+        if(c.enh){ card.enh=c.enh; }
+        if(c.rankUp){ rankUpCard(card); }
+        if(c.setSuit){ setSuitCard(card, c.setSuit); }
+        if(c.duplicate){ duplicateCard(card); }
+        if(c.destroy){ destroyCard(card); }
+      }
+      if(c.enh) msg=`${n} carta(s) mejorada(s)`;
+      else if(c.rankUp) msg=`${n} carta(s) +1 de valor`;
+      else if(c.setSuit) msg=`${n} carta(s) cambiada(s) de palo`;
+      else if(c.duplicate) msg='Carta duplicada en el mazo';
+      else if(c.destroy) msg='Carta destruida del mazo';
+      Sound.buy(); toast(msg);
+      S.consumables.splice(i,1);
+      S.selected.clear();
+      // si la mano quedó corta (destruir) y estamos en ronda, repón
+      if(!S.busy && S.hand.length < S.handSize && S.drawPile && S.drawPile.length) drawUpTo();
+      render(); return;
+    }
   }
+}
+
+/* ---- transformaciones de cartas (tarots) ---- */
+function rankUpCard(card){
+  const idx = RANKS.findIndex(r=>r.id===card.rank.id);
+  if(idx < RANKS.length-1) card.rank = RANKS[idx+1];
+}
+function setSuitCard(card, suitId){ card.suit = SUITS.find(s=>s.id===suitId); }
+function duplicateCard(card){
+  const nc = makeCard(card.rank, card.suit); nc.enh = card.enh;
+  S.deck.push(nc);
+  if(S.drawPile) S.drawPile.unshift(nc); // disponible también esta ronda
+}
+function destroyCard(card){
+  S.deck = S.deck.filter(c=>c.uid!==card.uid);
+  S.hand = S.hand.filter(c=>c.uid!==card.uid);
+  if(S.drawPile) S.drawPile = S.drawPile.filter(c=>c.uid!==card.uid);
 }
 
 /* ---------------- Selección de ciega ---------------- */
