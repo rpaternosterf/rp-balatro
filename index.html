@@ -142,26 +142,35 @@
   #handcards { display:flex; justify-content:center; gap:5px; flex-wrap:wrap; min-height:120px; align-items:flex-end; }
 
   .card {
-    width:76px; height:108px; border-radius:9px; background:var(--card); color:var(--cardink);
-    position:relative; cursor:pointer; border:2px solid #e6ddc6;
+    width:78px; height:110px; border-radius:9px; background:linear-gradient(160deg,#fdfbf4,#efe9d8); color:var(--cardink);
+    position:relative; cursor:pointer; border:2px solid #e6ddc6; overflow:hidden;
     box-shadow:0 4px 0 #c6bda4, 0 8px 12px rgba(0,0,0,.45);
     transition:transform .12s ease, box-shadow .12s;
-    display:flex; flex-direction:column; justify-content:space-between; padding:6px;
     flex:0 0 auto; transform:rotate(var(--rot,0deg)); transform-origin:bottom center;
+    font-family:'Trebuchet MS',system-ui,sans-serif;
   }
   .card:hover { transform:rotate(var(--rot,0deg)) translateY(-12px); z-index:10; }
   .card.sel { transform:rotate(var(--rot,0deg)) translateY(-24px); border-color:var(--gold); box-shadow:0 4px 0 #b89a3a, 0 14px 20px rgba(0,0,0,.5); }
   .card.sel:hover { transform:rotate(var(--rot,0deg)) translateY(-30px); }
-  .card .corner { font-size:17px; font-weight:700; line-height:1; font-family:'Trebuchet MS',system-ui,sans-serif; }
-  .card .corner.bot { align-self:flex-end; transform:rotate(180deg); }
-  .card .pip { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:36px; }
+  .card .corner { position:absolute; display:flex; flex-direction:column; align-items:center; line-height:.82; font-weight:800; }
+  .card .corner.tl { top:5px; left:6px; }
+  .card .corner.br { bottom:5px; right:6px; transform:rotate(180deg); }
+  .card .corner .cr { font-size:16px; }
+  .card .corner .cs { font-size:11px; margin-top:1px; }
+  .card .cface { position:absolute; top:15px; bottom:15px; left:16px; right:16px; }
+  .card .cpip { position:absolute; font-size:14px; line-height:1; }
+  .card .bigpip { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:44px; }
+  .card .cface.court { display:flex; align-items:center; justify-content:center; top:10px; bottom:10px; left:8px; right:8px;
+    border:2px solid rgba(0,0,0,.12); border-radius:7px; background:radial-gradient(circle at 50% 35%, rgba(255,255,255,.6), rgba(0,0,0,.05)); }
+  .card .portrait { font-size:40px; filter:drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
+  .card .court-suit { position:absolute; bottom:2px; left:50%; transform:translateX(-50%); font-size:12px; }
   .card.red { color:#e23c4e; }
   .card.blue { color:#2b7fe0; }
   .card.black { color:#20262c; }
   .card.green { color:#1fa06a; }
-  .card .seal { position:absolute; top:4px; right:4px; border-radius:50%; width:14px; height:14px; box-shadow:0 0 5px currentColor; }
-  .card .enh { position:absolute; bottom:4px; right:4px; font-size:11px; }
-  .card .editbadge { position:absolute; top:3px; left:3px; font-size:11px; }
+  .card .seal { position:absolute; top:4px; right:4px; border-radius:50%; width:12px; height:12px; box-shadow:0 0 5px currentColor; z-index:4; }
+  .card .enh { position:absolute; bottom:3px; left:4px; font-size:11px; z-index:4; }
+  .card .editbadge { position:absolute; bottom:3px; left:50%; transform:translateX(-50%); font-size:11px; z-index:4; }
   .card.ed-foil { box-shadow:0 4px 0 #c6bda4, 0 8px 12px rgba(0,0,0,.45), 0 0 0 2px #4aa6ff inset; }
   .card.ed-holo { box-shadow:0 4px 0 #c6bda4, 0 8px 12px rgba(0,0,0,.45), 0 0 0 2px #ff5fd0 inset; }
   .card.ed-poly { animation:polyglow 2.4s linear infinite; }
@@ -227,10 +236,11 @@
   .panel h2 { margin:0 0 4px; font-size:28px; font-weight:700; }
   .panel .sub { color:var(--muted); margin-bottom:16px; }
 
-  /* ===== Tienda estilo Balatro ===== */
+  /* ===== Tienda estilo Balatro (sobre la escena, no ventana negra) ===== */
+  #shopOverlay { background:rgba(4,12,16,.28); backdrop-filter:none; align-items:center; padding:12px; }
   .shoppanel {
-    width:min(880px,95vw); max-height:92vh; display:flex; flex-direction:column; gap:12px;
-    background:linear-gradient(180deg,#123039,#0a2029); border:3px solid var(--line);
+    width:min(900px,96vw); max-height:94vh; display:flex; flex-direction:column; gap:12px;
+    background:linear-gradient(180deg,rgba(18,48,57,.97),rgba(10,32,41,.97)); border:3px solid var(--line);
     border-radius:20px; padding:16px; box-shadow:inset 0 0 0 2px #1d4a56, 0 20px 60px rgba(0,0,0,.6);
   }
   .shop-main { display:flex; gap:14px; }
@@ -904,19 +914,44 @@ function render(){
   updateSelInfo();
 }
 
+/* figuras (J,Q,K) con ilustración propia */
+const PORTRAIT = { 11:'💂', 12:'👸', 13:'🤴' };
+/* posiciones clásicas de pintas (en % dentro de la zona central) */
+function pipPositions(n){
+  const L=27, C=50, R=73;
+  switch(n){
+    case 2:  return [[C,10],[C,90]];
+    case 3:  return [[C,10],[C,50],[C,90]];
+    case 4:  return [[L,10],[R,10],[L,90],[R,90]];
+    case 5:  return [[L,10],[R,10],[C,50],[L,90],[R,90]];
+    case 6:  return [[L,10],[R,10],[L,50],[R,50],[L,90],[R,90]];
+    case 7:  return [[L,10],[R,10],[C,30],[L,50],[R,50],[L,90],[R,90]];
+    case 8:  return [[L,10],[R,10],[C,30],[L,50],[R,50],[C,70],[L,90],[R,90]];
+    case 9:  return [[L,10],[R,10],[L,37],[R,37],[C,50],[L,63],[R,63],[L,90],[R,90]];
+    case 10: return [[L,10],[R,10],[C,27],[L,37],[R,37],[L,63],[R,63],[C,73],[L,90],[R,90]];
+  }
+  return [];
+}
 function cardEl(card, where){
   const el = document.createElement('div');
   el.className = 'card '+suitCls(card.suit);
   el.dataset.uid = card.uid;
-  const corner = document.createElement('div');
-  corner.className='corner';
-  corner.textContent = card.rank.label + card.suit.sym;
-  const pip = document.createElement('div');
-  pip.className='pip'; pip.textContent = card.suit.sym;
-  const corner2 = document.createElement('div');
-  corner2.className='corner bot';
-  corner2.textContent = card.rank.label + card.suit.sym;
-  el.appendChild(corner); el.appendChild(pip); el.appendChild(corner2);
+  const sym = card.suit.sym, lbl = card.rank.label;
+  el.innerHTML =
+    `<div class="corner tl"><span class="cr">${lbl}</span><span class="cs">${sym}</span></div>`+
+    `<div class="corner br"><span class="cr">${lbl}</span><span class="cs">${sym}</span></div>`+
+    `<div class="cface"></div>`;
+  const face = el.querySelector('.cface');
+  if(card.rank.id===14){
+    face.innerHTML = `<span class="bigpip">${sym}</span>`;
+  } else if(card.rank.id>=11 && card.rank.id<=13){
+    face.classList.add('court');
+    face.innerHTML = `<span class="portrait">${PORTRAIT[card.rank.id]}</span><span class="court-suit">${sym}</span>`;
+  } else {
+    face.innerHTML = pipPositions(card.rank.id).map(([x,y])=>
+      `<span class="cpip" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%) rotate(${y>50?180:0}deg)">${sym}</span>`
+    ).join('');
+  }
   if(card.enh){
     const e=document.createElement('div'); e.className='enh';
     e.textContent = ENH_INFO[card.enh]?.sym || '';
