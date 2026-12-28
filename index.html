@@ -578,6 +578,31 @@
   @media (max-width:700px){ #deckPick { grid-template-columns:36px 1fr 36px; } #deckInfo { grid-column:1/-1; grid-row:2; min-height:0; text-align:center; } .blindopt { padding-inline:7px; } .blindopt .bn { font-size:15px; } .blindopt .bt { font-size:20px; } .btag { flex-direction:column; text-align:center; } .btag em { overflow-wrap:anywhere; } }
   @media (max-width:860px){ #tagrow { bottom:auto; top:180px; right:6px; } }
   @media (max-height:720px){ #blindOverlay .panel { padding:14px 18px; } .blindopt .bicon svg { width:62px; height:62px; } .blindopt .bstate { margin-bottom:6px; padding:4px; } .blindopt .bt { margin:3px 0; } .blindopt button { padding:8px; } .bskip { margin-top:9px; padding-top:6px; } #deckView { height:180px; } #deckInfo { min-height:0; } .dkarrow { height:90px; } #deckOverlay .panel { padding:14px 20px; } #deckOverlay .sub, #blindOverlay .sub { margin-bottom:8px; } #deckThumbs { margin:10px 0; } }
+
+  /* ===== Negativo ===== */
+  .joker.ed-neg, .sitem.ed-neg .scard { background:var(--grain), linear-gradient(170deg,#44445e,#15151f); border-color:#8a8ab8; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35), 0 2px 0 #34344a, 0 4px 0 #20202e, 0 5px 0 #0c0c14, 0 0 13px rgba(190,190,255,.55); }
+  .joker.ed-neg .jname, .sitem.ed-neg .sname, .sitem.ed-neg .stag { color:#f0f0ff; }
+  .joker.ed-neg .jart svg[viewBox], .sitem.ed-neg .sbig > svg[viewBox] { filter:invert(1) hue-rotate(180deg) contrast(1.05); }
+  .sheen.neg { mix-blend-mode:screen; opacity:.4; background-image:linear-gradient(115deg,#2a2a5a 0%,#8f8fff 18%,#1c1c3c 34%,#ff9ae8 50%,#1c1c3c 64%,#8ff0ff 82%,#2a2a5a 100%); }
+  /* ===== Botones de la partida ===== */
+  #runbar { position:fixed; top:12px; right:12px; z-index:56; display:flex; flex-direction:column; gap:8px; } body.title #runbar { display:none; }
+  #runbar button { width:58px; height:56px; padding:4px 0 3px; border:3px solid var(--line); border-radius:12px; background:linear-gradient(180deg,#1c4a56,#0e2c35); box-shadow:inset 0 0 0 2px #2a6a78, 0 4px 0 #04141a; color:#e8f4f0; font:700 12px var(--pix); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+  #runbar button:hover { filter:brightness(1.25); } #runbar button:active { transform:translateY(3px); } #runbar svg { width:27px; height:27px; }
+  #jokerbar { padding-right:74px; padding-left:20px; flex-wrap:nowrap; } .jokerslots { gap:0; } .jokerslots .joker + .joker { margin-left:var(--jg,6px); } .jokerslots .joker:hover { z-index:25; } #deckpile { cursor:pointer; } #deckpile:hover .deckstack { filter:brightness(1.12) drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
+  #startOverlay, #endOverlay, #deckOverlay, #profileOverlay, #colOverlay, #setOverlay, #helpOverlay, #handsOverlay, #dvOverlay, #menuOverlay { z-index:60; }
+  .tbtn.red { --c1:#ff6a5a; --c2:#c8322c; --e:#7d1f1f; }
+  #menuList, #quitAsk { flex-direction:column; gap:11px; margin-top:14px; } #menuList:not([style*=none]), #quitAsk:not([style*=none]) { display:flex; } #menuOverlay .tbtn { font-size:20px; padding:12px 16px 14px; } #menuOverlay .tbtn.blue { font-size:26px; } #menuOverlay .mini { padding:11px; font-size:15px; } #menuList small { color:var(--muted); font-size:13px; margin:-3px 0 5px; } #quitAsk p { font-size:18px; line-height:1.4; margin:4px 0 8px; }
+  /* ===== Ver el mazo ===== */
+  #dvOverlay .panel { width:min(1060px,96vw); padding:16px 20px; } #dvHead { display:flex; align-items:center; gap:16px; margin-bottom:12px; } #dvHead h2 { margin:0; font-size:24px; } #dvTabs { display:flex; gap:8px; } #dvHead .mini { padding:8px 14px; font-size:14px; } #dvTabs small { color:var(--gold); } #dvClose { margin-left:auto; }
+  #dvBody { display:grid; grid-template-columns:170px 1fr; gap:16px; } #dvStats { background:#081e25; border:3px solid var(--line); border-radius:13px; padding:12px; text-align:left; font-size:15px; } #dvStats > div { display:flex; justify-content:space-between; align-items:center; padding:4px 0; } #dvStats > div b { color:var(--gold); } #dvStats hr { border:none; border-top:2px dashed #1d4a56; margin:7px 0; }
+  #dvStats .dvbig { justify-content:center; gap:8px; padding-bottom:8px; } #dvStats .dvbig b { font-size:32px; line-height:1; } #dvStats span { display:flex; align-items:center; gap:7px; } .dvs { width:22px; height:22px; border-radius:5px; background:#fffaf0; display:flex; align-items:center; justify-content:center; } .dvs svg { width:15px; height:15px; } .dvs.suitH path { fill:#d3222e; } .dvs.suitD path { fill:#e8700f; } .dvs.suitC path { fill:#14652f; } .dvs.suitS path { fill:#1b2a66; }
+  #dvMain { min-width:0; container-type:inline-size; } #dvRows { --z:.78; display:flex; flex-direction:column; gap:5px; }
+  .dvrow { display:flex; height:calc(130px*var(--z)); } .dvc { flex:0 0 auto; width:min(calc(88px*var(--z) + 4px),calc((100cqw - 88px*var(--z))/(var(--n) - .999))); height:100%; } .dvc .card { transform-origin:0 0; transform:scale(var(--z)) !important; animation:none; cursor:default; } .dvc .card.out { filter:brightness(.36) saturate(.4); } .dvc:hover { position:relative; z-index:3; top:-5px; }
+  #dvRanks { display:flex; gap:5px; margin-top:12px; } #dvRanks > div { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; background:#081e25; border:2px solid var(--line); border-radius:8px; padding:4px 0; height:66px; } #dvRanks b { font-size:16px; order:1; } #dvRanks small { color:var(--gold); font-size:13px; order:2; } #dvRanks i { width:60%; background:linear-gradient(180deg,#4fb4ff,#1668c9); border-radius:2px; } #dvRanks .zero { opacity:.4; }
+  @media (max-height:740px){ #dvRows { --z:.64; } #dvRanks { margin-top:8px; } #dvStats { padding:8px 12px; font-size:14px; } #dvStats > div { padding:2px 0; } }
+  @media (max-width:700px){ #dvBody { grid-template-columns:1fr; } #dvStats { display:none; } #dvRows { --z:.56; } #dvHead { flex-wrap:wrap; gap:8px; } #runbar { flex-direction:row; top:6px; right:6px; } }
+  /* ===== Arrastrar Jokers ===== */
+  #jokerSlots .joker { touch-action:none; user-select:none; cursor:grab; } #jokerSlots .joker.drag { cursor:grabbing; z-index:30; animation:none; scale:1.08; }
 </style>
 </head>
 <body class="title">
@@ -647,7 +672,7 @@
         <button class="act discard" id="discardBtn">Descartar</button>
       </div>
       <div id="tagrow"></div>
-      <div id="deckpile" title="Mazo restante">
+      <div id="deckpile" title="Ver el mazo (D)">
         <div class="deckstack" id="deckStack"></div>
         <div class="deckcount"><b id="deckRemain">52</b>/<span id="deckTotal">52</span></div>
       </div>
@@ -765,6 +790,41 @@
   </div>
 </div>
 
+<!-- Botones siempre a mano durante la partida -->
+<div id="runbar">
+  <button id="rbDeck" title="Ver el mazo (D)"><svg viewBox="0 0 64 64"><g stroke="#0a2129" stroke-width="3"><rect x="24" y="8" width="30" height="42" rx="5" fill="#8aa6a2"/><rect x="17" y="11" width="30" height="42" rx="5" fill="#c9d8d4"/><rect x="10" y="14" width="30" height="42" rx="5" fill="#fffaf0"/></g><path d="M25 25L33 35L25 45L17 35Z" fill="#e8700f"/></svg><span>Mazo</span></button>
+  <button id="rbMenu" title="Menú (Esc)"><svg viewBox="0 0 64 64"><path d="M12 17H52M12 32H52M12 47H52" stroke="#fffaf0" stroke-width="8" stroke-linecap="round"/></svg><span>Menú</span></button>
+</div>
+
+<!-- Ver el mazo -->
+<div class="overlay" id="dvOverlay">
+  <div class="panel center">
+    <div id="dvHead"><h2 id="dvName"></h2><div id="dvTabs"></div><button class="mini" id="dvClose">Cerrar</button></div>
+    <div id="dvBody"><div id="dvStats"></div><div id="dvMain"><div id="dvRows"></div><div id="dvRanks"></div></div></div>
+  </div>
+</div>
+
+<!-- Menú de la partida -->
+<div class="overlay" id="menuOverlay">
+  <div class="panel center" style="width:min(380px,92vw);">
+    <h2>Menú</h2>
+    <div id="menuList">
+      <button class="tbtn blue" id="mCont">Continuar</button>
+      <button class="mini" id="mDeck">Ver el mazo</button>
+      <button class="mini" id="mHands">Manos de póker</button>
+      <button class="mini" id="mOpt">Opciones</button>
+      <button class="tbtn orange" id="mExit">Salir al menú principal</button>
+      <small>La partida se guarda sola: podrás continuarla.</small>
+      <button class="tbtn red" id="mQuit">Abandonar partida</button>
+    </div>
+    <div id="quitAsk" style="display:none">
+      <p>¿Abandonar esta partida? No podrás recuperarla.</p>
+      <button class="tbtn red" id="mYes">Sí, abandonar</button>
+      <button class="mini" id="mNo">No, seguir jugando</button>
+    </div>
+  </div>
+</div>
+
 <!-- Perfil -->
 <div class="overlay" id="profileOverlay">
   <div class="panel center" style="width:min(640px,94vw);">
@@ -831,6 +891,7 @@ const EN = {
   'Música':'Music','Efectos':'Effects','Velocidad':'Speed','Normal':'Normal','Rápida':'Fast','Turbo':'Turbo','Silenciar (M)':'Mute (M)',
   'Ciega Pequeña':'Small Blind','Ciega Grande':'Big Blind','Ciega Jefe':'Boss Blind','Puntúa':'Score','Puntuación de la ronda':'Round score','Manos':'Hands','Descartes':'Discards','Dinero':'Money','Ante':'Ante','Ronda':'Round','Manos de póker':'Poker hands','Jokers':'Jokers','Consumo':'Items','Jugar mano':'Play hand','Selecciona cartas':'Select cards','Valor':'Rank','Palo':'Suit','Descartar':'Discard','Mazo restante':'Cards left in deck',
   'Elige tu mazo':'Choose your deck','Volver':'Back','Anterior':'Previous','Mazo bloqueado':'Deck locked','Victorias: {n}':'Wins: {n}','Aún sin ganar':'Not won yet','Mazo desbloqueado':'Deck unlocked','Si empiezas, perderás la partida que tienes en curso.':'Starting now will lose your run in progress.','Gana una partida con un mazo para abrir el siguiente.':'Win a run with a deck to open the next one.','Gana una partida con {m} para desbloquearlo.':'Win a run with the {m} to unlock it.','Mazo Rojo':'Red Deck','+1 descarte en cada ronda.':'+1 discard every round.','Mazo Azul':'Blue Deck','+1 mano en cada ronda.':'+1 hand every round.','Mazo Amarillo':'Yellow Deck','Empiezas con $10 más.':'Start with an extra $10.','Mazo Verde':'Green Deck','Al final de cada ronda: $2 por cada mano y $1 por cada descarte sin usar. No ganas interés.':'At the end of each round: $2 per unused hand and $1 per unused discard. You earn no interest.','Mazo Negro':'Black Deck','+1 hueco de Joker. −1 mano en cada ronda.':'+1 Joker slot. −1 hand every round.','Mazo del Mago':'Conjurer Deck','+1 hueco de consumible. Empiezas con 2 cartas de El Mago.':'+1 item slot. Start with 2 copies of The Conjurer.','Mazo Nebulosa':'Nebula Deck','Los Sobres Celestiales traen siempre el planeta de tu mano más jugada. −1 hueco de consumible.':'Celestial Packs always hold the planet for your most played hand. −1 item slot.','Mazo Fantasma':'Ghost Deck','En la tienda siempre hay un Sobre Espectral. Empiezas con Arrebol.':'The shop always has a Spectral Pack. Start with Afterglow.','Mazo Abandonado':'Abandoned Deck','No tiene figuras: ni J, ni Q, ni K.':'It has no face cards: no J, Q or K.','Mazo Ajedrezado':'Chequered Deck','26 Picas y 26 Corazones, sin otros palos.':'26 Spades and 26 Hearts, no other suits.','Mazo del Zodiaco':'Zodiac Deck','Empiezas con el vale Mercader. La tienda trae siempre un tarot y un planeta.':'Start with the Merchant voucher. The shop always offers a tarot and a planet.','Mazo Pintado':'Painted Deck','+2 al tamaño de mano. −1 hueco de Joker.':'+2 hand size. −1 Joker slot.','Mazo Gemelo':'Twin Deck','Al vencer a cada jefe ganas una etiqueta Calcomanía.':'Beating each boss earns you a Decal tag.','Mazo de Plasma':'Plasma Deck','Al puntuar, Fichas y Mult se igualan. Las ciegas piden el doble.':'When scoring, Chips and Mult are evened out. Blinds ask for double.','Mazo Caótico':'Chaos Deck','El valor y el palo de cada carta son al azar.':'Every card has a random rank and suit.','Equilibrio':'Balanced','Te toca':'Up now','Próxima':'Upcoming','Superada':'Beaten','Saltada':'Skipped','Si la saltas':'If you skip it','Saltar ciega':'Skip blind','Etiqueta: {n}':'Tag: {n}','Gratis':'Free','Manos restantes (×$2)':'Hands left (×$2)','Descartes restantes (×$1)':'Discards left (×$1)','Talento Oculto':'Hidden Talent','La próxima tienda trae gratis un Joker poco común.':'The next shop has a free uncommon Joker.','Joya Rara':'Rare Gem','La próxima tienda trae gratis un Joker raro.':'The next shop has a free rare Joker.','Barniz':'Varnish','Un Joker de la próxima tienda será Foil y gratis.':'One Joker in the next shop will be Foil and free.','Reflejos':'Shimmer','Un Joker de la próxima tienda será Holográfico y gratis.':'One Joker in the next shop will be Holo and free.','Arcoíris':'Rainbow','Un Joker de la próxima tienda será Policromático y gratis.':'One Joker in the next shop will be Prismatic and free.','Saco Escondido':'Hidden Sack','Ganas $25 al vencer al próximo jefe.':'Earn $25 when you beat the next boss.','Vale Extra':'Extra Voucher','La próxima tienda trae un vale más.':'The next shop has one more voucher.','Relevo':'Substitution','Cambia al jefe de este ante por otro.':'Swaps this ante’s boss for another.','Lluvia de Estrellas':'Star Shower','Abres gratis un Sobre Celestial grande: eliges 2 de 5.':'Open a free large Celestial Pack: pick 2 of 5.','Mascarada':'Masquerade','Abres gratis un Sobre de Jokers grande: eliges 2 de 4.':'Open a free large Joker Pack: pick 2 of 4.','Sesión de Espiritismo':'Séance','Abres gratis un Sobre Espectral: eliges 1 de 3.':'Open a free Spectral Pack: pick 1 of 3.','Jornal':'Day’s Wages','Ganas $1 por cada mano jugada en la partida (ahora ${n}).':'Earn $1 per hand played this run (now ${n}).','Chatarrero':'Scrap Dealer','Ganas $1 por cada descarte sin usar en la partida (ahora ${n}).':'Earn $1 per unused discard this run (now ${n}).','Todo Gratis':'On the House','Las cartas y los sobres de la próxima tienda son gratis.':'Cards and packs in the next shop are free.','Calcomanía':'Decal','Copia la próxima etiqueta que ganes.':'Copies the next tag you earn.','Malabares':'Juggling Act','+3 al tamaño de mano en la próxima ronda.':'+3 hand size next round.','Dado de la Suerte':'Lucky Die','Los rerolls de la próxima tienda empiezan en $0.':'Rerolls in the next shop start at $0.','Refuerzos':'Backup','Ganas hasta 2 Jokers comunes, si tienes hueco.':'Gain up to 2 common Jokers, if you have room.','Atajo':'Shortcut','Ganas $5 por cada ciega saltada en la partida (ahora ${n}).':'Earn $5 per blind skipped this run (now ${n}).','Órbita':'Orbit','Sube 3 niveles la mano {h}.':'Levels up {h} 3 times.','Doblón':'Doubloon','Duplica tu dinero (hasta $40 más).':'Doubles your money (up to $40 more).',
+  'Ahora: +{n} Fichas':'Now: +{n} Chips','Ahora: ×{n} Mult':'Now: ×{n} Mult','{n} se ha consumido':'{n} has run out','Copia a {n}':'Copying {n}','Ahora no copia nada':'Copying nothing right now','¡El Salvavidas te ha rescatado!':'The Lifebuoy saved you!','Media Naranja':'Half Orange','+20 Mult si juegas 3 cartas o menos.':'+20 Mult if you play 3 cards or fewer.','La Cuadrilla':'The Crew','+3 Mult por cada Joker que tengas (este incluido).':'+3 Mult for each Joker you have (this one included).','Pregonero':'Town Crier','+30 Fichas por cada descarte que te quede.':'+30 Chips for each discard you have left.','Funambulista':'Tightrope Walker','+15 Mult si no te quedan descartes.':'+15 Mult if you have no discards left.','Cerdito de Barro':'Clay Piggy','Su precio de venta sube $3 al superar cada ciega.':'Its sell price goes up $3 each time you beat a blind.','Vela Encendida':'Burning Candle','+100 Fichas. Pierde 5 con cada mano jugada, hasta consumirse.':'+100 Chips. Loses 5 with each hand played, until it burns out.','Algodón de Azúcar':'Cotton Candy','+20 Mult. Pierde 4 al final de cada ronda, hasta consumirse.':'+20 Mult. Loses 4 at the end of each round, until it is gone.','Disco Rayado':'Broken Record','+1 Mult por cada vez que hayas jugado ese tipo de mano en la partida.':'+1 Mult for each time you have played that hand type this run.','Torre de Naipes':'House of Cards','+2 Fichas por cada carta que quede por robar en el mazo.':'+2 Chips for each card left to draw in the deck.','Pulpo Crupier':'Octo-Dealer','+1 al tamaño de mano.':'+1 hand size.','Barrendero':'Street Sweeper','Paparazzi':'Paparazzo','La primera figura (J,Q,K) que puntúa da ×2 Mult.':'The first face card (J,Q,K) scored gives ×2 Mult.','Salto al Charco':'Puddle Jump','Todas las cartas que juegas puntúan.':'Every card you play scores.','Escapista':'Escape Artist','Al empezar cada ciega ganas 3 manos y pierdes todos los descartes.':'When each blind starts, gain 3 hands and lose all discards.','Murciélago Eco':'Echo Bat','Vuelve a puntuar cada 2, 3, 4 y 5.':'Scores each 2, 3, 4 and 5 again.','Titiritero':'Puppeteer','Vuelve a puntuar cada figura (J,Q,K).':'Scores each face card (J,Q,K) again.','Silla Vacía':'Empty Chair','×1 Mult por cada hueco de Joker libre, contando el que ocupa ella.':'×1 Mult for each free Joker slot, counting its own.','Gato Repetido':'Double Cat','×3 Mult si ya habías jugado ese tipo de mano en esta ronda.':'×3 Mult if you already played that hand type this round.','Cofre Glotón':'Greedy Chest','+2 Fichas por cada $1 que tengas.':'+2 Chips for each $1 you have.','Tragaperras':'Slot Machine','Gana +2 Mult permanente con cada reroll en la tienda.':'Gains +2 Mult permanently with each shop reroll.','Plebeyo':'Commoner','Gana +1 Mult por cada mano seguida sin puntuar figuras. Si puntúas una, vuelve a 0.':'Gains +1 Mult for each hand in a row without scoring a face card. Scoring one resets it to 0.','Astronauta':'Astronaut','Gana ×0.1 Mult cada vez que usas un planeta.':'Gains ×0.1 Mult each time you use a planet.','Polizón':'Stowaway','×Mult +0.25 por cada ciega que hayas saltado en la partida.':'×Mult +0.25 for each blind you skipped this run.','Cartero Fantasma':'Ghost Postman','Al empezar cada ciega te trae un tarot, si tienes hueco.':'Brings you a tarot when each blind starts, if you have room.','Salvavidas':'Lifebuoy','Si te quedas sin manos con al menos el 25% del objetivo, superas la ciega. Después se rompe.':'If you run out of hands with at least 25% of the target, you beat the blind. Then it breaks.','Mano de Madera':'Wooden Hand','Puedes hacer Color y Escalera con solo 4 cartas.':'You can make a Flush or a Straight with just 4 cards.','Camaleón':'Chameleon','Copia el efecto del Joker que tiene a su derecha.':'Copies the effect of the Joker to its right.','Guardia Real':'Royal Guard','Cada Rey que retienes en la mano da ×1.5 Mult.':'Each King held in your hand gives ×1.5 Mult.','Subastero':'Auctioneer','Gana ×0.25 Mult por cada carta que vendes. Se reinicia al vencer a un jefe.':'Gains ×0.25 Mult for each card you sell. Resets when you beat a boss.','Luna Nueva':'New Moon','×3 Mult si todas las cartas que retienes son Picas o Tréboles.':'×3 Mult if every card you hold is a Spade or a Club.','Negativo':'Negative','+1 hueco de Joker':'+1 Joker slot','Contraluz':'Backlight','Uno de tus Jokers sin edición, al azar, pasa a ser Negativo. −1 al tamaño de mano.':'A random Joker of yours with no edition becomes Negative. −1 hand size.','Necesitas un Joker sin edición':'You need a Joker with no edition','{n} ahora es Negativo':'{n} is now Negative','Carrete':'Film Roll','Un Joker de la próxima tienda será Negativo y gratis.':'One Joker in the next shop will be Negative and free.','Tijeras de Oro':'Golden Scissors','Todo lo de la tienda cuesta un 25% menos.':'Everything in the shop costs 25% less.','Cera de Abrillantar':'Polishing Wax','Los Jokers Foil, Holográficos y Policromáticos salen el doble.':'Foil, Holo and Prismatic Jokers appear twice as often.','Mochila':'Backpack','+1 hueco de consumible.':'+1 item slot.','Caja Vacía':'Empty Box','No hace nada… por ahora.':'It does nothing… for now.','Microscopio':'Microscope','+1 más al tamaño de mano.':'+1 more hand size.','Termo sin Fondo':'Bottomless Flask','+1 mano más por ronda.':'+1 more hand per round.','Carretilla Colmada':'Loaded Wheelbarrow','+1 descarte más por ronda.':'+1 more discard per round.','Radiotelescopio':'Radio Telescope','Los rerolls cuestan otros $2 menos (mín $1).':'Rerolls cost another $2 less (min $1).','Cámara Acorazada':'Bank Vault','El interés al final de ronda sube a $20.':'End-of-round interest goes up to $20.','Gran Bazar':'Grand Bazaar','La tienda muestra otro Joker más.':'The shop shows one more Joker.','Cierre por Derribo':'Demolition Sale','Todo lo de la tienda cuesta un 50% menos.':'Everything in the shop costs 50% less.','Pulidora':'Buffing Machine','Los Jokers Foil, Holográficos y Policromáticos salen el triple.':'Foil, Holo and Prismatic Jokers appear three times as often.','Baúl de Viaje':'Travel Trunk','+1 hueco de consumible más.':'+1 more item slot.','Caja sin Fondo':'Bottomless Box','+1 hueco de Joker.':'+1 Joker slot.','Mazo':'Deck','Menú':'Menu','Menú (Esc)':'Menu (Esc)','Ver el mazo (D)':'View deck (D)','Ver el mazo':'View deck','Por robar':'To draw','Mazo completo':'Full deck','cartas':'cards','Ases':'Aces','Figuras':'Face cards','Números':'Numbers','Mejoradas':'Enhanced','En el mazo':'In the deck','Ya ha salido en esta ronda':'Already drawn this round','Salir al menú principal':'Exit to main menu','La partida se guarda sola: podrás continuarla.':'Your run is saved automatically: you can continue it later.','Abandonar partida':'Abandon run','¿Abandonar esta partida? No podrás recuperarla.':'Abandon this run? You will not be able to get it back.','Sí, abandonar':'Yes, abandon','No, seguir jugando':'No, keep playing','Partida abandonada':'Run abandoned','Continuar':'Continue',
   'Elige tu ciega':'Choose your blind','¡Ciega superada!':'Blind beaten!','Ir a la tienda →':'To the shop →','Siguiente':'Next','ronda':'round','Reroll':'Reroll','Sube de nivel con los planetas':'Level them up with planets','Saltar':'Skip','Jugar de nuevo':'Play again','Sobre':'Pack',
   'Objetivo estándar.':'Standard target.','Objetivo ×1.5.':'Target ×1.5.','Recompensa: ${n}':'Reward: ${n}','Vender por ${n}':'Sell for ${n}','Vender':'Sell','Click para usar · vender por $1':'Click to use · sell for $1',
   '1 carta':'1 card','{n} cartas':'{n} cards','Nv.{n}':'Lv.{n}','¡Otra vez!':'Again!','Anulada':'Disabled','Anulada por el jefe: no da fichas base.':'Disabled by the boss: gives no base chips.','Sobres':'Packs','+{n} Mult':'+{n} Mult',
@@ -1164,13 +1225,21 @@ function isStraight(cards){
   }
   return false;
 }
+/* con la Mano de Madera bastan 4 cartas: devuelven las que cuentan, o null */
+function flushOf4(cards){ const s=SUITS.find(s=>cards.filter(c=>c.suit.id===s.id).length>=4); return s ? cards.filter(c=>c.suit.id===s.id) : null; }
+function straightOf4(cards){
+  const has=x=>cards.some(c=>c.rank.id===x || (x===1&&c.rank.id===14));
+  for(let a=11;a>=1;a--) if([0,1,2,3].every(k=>has(a+k))){ const ids=[a,a+1,a+2,a+3]; if(has(a+4)) ids.push(a+4); if(a===1) ids.push(14); return cards.filter(c=>ids.includes(c.rank.id)); }
+  return null;
+}
 /* Evalúa las cartas jugadas. Devuelve {type, scoring:[cartas que puntúan]} */
 function evaluate(cards){
   const n = cards.length;
   const counts = rankCounts(cards);
   const vals = Object.values(counts).sort((a,b)=>b-a);
-  const flush = isFlush(cards);
-  const straight = isStraight(cards);
+  let flush = isFlush(cards) && cards;
+  let straight = isStraight(cards) && cards;
+  if(hasJoker('madera')){ flush = flush || flushOf4(cards); straight = straight || straightOf4(cards); }
 
   const allScore = () => cards.slice();
   const byRankCount = (cnt) => {
@@ -1181,13 +1250,13 @@ function evaluate(cards){
   if(straight && flush){
     const ids = [...new Set(cards.map(c=>c.rank.id))].sort((a,b)=>a-b);
     const royal = [10,11,12,13,14].every(x=>ids.includes(x));
-    return { type: royal?'Escalera Real':'Escalera de Color', scoring: allScore() };
+    return { type: royal?'Escalera Real':'Escalera de Color', scoring: cards.filter(c=>flush.includes(c)||straight.includes(c)) };
   }
   if(vals[0]===5) return { type:'Repóker', scoring: allScore() };
   if(vals[0]===4) return { type:'Póker', scoring: byRankCount(4) };
   if(vals[0]===3 && vals[1]===2) return { type:'Full', scoring: allScore() };
-  if(flush) return { type:'Color', scoring: allScore() };
-  if(straight) return { type:'Escalera', scoring: allScore() };
+  if(flush) return { type:'Color', scoring: flush.slice() };
+  if(straight) return { type:'Escalera', scoring: straight.slice() };
   if(vals[0]===3) return { type:'Trío', scoring: byRankCount(3) };
   if(vals[0]===2 && vals[1]===2){
     const pairIds = Object.keys(counts).filter(k=>counts[k]===2);
@@ -1329,7 +1398,103 @@ const JOKER_POOL = [
   { id:'anticuario',name:'Anticuario', price:6, rarity:'poco común',
     desc:'+40 Fichas por cada carta con sello que puntúas.',
     onScored:(ctx)=>{ if(ctx.card.seal) ctx.addChips(40); } },
+
+  /* --- segunda tanda ---
+     Otros ganchos: again(card,ctx) vuelve a puntuar la carta · onRoundStart/onBlindWin(estado,joker)
+     · afterHand(estado,joker) · onReroll/onPlanet/onSell(joker) · passiveHand/passiveDiscard · copies */
+  { id:'naranja', name:'Media Naranja', price:4, rarity:'común',
+    desc:'+20 Mult si juegas 3 cartas o menos.', onHand:(ctx)=>{ if(ctx.playedCount<=3) ctx.addMult(20); } },
+  { id:'banda', name:'La Cuadrilla', price:4, rarity:'común',
+    desc:'+3 Mult por cada Joker que tengas (este incluido).', onHand:(ctx)=>ctx.addMult(3*ctx.state.jokers.length),
+    dynDesc:()=>nowMult(3*S.jokers.length) },
+  { id:'pregon', name:'Pregonero', price:5, rarity:'común',
+    desc:'+30 Fichas por cada descarte que te quede.', onHand:(ctx)=>ctx.addChips(30*ctx.state.discards) },
+  { id:'funambulo', name:'Funambulista', price:5, rarity:'común',
+    desc:'+15 Mult si no te quedan descartes.', onHand:(ctx)=>{ if(ctx.state.discards===0) ctx.addMult(15); } },
+  { id:'cerdito', name:'Cerdito de Barro', price:4, rarity:'común',
+    desc:'Su precio de venta sube $3 al superar cada ciega.', extra:0, onBlindWin:(st,j)=>{ j.extra=(j.extra||0)+3; } },
+  { id:'vela', name:'Vela Encendida', price:5, rarity:'común',
+    desc:'+100 Fichas. Pierde 5 con cada mano jugada, hasta consumirse.', xtra:100,
+    onHand:(ctx)=>ctx.addChips(ctx.joker.xtra), afterHand:(st,j)=>{ j.xtra-=5; if(j.xtra<=0) removeJoker(j,'{n} se ha consumido'); },
+    dynDesc:(j)=>T('Ahora: +{n} Fichas',{n:j.xtra}) },
+  { id:'algodon', name:'Algodón de Azúcar', price:5, rarity:'común',
+    desc:'+20 Mult. Pierde 4 al final de cada ronda, hasta consumirse.', xtra:20,
+    onHand:(ctx)=>ctx.addMult(ctx.joker.xtra), onBlindWin:(st,j)=>{ j.xtra-=4; if(j.xtra<=0) removeJoker(j,'{n} se ha consumido'); },
+    dynDesc:(j)=>nowMult(j.xtra) },
+  { id:'disco', name:'Disco Rayado', price:5, rarity:'común',
+    desc:'+1 Mult por cada vez que hayas jugado ese tipo de mano en la partida.',
+    onHand:(ctx)=>ctx.addMult((ctx.state.played[ctx.handType]||0)+1) },
+  { id:'naipes', name:'Torre de Naipes', price:5, rarity:'común',
+    desc:'+2 Fichas por cada carta que quede por robar en el mazo.', onHand:(ctx)=>ctx.addChips(2*ctx.state.drawPile.length) },
+  { id:'pulpo', name:'Pulpo Crupier', price:4, rarity:'común', desc:'+1 al tamaño de mano.', passiveHand:1 },
+  { id:'barrendero', name:'Barrendero', price:4, rarity:'común', desc:'+1 descarte en cada ronda.', passiveDiscard:1 },
+  { id:'paparazzi', name:'Paparazzi', price:5, rarity:'común',
+    desc:'La primera figura (J,Q,K) que puntúa da ×2 Mult.', onScored:(ctx)=>{ if(ctx.card===ctx.scoring.find(isFace)) ctx.xMult(2); } },
+  { id:'charco', name:'Salto al Charco', price:4, rarity:'común', desc:'Todas las cartas que juegas puntúan.' },
+
+  { id:'escapista', name:'Escapista', price:6, rarity:'poco común',
+    desc:'Al empezar cada ciega ganas 3 manos y pierdes todos los descartes.', onRoundStart:(st)=>{ st.hands+=3; st.discards=0; } },
+  { id:'eco', name:'Murciélago Eco', price:6, rarity:'poco común',
+    desc:'Vuelve a puntuar cada 2, 3, 4 y 5.', again:(c)=>c.rank.id<=5 },
+  { id:'titiritero', name:'Titiritero', price:6, rarity:'poco común',
+    desc:'Vuelve a puntuar cada figura (J,Q,K).', again:(c)=>isFace(c) },
+  { id:'silla', name:'Silla Vacía', price:8, rarity:'poco común',
+    desc:'×1 Mult por cada hueco de Joker libre, contando el que ocupa ella.', onHand:(ctx)=>ctx.xMult(freeSlots()+1),
+    dynDesc:()=>nowX(freeSlots()+1) },
+  { id:'gato', name:'Gato Repetido', price:6, rarity:'poco común',
+    desc:'×3 Mult si ya habías jugado ese tipo de mano en esta ronda.', onHand:(ctx)=>{ if(ctx.state.handTypesThisRound.includes(ctx.handType)) ctx.xMult(3); } },
+  { id:'cofre', name:'Cofre Glotón', price:6, rarity:'poco común',
+    desc:'+2 Fichas por cada $1 que tengas.', onHand:(ctx)=>ctx.addChips(2*Math.max(0,ctx.state.money)),
+    dynDesc:()=>T('Ahora: +{n} Fichas',{n:2*Math.max(0,S.money)}) },
+  { id:'tragaperras', name:'Tragaperras', price:5, rarity:'poco común',
+    desc:'Gana +2 Mult permanente con cada reroll en la tienda.', xtra:0, onReroll:(j)=>{ j.xtra=(j.xtra||0)+2; },
+    onHand:(ctx)=>ctx.addMult(ctx.joker.xtra||0), dynDesc:(j)=>nowMult(j.xtra||0) },
+  { id:'plebeyo', name:'Plebeyo', price:6, rarity:'poco común',
+    desc:'Gana +1 Mult por cada mano seguida sin puntuar figuras. Si puntúas una, vuelve a 0.', xtra:0,
+    onHand:(ctx)=>{ ctx.joker.xtra = ctx.scoring.some(isFace) ? 0 : (ctx.joker.xtra||0)+1; ctx.addMult(ctx.joker.xtra); }, dynDesc:(j)=>nowMult(j.xtra||0) },
+  { id:'astronauta', name:'Astronauta', price:6, rarity:'poco común',
+    desc:'Gana ×0.1 Mult cada vez que usas un planeta.', xtra:0, onPlanet:(j)=>{ j.xtra=(j.xtra||0)+0.1; },
+    onHand:(ctx)=>ctx.xMult(1+(ctx.joker.xtra||0)), dynDesc:(j)=>nowX(1+(j.xtra||0)) },
+  { id:'polizon', name:'Polizón', price:6, rarity:'poco común',
+    desc:'×Mult +0.25 por cada ciega que hayas saltado en la partida.', onHand:(ctx)=>ctx.xMult(1+ctx.state.skips*0.25),
+    dynDesc:()=>nowX(1+S.skips*0.25) },
+  { id:'cartero', name:'Cartero Fantasma', price:6, rarity:'poco común',
+    desc:'Al empezar cada ciega te trae un tarot, si tienes hueco.',
+    onRoundStart:(st)=>{ if(st.consumables.length<st.consMax){ const l=CONSUMABLE_POOL.filter(c=>c.kind==='tarot'); st.consumables.push({...l[Math.floor(Math.random()*l.length)]}); } } },
+  { id:'salvavidas', name:'Salvavidas', price:5, rarity:'poco común',
+    desc:'Si te quedas sin manos con al menos el 25% del objetivo, superas la ciega. Después se rompe.', savior:true },
+  { id:'madera', name:'Mano de Madera', price:7, rarity:'poco común', desc:'Puedes hacer Color y Escalera con solo 4 cartas.' },
+
+  { id:'camaleon', name:'Camaleón', price:10, rarity:'raro',
+    desc:'Copia el efecto del Joker que tiene a su derecha.', copies:true,
+    dynDesc:(j)=>{ if(!S.jokers.includes(j)) return ''; const t=real(j); return t ? T('Copia a {n}',{n:T(t.name)}) : T('Ahora no copia nada'); } },
+  { id:'guardia', name:'Guardia Real', price:8, rarity:'raro',
+    desc:'Cada Rey que retienes en la mano da ×1.5 Mult.', onHeld:(ctx)=>{ if(ctx.card.rank.id===13) ctx.xMult(1.5); } },
+  { id:'subasta', name:'Subastero', price:9, rarity:'raro',
+    desc:'Gana ×0.25 Mult por cada carta que vendes. Se reinicia al vencer a un jefe.', xtra:0,
+    onSell:(j)=>{ j.xtra=(j.xtra||0)+0.25; }, onBlindWin:(st,j)=>{ if(st.blindType==='boss') j.xtra=0; },
+    onHand:(ctx)=>ctx.xMult(1+(ctx.joker.xtra||0)), dynDesc:(j)=>nowX(1+(j.xtra||0)) },
+  { id:'lunanueva', name:'Luna Nueva', price:8, rarity:'raro',
+    desc:'×3 Mult si todas las cartas que retienes son Picas o Tréboles.', onHand:(ctx)=>{ if(ctx.state.hand.every(c=>'SC'.includes(c.suit.id))) ctx.xMult(3); } },
 ];
+const isFace = c => c.rank.id>=11 && c.rank.id<=13;
+const nowMult = n => T('Ahora: +{n} Mult',{n:num(+n.toFixed(1))}), nowX = n => T('Ahora: ×{n} Mult',{n:num(+n.toFixed(2))});
+const hasJoker = id => !!S && S.jokers.some(j=>j.id===id);
+/* huecos: cada Joker Negativo trae el suyo */
+const jokerSlots = () => S.jokerMax + S.jokers.filter(j=>j.edition==='neg').length;
+const freeSlots = () => Math.max(0, jokerSlots()-S.jokers.length);
+const jokerFits = ed => ed==='neg' || freeSlots()>0;
+const handMax = () => S.handSize+S.roundHand+S.jokers.reduce((n,j)=>n+(j.passiveHand||0),0);
+/* el Joker cuyo efecto manda: el propio o, si es un Camaleón, el de su derecha */
+const COPYABLE = ['onHand','onScored','onHeld','again','onDiscard','onRoundStart','onBlindWin'];
+function real(j){
+  let i=S.jokers.indexOf(j), t=j;
+  while(t && t.copies) t = i<0 ? null : S.jokers[++i];
+  return t && (t===j || COPYABLE.some(k=>t[k])) ? t : null;
+}
+/* lo que recibe el gancho: la copia trabaja sobre un duplicado para no hacer crecer dos veces al original */
+const acting = (j,t) => t===j ? j : {...t};
+function removeJoker(j,msg){ const i=S.jokers.indexOf(j); if(i<0) return; S.jokers.splice(i,1); slotExit='fade'; if(msg) toast(T(msg,{n:T(j.name)})); }
 
 /* ---------------- Arte propio (SVG) para cada Joker ---------------- */
 /* ---------------- Ilustraciones de Jokers, consumibles, sobres, vales, ciegas, mazos y etiquetas ----------------
@@ -1916,6 +2081,270 @@ const { JOKER_ART, CONS_ART, MISC_ART, BACK_ART, TAG_ART, deckSvg } = (() => {
   doblon: label('#fff0a0','#c8961e', coin(-5,5,8.6)+coin(5,-4,9.6)+txt(5.4,.4,12,'#8a4a08','$')+txt(-6,15,12,'#fff','×2',2.6)),
   };
 
+  /* ---- segunda tanda de Jokers ---- */
+  const grin=(x,y,w,c='#8d1a27')=>p(`M${x-w} ${y}Q${x} ${y+w*.55} ${x+w} ${y}Q${x+w*.8} ${y+w*1.05} ${x} ${y+w*1.1}Q${x-w*.8} ${y+w*1.05} ${x-w} ${y}Z`,c,1.6)+q(`M${x-w*.7} ${y+w*.24}Q${x} ${y+w*.6} ${x+w*.7} ${y+w*.24}L${x+w*.6} ${y+w*.5}Q${x} ${y+w*.78} ${x-w*.6} ${y+w*.5}Z`,'#fff');
+  Object.assign(A,{
+  naranja: scene('#ffe08a','#b8431a', rays(40,54,16,'#fff',.2)+dots('8,20,2.4 72,24,3 66,90,2.2 12,88,3 60,10,1.8','#fff3c0',.7),
+    p('M44 22Q50 6 68 10Q64 26 44 24Z','#4fae3f')+l('M46 22Q56 18 64 12','#1f6a2c',1.4)+l('M40 26Q40 18 44 14','#7a4420',3.4)
+    +o(40,56,32,'#ff8a1e',2.6)+d(40,56,27.4,'#fff2cf')+[...Array(8)].map((_,i)=>at(40,56,1,i*45+22.5,q('M0 -4L-8.4 -20Q0 -28 8.4 -20Z',i%2?'#ffa83c':'#ff9a28')+l('M-2 -11L-4 -18M2 -13L3 -20','#ffd08a',1.2))).join('')
+    +eye(30,51,5.6,1,.6)+eye(50,51,5.6,-1,.6)+l('M22 43Q28 38 34 42M46 42Q52 38 58 43',INK,2.4)+d(22,61,4,'#f0525a',.5)+d(58,61,4,'#f0525a',.5)+grin(40,62,11)
+    +p('M66 78Q60 86 66 90Q72 86 66 78Z','#ffb03a',1.6)+p('M12 74Q7 81 12 84Q17 81 12 74Z','#ffb03a',1.6)+q('M16 46Q19 34 30 30Q22 38 20 48Z','#fff',.55)),
+
+  banda: sky('#38285e','#d8574a', d(40,40,26,'#ffcf7a',.8)+b(-2,34,18,70,'#241a40',0,0)+b(64,26,20,76,'#241a40',0,0)+dots('4,44,1.6 10,52,1.6 70,36,1.6 76,46,1.6 5,62,1.6 71,58,1.6','#ffe27a'), (()=>{
+    const m=(x,y,s,skin,c,cap,mood)=>at(x,y,s,0,p('M-22 46Q-22 20 0 20Q22 20 22 46Z',c)+p('M-14 -4Q-14 -18 0 -18Q14 -18 14 -4V6Q13 21 0 22Q-13 21 -14 6Z',skin)+cap+eye(-5.6,2,3.6,.8,.2)+eye(5.6,2,3.6,-.8,.2)+mood);
+    return m(17,42,.92,'#e8b088','#2f8f7a',p('M-15 -5Q-16 -22 0 -22Q16 -22 15 -5Z','#d8343c')+p('M13 -8L24 -13L21 -4L25 3Z','#d8343c',1.6)+dots('-8,-12,1.5 0,-15,1.5 8,-11,1.5','#fff'),l('M-5 13Q0 10 6 13',INK,2)+l('M-10 -3L-2 -1M10 -3L2 -1',INK,2.2))
+      +m(63,42,.92,'#c98a5e','#c8761a',p('M-17 -5Q-14 -20 2 -20Q16 -19 15 -5L24 -3L-17 -2Z','#3a66b8'),l('M-5 14H6',INK,2)+p('M2 13H12V15.6H2Z','#fff6e4',1)+l('M-10 -1L-2 -1M10 -1L2 -1',INK,2.2))
+      +m(40,58,1.12,'#ffe0bf','#6a3ab8',p('M-15 -4Q-24 -22 -28 -12Q-22 -34 -2 -20Q22 -36 28 -12Q24 -20 15 -4Q0 -12 -15 -4Z','#f0a92e')+o(-28,-11,3,'#ffd75a',1.5)+o(28,-11,3,'#ffd75a',1.5),grin(0,10,7)+l('M-10 -5L-2 -2M10 -5L2 -2',INK,2.2)); })()),
+
+  pregon: scene('#7ac0d8','#1d3358', q('M0 70H80V100H0Z','#3a5a78')+q('M4 70V44L12 34L20 44V70ZM60 70V40L69 28L78 40V70Z','#2a4668')+dots('12,50,2 69,48,2','#ffe27a'),
+    p('M8 102Q10 78 30 74H52Q70 78 72 102Z','#b3262e')+p('M32 74L40 92L50 74Z','#fff',1.6)+l('M20 84V100M62 84V100','#ffd75a',2.4)
+    +p('M25 44Q25 32 41 32Q57 32 57 44V58Q55 73 41 74Q27 73 25 58Z',G('#ffdcb8','#e8a47c'))+p('M22 46Q16 52 21 60Q18 66 25 68L28 50ZM60 46Q66 52 61 60Q64 66 57 68L54 50Z','#f4f4f0',1.8)
+    +p('M10 38Q22 14 41 16Q60 14 72 38Q56 30 41 36Q26 30 10 38Z','#22284e',2.2)+l('M14 35Q26 28 41 33Q56 28 68 35','#ffd75a',2)+p('M54 24Q62 10 70 16Q66 24 58 27Z','#ef3d45',1.6)
+    +eye(34,48,3.6,.6,.4)+eye(49,48,3.6,.6,.4)+p('M38 50Q41 46 45 50L46 56Q41 60 37 56Z','#f0a080',1.6)+e(41.5,65,6.4,5.4,'#7d1522',1.8)+q('M37 62.4H46L45 64.6H38Z','#fff')
+    +at(14,66,1,-16,p('M-9 8Q-9 -10 0 -11Q9 -10 9 8L12 12H-12Z',G('#ffe07a','#c07a14'))+o(0,14,3,'#a8650f',1.5)+b(-2,-22,4,11,'#7a4420',1.4,1.6))+l('M0 54Q-3 60 0 66M5 50Q2 54 3 58','#ffe9a0',2)
+    +at(64,78,1,8,b(-9,-14,18,26,'#fff3d0',1,1.8)+l('M-5 -8H5M-5 -3H5M-5 2H2','#a8804a',1.4)+e(0,-14,10.6,3,'#f0dca8',1.6)+e(0,12,10.6,3,'#f0dca8',1.6))),
+
+  funambulo: sky('#14183f','#6a4a9c', d(40,34,25,'#fff3c8',.95)+dots('30,26,4 48,42,5 50,22,2.6 32,44,2.4','#e6d6a0')+dots('8,12 70,16,1.3 12,48 72,54 6,30 76,34,1.2 64,6','#fff')+q('M0 100V84L10 76L18 86L28 78L40 88L52 80L62 88L72 78L80 84V100Z','#0e1130'),
+    l('M-2 78Q40 84 82 78',INK,4)+l('M-2 78Q40 84 82 78','#f0d9a0',2)
+    +l('M40 60L33 71L35 80M41 60L48 69L45 80',INK,7)+l('M40 60L33 71L35 80','#d8343c',4)+l('M41 60L48 69L45 80','#2f8fd0',4)+p('M30 79L38 79L37 83H28Z','#ffd75a',1.5)+p('M42 79L50 79L52 83H43Z','#ffd75a',1.5)
+    +p('M32 40H49L46 62H35Z','#d8343c')+q('M40.5 41H48L45.2 61H40.5Z','#2f8fd0')+o(40.5,48,1.7,'#ffe27a',1)+o(40.5,55,1.7,'#ffe27a',1)
+    +l('M34 43L20 50M47 43L61 47',INK,6.4)+l('M34 43L20 50','#d8343c',3.6)+l('M47 43L61 47','#2f8fd0',3.6)+l('M2 54L78 44',INK,5)+l('M2 54L78 44','#c98a4a',2.6)+o(20,51,3,'#ffe0bf',1.5)+o(61,47,3,'#ffe0bf',1.5)
+    +o(40.5,31,9.6,'#ffe0bf',2)+p('M31 28Q32 18 25 14Q38 12 41 21Q44 11 57 15Q49 19 50 28Q40 23 31 28Z','#f0a92e',1.8)+o(25,14,2.4,'#fff',1.3)+o(57,15,2.4,'#fff',1.3)+eye(37,31,2.7,0,.7)+eye(44.4,31,2.7,0,.7)+e(41,37,1.8,2,'#7d1522',1.2)),
+
+  cerdito: scene('#ffd0a0','#8a3a2a', lozenges('#fff',.09)+q('M0 80H80V100H0Z','#6a2c22'),
+    p('M14 64L12 86H24L26 74ZM52 74L54 86H66L66 64Z','#c8603c')+l('M10 50Q2 48 4 40Q8 38 8 43',INK,3)
+    +e(40,54,31,25,G('#f09a6a','#c05a34'),2.6)+p('M34 31L46 31',"none",0)+b(30,30,20,5,'#4a1c14',2,1.8)+o(40,20,9.6,'#ffc83a')+`<circle cx="40" cy="20" r="6" fill="none" stroke="#a8690f" stroke-width="1.2"/>`+txt(40.3,24.4,12,'#8a4a08','$')+b(31,31.4,18,3,'#4a1c14',1,0)
+    +p('M50 36L58 22L66 38Z','#d8744a')+p('M55 35L58.4 27L62.4 36Z','#ffc0a0',0)+e(64,58,10,9,'#ffb890',2.2)+e(61,58,1.9,3,INK,0)+e(67,58,1.9,3,INK,0)+eye(50,48,4,1,.4)+eye(63,45,3.4,.4,.6)+l('M50 68Q57 73 64 70',INK,2.2)+d(45,59,4,'#ef4a4a',.4)
+    +l('M20 40L26 48L21 54L28 60M26 48L33 47',INK,1.6)+q('M14 46Q18 34 30 34Q20 40 18 52Z','#fff',.5)+at(28,68,.75,-12,q(club,'#7a2c1c',.6))+coin(10,90,5)+coin(20,93,5)+coin(70,92,5.4)),
+
+  vela: scene('#6a4aa8','#120a28', d(40,24,34,'#ffb84a',.25)+d(40,24,20,'#ffe08a',.35)+dots('10,16 70,12,1.2 8,56 72,50 66,30','#ffe9b0'),
+    p('M40 2Q56 18 50 30Q47 38 40 38Q32 38 30 30Q26 20 40 2Z',G('#ffd23f','#f0561a'))+q('M40 14Q48 24 45 31Q43 35 40 35Q35 34 35 29Q34 22 40 14Z','#fff6c0')+l('M40 32V42',INK,3)
+    +p('M23 46Q24 39 40 39Q56 39 57 46V88H23Z',G('#fffaf0','#dcc9a4'),2.4)+p('M22 46Q22 40 40 40Q58 40 58 46Q58 52 53 51Q52 66 48.6 66Q45 66 45 54Q42 51 38 54Q38 60 35 60Q32 60 32 53Q29 51 28.4 56Q28 72 25 72Q22 72 22 46Z','#fffef8',1.8)
+    +eye(33,65,4.6,.4,-1.2)+eye(48,65,4.6,-.4,-1.2)+l('M28 57Q32 55 36 58M45 58Q49 55 53 57',INK,2)+p('M36 76Q40.5 73 45 76Q44 81 40.5 81Q37 81 36 76Z','#7d1522',1.6)+q('M54 68Q52 74 54 76Q57 74 54 68Z','#8fd0ff')
+    +p('M12 88H68Q66 98 54 98H26Q14 98 12 88Z',G('#e8b84a','#8a5410'),2.2)+l('M68 91Q77 90 75 97',INK,4.6)+l('M68 91Q76 90 74.6 96','#e8b84a',2.4)),
+
+  algodon: scene('#aef0ff','#e85a9a', q([...Array(8)].map((_,i)=>`M40 -10L${i*20-40} 104H${i*20-30}Z`).join(''),'#fff',.45),
+    p('M31 66H49L42 102H38Z',G('#fff8ea','#d8b070'),2.2)+l('M34 72L46 78M35 80L44 85M37 88L42 91','#e85a9a',2)
+    +p('M40 70Q28 76 20 68Q6 66 10 52Q2 42 13 34Q14 20 28 20Q38 8 50 17Q66 14 67 30Q78 38 70 50Q74 64 59 67Q52 76 40 70Z',G('#ffd0ea','#ff7ab8'),2.4)
+    +l('M20 34Q28 26 36 30M48 26Q58 26 59 36M17 54Q22 62 32 60M50 63Q60 62 63 54M44 20Q40 24 42 28','#fff',2.4,.8)+l('M14 44Q18 40 22 44M60 44Q64 48 68 44','#e0509a',1.8,.8)
+    +eye(32,43,5,.8,.4)+eye(49,43,5,-.8,.4)+d(25,51,4,'#e0407a',.5)+d(56,51,4,'#e0407a',.5)+grin(40.5,51,6.6)+l('M27 35L34 36M54 35L47 36',INK,2)+spark(14,16,6)+spark(68,80,6)+spark(12,84,5)),
+
+  disco: scene('#ff9a5a','#6a1a4a', rays(40,50,20,'#ffe9a0',.14),
+    o(40,50,36,'#1c1624',2.4)+[32,28,24,20].map(r=>`<circle cx="40" cy="50" r="${r}" fill="none" stroke="#4a4058" stroke-width="1.3"/>`).join('')+q('M40 50L12 28A36 36 0 0 1 26 17ZM40 50L68 72A36 36 0 0 1 54 83Z','#fff',.2)
+    +o(40,50,17,'#ffcf4a',2)+eye(33.6,46,4,.4,0)+eye(46.4,46,4,-.4,0)+l('M29 40L37 41.6M51 40L43 41.6',INK,2)+l('M33 56L36 54L39 57L42 54L45 57L48 55',INK,2)+d(40,50,1.6,INK)
+    +q('M50 12L54 24L49 30L57 37L62 30L70 32L66 20Z','#d8703e')+l('M50 14L54 24L49 30L57 37L62 30L73 34',INK,2.4)+at(69,17,1,18,p('M-7 -7Q2 -9 9 1L2 8L-1 1L-7 3Z','#2c2438',2)+l('M-4 -4Q2 -4 5 1','#5a5070',1.3))
+    +at(12,16,1,-10,l('M0 8V-6L9 -9V5',INK,2.6)+e(-3,8,3.6,2.8,INK,0)+e(6,5,3.6,2.8,INK,0))+at(66,90,.9,12,l('M0 6V-8Q6 -6 6 0',INK,2.6)+e(-3,6,3.6,2.8,INK,0))),
+
+  naipes: scene('#7ad0b0','#143a4a', rays(40,40,14,'#fff',.1)+q('M0 86H80V100H0Z','#7a4420')+l('M0 86H80',INK,2.2), (()=>{
+    const c=(x,y,r,s,k)=>at(x,y,1,r,b(-8.6,-13,17.2,26,'#fff8ea',2,1.9)+at(0,0,.62,0,q(s,k))), pr=(x,y,a,ka,z,kz)=>c(x-6.6,y,16,a,ka)+c(x+6.6,y,-16,z,kz), fl=(x,y,w)=>b(x-w/2,y-1.7,w,3.4,'#e6d4ac',1,1.7);
+    return fl(40,59,52)+fl(40,31.4,28)+pr(18,73,heart,RED,spade,NAV)+pr(40,73,club,GRN,diam,ORA)+pr(62,73,spade,NAV,heart,RED)+pr(29,45.4,diam,ORA,club,GRN)+pr(51,45.4,heart,RED,spade,NAV)+pr(40,18,club,GRN,heart,RED); })()
+    +l('M6 30Q12 26 10 20M72 22Q68 16 72 10','#fff',2,.6)),
+
+  pulpo: sky('#3ac0d0','#0c2a5c', dots('10,14,3 16,30,2 70,20,3.4 74,38,2 8,50,2.4 66,8,2','#d8fbff',.6)+l('M4 100Q8 84 4 74M74 100Q70 86 76 72','#1f8a5a',4),
+    [['M26 62Q6 62 6 78Q6 90 16 88',1],['M54 62Q74 62 74 78Q74 90 64 88',1],['M32 66Q22 78 28 94',1],['M48 66Q58 78 52 94',1]].map(([t])=>l(t,INK,11.4)+l(t,'#b03a9c',7.6)).join('')
+    +p('M14 40Q14 8 40 8Q66 8 66 40Q66 54 58 66Q40 76 22 66Q14 54 14 40Z',G('#ff8ad8','#a8308c'),2.6)+q('M20 38Q20 18 34 14Q26 24 26 40Z','#fff',.45)+dots('52,18,3 58,26,2.2 46,13,1.8','#ffc0ec',.9)
+    +eye(30,40,7,1.4,1)+eye(50,40,7,-1.4,1)+l('M21 29Q28 25 36 30M44 30Q52 25 59 29',INK,2.4)+p('M34 55Q40 52 46 55Q45 61 40 61Q35 61 34 55Z','#5a1048',1.8)+d(22,51,3.6,'#ff5a8a',.6)+d(58,51,3.6,'#ff5a8a',.6)
+    +mini(14,84,-18,'A',RED,1)+mini(66,84,18,'K',NAV,1)+mini(29,92,-8,'7',GRN,1)+mini(51,92,8,'Q',ORA,1)+dots('8,70,1.5 72,70,1.5 27,78,1.5 53,78,1.5','#ffc0ec')),
+
+  barrendero: scene('#ffd98a','#7a5a2a', q('M0 76H80V100H0Z','#b88a4a')+l('M0 76H80M0 88H80M20 76V88M54 76V88M36 88V100M70 88V100','#7a5420',1.6)+b(0,0,80,18,'#9c6a3a',0,0),
+    l('M62 -4L42 46',INK,9)+l('M62 -4L42 46','#c98a4a',5.4)+l('M60.6 0L43 44','#f0c08a',1.4,.8)
+    +p('M30 42L52 50L47 60L25 52Z','#d8343c')+p('M25 51L48 60Q50 80 44 92Q30 94 4 82Q18 70 25 51Z',G('#ffe07a','#d08a1e'),2.4)+l('M30 56Q24 72 14 82M36 59Q32 76 24 87M42 61Q42 78 36 90','#9c6210',1.6)
+    +eye(27,66,4.4,1,.4)+eye(38,69,4.4,1,.4)+l('M23 60L31 62M43 65L35 64',INK,2.2)+l('M25 77Q30 81 35 79',INK,2.2)
+    +mini(62,78,24,'2',NAV,1.05)+mini(70,62,-28,'5',RED,.95)+mini(56,92,72,'3',GRN,1)+q('M52 74Q48 70 54 68Q58 64 60 70Q56 76 52 74Z','#fff',.55)+dots('50,84,2.4 66,92,2 74,80,1.8 74,50,1.6','#fff',.7)),
+
+  escapista: scene('#c84a5a','#2a0c24', q('M0 0H14Q18 50 6 100H0ZM80 0H66Q62 50 74 100H80Z','#8a1a30')+l('M8 0Q12 50 3 100M72 0Q68 50 77 100','#5a0c1c',2)+d(40,58,34,'#ffe9a0',.2),
+    p('M12 36L20 22H64L70 36Z','#6a3a1c')+q('M17 34L22 25H62L66 34Z','#120812')+eye(32,31,4.4,1,-.6)+eye(47,31,4.4,1,-.6)+l('M27 25L35 26.6M52 25L44 26.6',INK,2)
+    +p('M10 20L18 6H66L72 20Q40 26 10 20Z',G('#c98a4a','#7a4420'),2.4)+l('M16 11H68M27 6L22 21M56 6L60 21','#ffd75a',2.6)
+    +b(10,36,60,48,G('#b87a3e','#5a3014'),2,2.6)+l('M10 52H70M10 68H70','#4a2410',1.8)+b(10,36,7,48,'#d8a03a',0,1.8)+b(63,36,7,48,'#d8a03a',0,1.8)
+    +[['M12 40L68 80'],['M68 40L12 80']].map(([t])=>l(t,INK,7)+`<path d="${t}" fill="none" stroke="#c4d2de" stroke-width="4" stroke-dasharray="6 3"/>`).join('')
+    +p('M34 56V50Q34 44 40 44Q46 44 46 50V56',"none",0)+l('M34 58V51Q34 45 40 45Q46 45 46 51V58',INK,5.6)+l('M34 58V51Q34 45 40 45Q46 45 46 51V58','#e8eef2',2.8)+b(29,56,22,18,G('#ffd75a','#b8741a'),3,2.2)+d(40,63,2.8,INK)+q('M39 63H41L42 70H38Z',INK)
+    +p('M20 97Q18 88 30 87H50Q62 88 60 97Z','#3a1420',1.8)),
+  });
+
+  Object.assign(A,{
+  eco: sky('#1a1440','#7a3a8c', d(40,42,22,'#ffe9b0',.9)+[28,36,45,55].map((r,i)=>`<circle cx="40" cy="52" r="${r}" fill="none" stroke="#c9a0ff" stroke-width="2.4" opacity="${.75-i*.15}"/>`).join('')+q('M0 0H80V6L72 18L66 6L56 14L50 4L30 4L24 16L16 5L8 20L0 8Z','#0e0a28'),
+    p('M30 48Q18 26 2 28Q8 38 3 48Q10 46 12 56Q18 52 22 62Q26 56 32 62Z','#5a3a9c',2.2)+p('M50 48Q62 26 78 28Q72 38 77 48Q70 46 68 56Q62 52 58 62Q54 56 48 62Z','#5a3a9c',2.2)+l('M28 48Q16 36 5 31M26 54Q20 48 12 54M52 48Q64 36 75 31M54 54Q60 48 68 54','#2c1a5c',1.5)
+    +p('M27 36L24 16L38 28ZM53 36L56 16L42 28Z','#6a48b0')+p('M29 31L27.4 22L34 28ZM51 31L52.6 22L46 28Z','#ff9ac0',0)+e(40,48,17,20,G('#9a78e0','#4a2c8c'),2.4)+e(40,60,9,7,'#c9a8ff',0)
+    +eye(33.6,43,5,.4,.4)+eye(46.4,43,5,-.4,.4)+p('M37.6 49L42.4 49L40 52Z',INK,0)+e(40,58,5.6,5,'#5a1030',1.7)+q('M36.4 55L38 59L39.4 55ZM40.6 55L42 59L43.6 55Z','#fff')+p('M34 67L32 74L36 71L38 75L39 68ZM46 67L48 74L44 71L42 75L41 68Z','#ffb03a',1.4)
+    +[['2',14,82,-14,RED],['3',31,90,-5,GRN],['4',49,90,5,NAV],['5',66,82,14,ORA]].map(([t,x,y,r,c])=>mini(x,y,r,t,c,.9)).join('')),
+
+  titiritero: scene('#d8465a','#2c0a24', q('M0 0H16Q10 40 18 84H0ZM80 0H64Q70 40 62 84H80Z','#9c1a34')+l('M6 0Q2 40 8 84M74 0Q78 40 72 84','#5a0c1c',2)+q('M0 84H80V100H0Z','#8a5424')+l('M0 84H80',INK,2),
+    l('M22 18L24 52M40 18V34M58 18L56 52M31 20L34 74M49 20L46 74','#ffeeb0',1.3)+p('M8 14L70 8L72 15L10 21Z','#c98a4a')+p('M36 2H43L46 27H38Z','#a8683a')
+    +p('M50 -4Q66 -4 64 8Q60 16 54 13Q50 20 45 15Q40 18 38 12Q33 12 34 5Q40 -4 50 -4Z','#fff',2)+l('M45 15Q46 10 44 7M54 13Q54 9 52 6',INK,1.5)
+    +l('M35 72L31 86M45 72L49 86',INK,7)+l('M35 72L31 86M45 72L49 86','#2f5fb8',4)+p('M24 85H33L34 90H23ZM47 85H56L57 90H46Z',INK,0)
+    +l('M32 58L22 55M48 58L58 55',INK,7)+l('M32 58L22 55M48 58L58 55','#2f8f5a',4)+o(21,55,3.2,'#f0c08a',1.6)+o(59,55,3.2,'#f0c08a',1.6)
+    +p('M29 54H51L48 76H32Z','#2f8f5a')+l('M40 55V75','#ffd75a',2)+d(35,62,1.4,'#ffd75a')+d(45,62,1.4,'#ffd75a')
+    +p('M28 40Q28 33 40 33Q52 33 52 40V46Q51 55 40 56Q29 55 28 46Z','#f0c08a')+p('M27 38L28 25L34 31L40 23L46 31L52 25L53 38Q40 33 27 38Z','#ffd75a',2)+o(40,23,2,'#ef3d45',1.2)
+    +eye(35,43,3,0,-.8)+eye(45,43,3,0,-.8)+l('M35 49V55M45 49V55',INK,1.4)+b(35.6,49.4,8.8,4.2,'#fff',1,1.3)+d(31,48,2.4,'#ef4a4a',.6)+d(49,48,2.4,'#ef4a4a',.6)),
+
+  silla: scene('#5a6ab8','#0c0c24', q('M28 -2H52L76 90H4Z','#fff6c8',.3)+q('M33 -2H47L62 90H18Z','#fff6c8',.3)+e(40,88,34,9,'#ffe9a0',0),
+    p('M22 60L17 92H23L28 62ZM58 60L63 92H57L52 62Z','#8a4f22')+p('M30 64L29 84H34L35 64ZM50 64L51 84H46L45 64Z','#5a3014',1.6)
+    +p('M24 58V22Q24 8 40 8Q56 8 56 22V58Z',G('#c98a4a','#7a4420'),2.4)+p('M29 54V24Q29 14 40 14Q51 14 51 24V54Z',G('#f0525a','#9c1a34'),1.8)+dots('35,24,1.6 45,24,1.6 40,33,1.6 35,42,1.6 45,42,1.6','#ffd75a')+l('M30 28L50 50M50 28L30 50','#7d1426',1,.7)+o(24,17,4,'#ffd75a',1.7)+o(56,17,4,'#ffd75a',1.7)+p('M34 9L36 2L40 6L44 2L46 9Z','#ffd75a',1.7)
+    +p('M18 56Q40 48 62 56L60 66Q40 72 20 66Z',G('#ff6a70','#a81a34'),2.2)+q('M23 57Q36 52 50 54Q34 56 24 61Z','#fff',.5)
+    +at(40,60,.85,0,p('M-10 3Q-12 -10 -20 -6Q-15 -18 0 -9Q15 -18 20 -6Q12 -10 10 3Q0 -2 -10 3Z','#8a45d6',2)+q('M0 -9Q15 -18 20 -6Q12 -10 10 3Q5 0 0 0Z','#1fa392')+o(-20,-5,2.6,'#ffd75a',1.3)+o(20,-5,2.6,'#ffd75a',1.3))+dots('12,30,1.4 68,36,1.4 14,66,1 66,70,1.2 60,20,1','#ffe9a0')),
+
+  gato: scene('#ffc46a','#8a2a3a', d(40,46,34,'#fff0c0',.45)+rays(40,46,12,'#fff',.12), (()=>{
+    const c=(f,g,op)=>`<g opacity="${op}">`+l('M54 82Q74 82 70 64Q68 56 74 52',INK,8.4)+l('M54 82Q74 82 70 64Q68 56 74 52',f,5)+p('M22 92Q20 62 40 60Q60 62 58 92Z',f,2.2)+p('M20 40L18 16L33 28H47L62 16L60 40Q62 62 40 64Q18 62 20 40Z',f,2.4)+q('M22.6 30L21.6 21.6L29 27.6ZM57.4 30L58.4 21.6L51 27.6Z','#ff9ab0')
+      +e(31,42,6.4,6.8,g,1.8)+e(49,42,6.4,6.8,g,1.8)+e(31.6,42,1.8,5.4,INK,0)+e(48.4,42,1.8,5.4,INK,0)+d(30,39.6,1.4,'#fff')+d(47,39.6,1.4,'#fff')+p('M37.6 49.6H42.4L40 52.4Z','#ff9ab0',1)+l('M40 52.4Q38 57 34 55M40 52.4Q42 57 46 55','#ffd0d8',1.5)+l('M24 50L12 47M24 53L12 55M56 50L68 47M56 53L68 55','#ffd0d8',1.1,.8)
+      +l('M28 62Q40 70 52 62','#ef3d45',4.4)+o(40,68,4,'#ffd75a',1.5)+'</g>';
+    return at(-9,-7,.94,0,c('#7a5ab0','#b8f0ff',.55))+at(7,6,.96,0,c('#2c2440','#ffe45a',1)); })()+txt(66,22,17,'#fff','×3',3)),
+
+  cofre: scene('#4ab0a0','#0c2a3c', rays(40,44,16,'#ffe27a',.3),
+    d(40,46,26,'#ffe27a',.35)+p('M12 34Q12 6 40 6Q68 6 68 34L64 40H16Z',G('#b8683a','#6a3014'),2.6)+l('M24 10V38M56 10V38','#e8b84a',5)+l('M21.6 11V38M26.6 9V38M53.6 9V38M58.6 11V38',INK,1.2)+q('M17 38Q18 20 40 19Q62 20 63 38Z','#2a100c')
+    +eye(31,30,5.4,1,1)+eye(49,30,5.4,-1,1)+l('M24 22L36 25M56 22L44 25',INK,2.4)
+    +[[20,48],[30,45],[41,44],[52,45],[61,48],[25,52],[36,50],[47,50],[56,52]].map(([x,y])=>coin(x,y,6.4)).join('')+p('M36 44L41 36L47 42L43 49Z','#5ae0f0',1.6)+p('M18 45L23 38L28 44Z','#ff5a7a',1.6)
+    +q('M15 54L20 47L25 54L30 47L35 54L40 47L45 54L50 47L55 54L60 47L65 54Z','#fff')+l('M15 54L20 47L25 54L30 47L35 54L40 47L45 54L50 47L55 54L60 47L65 54',INK,1.7)
+    +b(11,54,58,34,G('#c87a44','#6a3014'),2,2.6)+l('M11 66H69M11 77H69','#5a2810',1.6)+b(20,54,7,34,'#e8b84a',0,1.7)+b(53,54,7,34,'#e8b84a',0,1.7)+b(33,52,14,16,'#ffd75a',2,2)+d(40,58,2.6,INK)+q('M39 58H41L42 65H38Z',INK)+coin(12,92,5.6)+coin(24,94,5)+coin(67,93,5.6)+spark(66,14,6)+spark(12,20,5)),
+
+  tragaperras: scene('#ff8a4a','#5a1244', rays(40,46,18,'#ffe9a0',.18),
+    l('M66 50H73V26',INK,7)+l('M66 50H73V26','#c4d2de',3.8)+o(73,21,6.4,'#ef3d45',2)
+    +p('M12 26Q12 6 39 6Q66 6 66 26V88H12Z',G('#ff5a5f','#a81a3c'),2.6)+p('M18 26Q18 12 39 12Q60 12 60 26Z','#ffd75a',2)+txt(39,24,12,'#a81a3c','777')+dots('14,16,1.8 22,8,1.8 56,8,1.8 64,16,1.8','#fff3c0')
+    +b(16,30,46,24,'#fffaf0',3,2.2)+l('M31.4 30V54M46.6 30V54',INK,2)+eye(23.6,42,5.4,.6,0)+eye(54.4,42,5.4,-.6,0)+at(39,42,.95,0,p('M-2 -5Q4 -10 6 -6M-2 -5Q-4 0 -5 2',"none",0)+l('M0 -8Q-5 -4 -5 3M0 -8Q5 -4 5 1','#2f8a3c',1.8)+o(-5,5,3.8,'#ef3d45',1.4)+o(5,3.6,3.8,'#ef3d45',1.4))
+    +b(20,60,38,8,'#3a0c20',3,2)+q('M23 61H29V65H23ZM31 61H37V65H31ZM39 61H45V65H39ZM47 61H53V65H47Z','#fff')+b(14,74,50,14,'#ffd75a',2,2)+o(24,81,3.6,'#3aa9e8',1.5)+o(35,81,3.6,'#4cc46a',1.5)+b(44,78,15,6,'#5a1244',2,1.5)
+    +b(8,87,62,9,'#7a4420',2,2.2)+coin(22,94,5)+coin(33,96,5)+coin(48,94,5)+spark(12,40,4.6)+spark(70,64,5)),
+
+  plebeyo: sky('#ffe0a0','#e8955a', d(62,20,11,'#fff6d0')+q('M0 62Q20 52 42 60T82 56V100H0Z','#c8a040')+l('M6 66L4 74M16 62L14 72M66 62L64 72M76 62L74 70','#8a6a1c',2),
+    l('M68 24V100',INK,6)+l('M68 24V100','#a8683a',3.2)+l('M60 8V20Q60 28 68 28Q76 28 76 20V8M68 6V28',INK,5)+l('M60 8V20Q60 28 68 28Q76 28 76 20V8M68 6V28','#c4d2de',2.6)
+    +p('M4 102Q6 80 24 76H46Q62 80 64 102Z','#7a5a34')+p('M24 77L35 92L46 77Z','#e8d8b0',1.6)+l('M14 90L22 88M50 90L56 94',INK,1.6)+b(12,92,11,9,'#c8562e',0,1.6)+l('M10 94L14 95M21 92L25 91',INK,1.2)
+    +p('M20 48Q20 40 35 40Q50 40 50 48V60Q49 75 35 77Q21 75 20 60Z',G('#f4c898','#d08a5a'))+p('M22 62Q28 66 35 63Q42 66 48 62Q50 78 35 82Q20 78 22 62Z','#9c5a24',1.9)+l('M30 70Q35 73 40 70','#4a1c0c',2)
+    +p('M-2 44Q12 32 20 40Q35 46 50 40Q58 32 72 44Q36 60 -2 44Z','#f0c850',2.2)+p('M18 41Q18 18 35 18Q52 18 52 41Q35 48 18 41Z',G('#ffe07a','#d09a2a'),2.2)+l('M18 37Q35 44 52 37','#c8343c',4)+l('M24 24L22 36M31 20L30 40M40 20L41 40M47 25L49 36','#a8741a',1.2)+l('M12 42L8 45M60 42L64 45','#a8741a',1.4)
+    +eye(28.6,54,3.6,.6,.2)+eye(41.4,54,3.6,.6,.2)+l('M24 50L32 51.6M46 50L38 51.6',INK,2.2)+e(35,60,3.4,2.8,'#e89a6a',1.5)),
+
+  astronauta: scene('#3a3a9c','#06061c', dots('8,10 20,22,1.3 70,12 74,40,1.2 6,58 12,84,1.3 72,76 60,6,1.2 30,6','#fff')+o(64,22,9,'#ff9a5a',1.8)+l('M50 26Q64 32 78 16','#ffe0a0',2.6)+o(12,36,5,'#5ae0b0',1.6),
+    p('M8 102Q8 80 26 76H54Q72 80 72 102Z',G('#ffffff','#a8b8cc'),2.4)+b(26,84,28,14,'#5f7084',2,1.8)+o(33,91,3,'#ef3d45',1.3)+o(41,91,3,'#ffd75a',1.3)+b(46,88,6,6,'#5ae0f0',1,1.2)
+    +o(40,48,30,G('#ffffff','#b0c0d4'),2.6)+b(5,42,8,14,'#c8d4e0',3,2)+b(67,42,8,14,'#c8d4e0',3,2)+l('M70 42V28',INK,3)+o(70,26,3,'#ef3d45',1.4)
+    +e(40,49,23,20,'#141a4a',2.4)+p('M24 52Q24 36 40 36Q56 36 56 52Q55 66 40 67Q25 66 24 52Z','#ffdcb8',0)+p('M24 48Q26 34 42 35Q55 36 56 48Q48 40 40 42Q32 40 24 48Z','#7a3a1c',0)
+    +eye(33,51,4.2,1,-.8)+eye(47,51,4.2,1,-.8)+grin(40,58,6)+q('M20 46Q22 32 36 30Q26 38 25 52Z','#fff',.7)+q('M56 60Q60 54 59 46Q63 54 58 62Z','#fff',.6)+spark(16,18,5)),
+
+  polizon: sky('#8ad8f0','#1c5a8c', q('M0 26Q10 16 22 24Q34 14 46 24Q62 14 82 26V0H0Z','#fff',.6)+l('M66 0V50M8 0V60','#7a4a24',4)+l('M66 6L20 -4M66 20L8 40','#e8d0a0',1.4),
+    q('M-2 70H82V102H-2Z','#a8683a')+l('M-2 78H82M-2 88H82M20 70V78M58 70V78M38 78V88M12 88V100M66 88V100','#5a2d14',1.7)
+    +e(40,30,25,8,'#3a1c0c',2.2)+p('M26 30Q26 14 40 14Q54 14 54 30L53 40H27Z','#f0c090')+p('M24 23Q25 8 41 8Q56 9 56 23Q40 16 24 23Z','#3a66b8')+p('M54 21L64 19L58 26L62 32L54 27Z','#3a66b8',1.6)+dots('32,15,1.5 40,12.4,1.5 48,15,1.5','#fff')
+    +eye(34,28,4.2,1.6,0)+eye(47,28,4.2,1.6,0)+l('M29 21.4L37 23M52 21.4L44 23',INK,1.9)
+    +p('M15 32Q40 42 65 32Q72 60 63 90Q40 98 17 90Q8 60 15 32Z',G('#c8803e','#6a3414'),2.6)+l('M27 38Q23 64 28 92M40 40V95M53 38Q57 64 52 92','#4a2410',1.7)+l('M12.6 46Q40 56 67.4 46M12.6 78Q40 88 67.4 78',INK,7)+l('M12.6 46Q40 56 67.4 46M12.6 78Q40 88 67.4 78','#8a9cb0',4)
+    +p('M26 34Q24 28 29 29Q34 29 33 38Q28 40 26 34ZM54 34Q56 28 51 29Q46 29 47 38Q52 40 54 34Z','#f0c090',1.7)+at(40,65,1.15,-8,b(-11,-6,22,12,'#fff3d0',1,1.6)+l('M-5 4V-3M-8 0L-5 -3.4L-2 0M5 4V-3M2 0L5 -3.4L8 0',RED,1.9))),
+
+  cartero: sky('#24204e','#5a8a9c', d(18,20,10,'#fff0c0')+dots('40,8 60,14 72,30,1.2 6,44 74,60 34,20,.8','#fff')+q('M0 84Q30 76 80 86V100H0Z','#1c3a48'),
+    p('M14 88Q10 40 22 28Q30 20 40 20Q52 20 59 29Q70 42 66 88L58 80L50 90L41 81L32 91L23 81Z',G('#f4fcff','#9cc8dc'),2.4)+q('M20 76Q18 46 26 34Q24 56 26 76Z','#fff',.8)
+    +p('M18 30Q18 12 40 11Q62 12 62 30Q40 24 18 30Z','#2f5fb8',2.2)+p('M18 29Q40 22 62 29L66 35Q40 28 14 35Z','#16264d',1.8)+b(33,14,14,10,'#ffd75a',2,1.7)+l('M34 15.4L40 20L46 15.4',INK,1.3)
+    +e(31,45,5,6.4,INK,0)+e(49,45,5,6.4,INK,0)+d(32.6,42.6,1.8,'#fff')+d(50.6,42.6,1.8,'#fff')+e(40,56,4.4,5,'#2c3a5c',0)+d(24,53,3.4,'#ff9ab8',.7)+d(56,53,3.4,'#ff9ab8',.7)
+    +l('M22 40L58 78',INK,5)+l('M22 40L58 78','#a8683a',2.8)+at(58,78,1,8,b(-13,-8,26,19,'#a8683a',3,2)+p('M-13 -8H13L10 3H-10Z','#c98a4a',1.7)+o(0,3,2,'#ffd75a',1.1))
+    +at(16,66,1,-14,b(-13,-9,26,18,'#fff8ea',1.4,2)+l('M-12 -8L0 2L12 -8',INK,1.7)+at(0,3,.44,0,p(heart,RED,2.4)))+at(66,56,.8,18,mini(0,0,0,'?',NAV,1.1))),
+
+  salvavidas: sky('#ffe6a0','#4ac0d8', d(62,18,10,'#fff')+q('M0 40Q10 34 20 40T40 40T60 40T80 40V100H0Z','#2f9ac8')+l('M0 40Q10 34 20 40T40 40T60 40T80 40','#d8f8ff',2.4), (()=>{
+    const seg=[0,1,2,3].map(i=>{ const a=i*90+22.5, c=t=>[(40+Math.cos(t*Math.PI/180)*31).toFixed(1),(50+Math.sin(t*Math.PI/180)*31).toFixed(1)], k=t=>[(40+Math.cos(t*Math.PI/180)*15).toFixed(1),(50+Math.sin(t*Math.PI/180)*15).toFixed(1)]; const [x,y]=c(a),[u,v]=c(a+45),[w,z]=k(a+45),[m,n]=k(a); return p(`M${x} ${y}A31 31 0 0 1 ${u} ${v}L${w} ${z}A15 15 0 0 0 ${m} ${n}Z`,'#ef3d45',1.8); }).join('');
+    return p('M40 18.6A31.4 31.4 0 1 1 39.9 18.6ZM40 35A15 15 0 1 0 40.1 35Z','#fffaf0',2.6).replace(/<path /g,'<path fill-rule="evenodd" ')+seg+`<circle cx="40" cy="50" r="31.4" fill="none" stroke="${INK}" stroke-width="2.6"/><circle cx="40" cy="50" r="15" fill="none" stroke="${INK}" stroke-width="2.4"/>`; })()
+    +l('M12 28Q2 50 14 74M68 28Q78 50 66 74','#f0d9a0',3)+eye(28,29,5,1.4,.8)+eye(52,29,5,-1.4,.8)+l('M21 21Q27 17 33 21M47 21Q53 17 59 21',INK,2.2)
+    +l('M30 72Q40 79 50 72',INK,2.6)+q('M18 33Q24 24 34 21Q26 28 23 38Z','#fff',.7)
+    +p('M-2 78Q8 70 18 78T38 78T58 78T82 77V102H-2Z','#1f7ab0',2)+l('M4 88Q12 82 20 88M34 92Q42 86 50 92M60 86Q67 81 74 86','#a8ecff',2)),
+  camaleon: scene('#d8f07a','#1f6a4a', q('M-4 0Q20 10 14 34Q0 30 -4 0ZM84 6Q60 12 66 34Q82 30 84 6Z','#2f9a5a')+q('M84 100Q60 96 62 78Q78 80 84 100Z','#1c7a48'),
+    l('M-4 80Q30 74 84 84',INK,10)+l('M-4 80Q30 74 84 84','#8a5a2c',6.4)+l('M0 78Q30 73 60 77','#c98a4a',1.6)
+    +l('M20 62Q4 62 6 76Q8 90 20 88Q30 84 25 76Q20 72 17 78',INK,10)+l('M20 62Q4 62 6 76Q8 90 20 88Q30 84 25 76Q20 72 17 78','#b04ad0',6.6)
+    +p('M14 60Q16 32 40 30Q54 28 60 36L72 46Q76 54 66 58Q56 60 52 66Q34 76 14 60Z','#3fc0a0',2.6)+q('M15.6 60Q17 36 32 32L33 69Q22 67 15.6 60Z','#b04ad0')+q('M32 32Q38 30 44 30L45 69Q38 71 33 69Z','#4a8af0')+q('M44 30L52 30L53 64Q49 68 45 69Z','#3fc06a')+l('M14 60Q16 32 40 30Q54 28 60 36L72 46Q76 54 66 58Q56 60 52 66Q34 76 14 60Z',INK,2.6)
+    +p('M18 46L20 38L25 40L28 32L33 35L37 27L41 31L47 25L50 31L57 28L60 37Q48 28 34 34Q22 38 18 46Z','#ffb03a',1.8)
+    +at(23,54,.55,0,q(spade,'#fff',.85))+at(38,50,.6,0,q(heart,'#fff',.85))+at(48,56,.5,0,q(diam,'#fff',.85))
+    +l('M30 66L28 77M46 67L50 79',INK,7.4)+l('M30 66L28 77','#4a8af0',4.4)+l('M46 67L50 79','#3fc06a',4.4)
+    +o(58,42,8,'#7ae0a0',2.2)+d(60,41,4.4,'#fff')+d(61.4,41,2.4,INK)+l('M64 54Q70 55 74 51',INK,2)+l('M73 50Q82 40 76 24',INK,4.4)+l('M73 50Q82 40 76 24','#ff6a8a',2.4)+at(70,15,.95,14,mini(0,0,0,'J',GRN,1.15))),
+
+  guardia: sky('#a8d0f0','#4a6a9c', q('M0 40H12V32H20V40H30V32H38V40H48V32H56V40H66V32H74V40H80V100H0Z','#7a8aa8')+l('M0 56H80M0 72H80M16 40V56M52 40V56M34 56V72M68 56V72','#5a6a88',1.5),
+    p('M8 102Q8 80 24 76H56Q72 80 72 102Z',G('#ef3d45','#9c1424'),2.4)+l('M40 78V100','#ffd75a',2.4)+dots('36,84,1.6 44,84,1.6 36,92,1.6 44,92,1.6','#ffd75a')+l('M18 82L60 102M62 82L20 102','#fff',4)+p('M8 88Q8 80 20 80L18 88ZM72 88Q72 80 60 80L62 88Z','#ffd75a',1.7)
+    +p('M25 48H55V62Q54 76 40 78Q26 76 25 62Z',G('#ffd8b4','#e8a47c'))+p('M20 52Q14 6 40 4Q66 6 60 52Q50 44 40 45Q30 44 20 52Z',G('#3a3450','#14101e'),2.6)+l('M27 40Q24 22 33 12M36 38Q34 24 40 10M46 38Q47 24 46 12M53 40Q56 24 51 14','#5a5274',2,.8)
+    +l('M24 50Q23 72 40 78Q57 72 56 50',INK,3.6)+l('M24 50Q23 72 40 78Q57 72 56 50','#ffd75a',1.8)+eye(33,55,3.6,0,0)+eye(47,55,3.6,0,0)+l('M28 49.6H37M52 49.6H43',INK,2.4)+p('M37.6 57H42.4L43.6 62H36.4Z','#f0a080',1.5)+p('M30 67Q35 62 40 65Q45 62 50 67Q45 70 40 68Q35 70 30 67Z','#5a3018',1.7)
+    +p('M35 20L36 12L40 16L44 12L45 20Z','#ffd75a',1.6)+l('M72 14V100',INK,5)+l('M72 14V100','#a8683a',2.6)+p('M72 -2L77 14H67Z','#e6eef4',1.8)+p('M66 16Q58 24 66 32L72 28V18Z','#c4d2de',1.8)),
+
+  subasta: scene('#e0b060','#4a2412', rays(30,66,14,'#fff3c0',.2)+b(0,86,80,14,'#5a2c14',0,0)+l('M0 86H80',INK,2),
+    e(27,84,24,7.4,'#8a4f22',2.4)+e(27,79,20,6,'#c98a4a',2)+l('M8 66L2 60M16 60L13 52M38 60L41 52','#fff3c0',3)
+    +at(48,42,1,-38,b(-4,8,8,48,G('#d89a5a','#8a4f22','h'),3,2.2)+b(-19,-18,38,28,G('#c9804a','#6a3014'),4,2.6)+b(-25,-20,8,32,'#ffd75a',3,2.2)+b(17,-20,8,32,'#ffd75a',3,2.2)+eye(-6,-6,5,-1,1.4)+eye(7,-6,5,-1,1.4)+l('M-12 -15L-2 -12M13 -15L3 -12',INK,2.4)+l('M-5 4Q1 1 6 4',INK,2.2))
+    +at(62,74,1,10,l('M-10 -12Q-16 -18 -12 -24','#e8d0a0',2)+p('M-14 -8L-7 -15H15V11H-7L-14 4Z','#fff8ea',2)+d(-8,-2,2.2,INK)+txt(4,3,12,RED,'$$'))+coin(14,94,5)+coin(56,95,5)+spark(12,22,6)+spark(70,18,5)),
+
+  paparazzi: scene('#5a5ad0','#14103c', d(62,20,30,'#fff',.25)+rays(62,20,16,'#fff',.35),
+    l('M30 72L26 92M50 72L54 92',INK,8)+l('M30 72L26 92M50 72L54 92','#3a66b8',4.6)+p('M16 92Q16 87 25 88H31V96H16ZM64 92Q64 87 55 88H49V96H64Z','#ef3d45',1.9)
+    +l('M10 48Q0 54 4 66M70 48Q80 54 76 62',INK,7)+l('M10 48Q0 54 4 66M70 48Q80 54 76 62','#4a4a5c',4)+o(5,67,4.4,'#fff',1.7)+o(75,63,4.4,'#fff',1.7)
+    +b(20,20,26,16,'#3a3a4c',3,2.2)+b(50,10,22,18,'#c4d2de',3,2.2)+b(53,13,16,12,'#fffbe0',2,1.4)+l('M61 28V34',INK,5)
+    +b(8,32,64,42,G('#5a5a72','#24243a'),6,2.6)+b(8,42,64,20,'#c8562e',0,1.8)+o(40,52,20,'#c4d2de',2.4)+o(40,52,15.6,'#1c1c34',2)+eye(40,52,11,-1.6,0,'#2f7ac8')+d(37.6,52,3.4,INK)+d(35,48.6,2.6,'#fff')
+    +o(18,38,3,'#ef3d45',1.4)+b(56,35.6,12,5,'#ffd75a',2,1.4)+l('M30 67Q40 73 50 67',INK,2.2)+spark(62,14,13)+spark(74,34,5)+at(12,18,.85,-14,b(-10,-10,20,22,'#fff',1,1.8)+b(-7.6,-7.6,15.2,13,'#8ad8f0',0,1)+at(0,-1,.55,0,p('M-8 5L-8 -5L-3 0L0 -7L3 0L8 -5V5Z','#ffd75a',2.2)))),
+
+  madera: scene('#a8d8a0','#2c4a34', rays(40,50,14,'#fff',.12)+dots('10,14,4 70,20,5 68,84,4 10,82,5','#fff',.14), (()=>{
+    const f=(x,y,h,r)=>at(x,y,1,r,b(-5.6,-h,11.2,h+8,G('#f0c080','#c08040','h'),5.4,2.4)+l(`M-3 ${-h*.45}Q0 ${-h*.45+2} 3 ${-h*.45}`,'#8a5424',1.5)+o(0,2,4.6,'#d89a5a',1.7)+q(`M-3 ${-h+4}Q-3 ${-h+2} -1 ${-h+2}V${-h*.55}H-3Z`,'#fff',.5));
+    return f(25,42,24,-15)+f(39,38,28,-2)+f(53,42,25,12)+f(17,62,18,-58)
+      +p('M20 46Q40 38 59 46Q62 64 55 76H26Q17 62 20 46Z',G('#f4c888','#b87a3e'),2.6)+l('M24 66Q40 72 56 66M30 71Q40 74 50 71','#9c6230',1.3)
+      +b(26,75,29,8,'#d89a5a',2,2)+p('M24 83H57L61 102H20Z','#8a45d6',2.2)+l('M24 88H58','#ffd75a',2.6); })()
+    +eye(33,54,4.2,.6,.4)+eye(47,54,4.2,-.6,.4)+l('M28 48.6L36 50M52 48.6L44 50',INK,2)+l('M35 63Q40 66 46 62',INK,2.2)+txt(68,36,18,'#fff','4',3)+spark(10,30,5)),
+
+  charco: sky('#8aa8c8','#4a6a8c', l('M10 4L6 18M28 0L24 14M48 6L44 20M66 2L62 16M18 26L15 36M72 28L69 38M56 26L53 34','#dcecff',2,.8)+q('M0 60H80V100H0Z','#5a7a5a'),
+    e(40,80,38,16,'#1f6aa8',2.4)+e(40,78,32,12,'#4ab0e0',0)+e(40,77,22,7.6,'#8fdcfb',0)
+    +p('M12 72Q6 58 12 50Q17 60 20 68ZM68 72Q74 58 68 50Q63 60 60 68ZM22 66Q18 48 27 42Q28 56 31 64ZM58 66Q62 48 53 42Q52 56 49 64Z','#8fdcfb',1.9)+dots('10,42,2.6 70,42,2.6 20,34,2 60,34,2','#c8f4ff')
+    +l('M26 68Q14 66 17 78M54 68Q66 66 63 78',INK,7)+l('M26 68Q14 66 17 78M54 68Q66 66 63 78','#4cae4a',4)
+    +p('M20 56Q20 34 40 34Q60 34 60 56Q60 74 40 75Q20 74 20 56Z',G('#9be35f','#2f8a3c'),2.6)+e(40,65,13,8.6,'#e8f8b0',0)+o(28,33,8.6,'#7ad05a',2.2)+o(52,33,8.6,'#7ad05a',2.2)+eye(28,33,5,1,.4)+eye(52,33,5,-1,.4)
+    +l('M25 50Q40 60 55 50',INK,2.6)+d(25,55,3,'#ff7a6a',.6)+d(55,55,3,'#ff7a6a',.6)+dots('37,44,1 43,44,1',INK)
+    +mini(16,90,-20,'2',RED,1)+mini(33,94,-6,'9',GRN,1)+mini(50,94,7,'4',ORA,1)+mini(66,90,20,'J',NAV,1)),
+
+  lunanueva: scene('#3a3f8a','#05050f', [...Array(18)].map((_,i)=>`<g transform="rotate(${i*20} 40 48)">${q(i%2?'M38.6 12L40 2L41.4 12Z':'M37.6 13L40 -6L42.4 13Z','#a8b0ff',.6)}</g>`).join('')+dots('8,14 72,10 6,82,1.3 74,86 14,48,.9 68,60,.9','#fff'),
+    d(40,48,35,'#8a94ff',.35)+o(40,48,31,G('#3c3a5c','#14121f'),2.6)+dots('56,32,5 60,46,3 24,66,4 46,72,3','#0c0a16',.55)+q('M40 17A31 31 0 0 0 40 79A35 35 0 0 1 40 17Z','#c8ccff',.55)
+    +p('M23 46Q30 38 37 46Q30 51 23 46ZM43 46Q50 38 57 46Q50 51 43 46Z','#e8ecff',1.8)+d(31,45.4,2.6,INK)+d(49,45.4,2.6,INK)+l('M21 41Q29 34 38 41M42 41Q51 34 59 41','#e8ecff',2)+l('M40 48L37.6 56H42','#8a94c8',1.8)+l('M31 63Q40 68 49 63','#e8ecff',2.4)
+    +at(13,24,1.05,-14,p(spade,'#e8ecff',1.8))+at(67,24,1.05,14,p(club,'#e8ecff',1.8))+at(15,86,1.05,12,p(club,'#e8ecff',1.8))+at(65,86,1.05,-12,p(spade,'#e8ecff',1.8))),
+  });
+
+  /* ---- vales nuevos ---- */
+  Object.assign(C,{
+  v_lupa2: ticket('#5ac0b0','#0c2438', rays(40,44,14,'#e0fff4',.14),
+    b(18,84,46,9,G('#8a9cb0','#3a4a60'),3,2.3)+l('M52 84Q70 66 54 42',INK,10)+l('M52 84Q70 66 54 42','#c4d2de',6)+b(20,70,32,6,'#5f7084',2,2)+mini(35,66,82,'A',RED,1.05)
+    +at(38,40,1,24,b(-8,-30,16,12,'#3a2430',2,2)+b(-7,-19,14,34,G('#ffe07a','#b8741a','h'),2,2.3)+b(-9,-6,18,6,'#8a4f22',1,1.8)+b(-5,14,10,9,'#c4d2de',1,2)+q('M-4 -16H-1V12H-4Z','#fff',.55))+o(57,60,5.4,'#ffd75a',2)+at(16,28,1,-16,mini(0,0,0,'K',NAV,1.15))+at(16,52,1,-6,mini(0,0,0,'7',GRN,1.05))+plus(62,24,'+1','#2f9a4c')),
+  v_cafe2: ticket('#f0a868','#3c1420', rays(40,50,16,'#fff0c0',.16)+q('M0 84H80V100H0Z','#5a2a1a')+l('M0 84H80',INK,2),
+    l('M30 12Q24 7 30 1M40 11Q34 5 41 0','#fff6e4',3.2,.75)+p('M24 16H48V26H24Z','#c4d2de')+b(20,24,32,9,'#3a2430',2,2.2)+b(18,32,36,56,G('#ff6a5a','#9c1a2c','h'),5,2.6)+b(18,48,36,8,'#fff8ea',0,1.8)+b(18,74,36,5,'#fff8ea',0,1.6)+l('M54 40Q68 40 66 56Q66 70 54 70',INK,8)+l('M54 40Q68 40 66 56Q66 70 54 70','#3a2430',4.4)+q('M22 36H26V84H22Z','#fff',.4)
+    +eye(30,62,4.4,.6,0)+eye(43,62,4.4,-.6,0)+grin(36.4,67,4.6)+p('M54 80H74V86Q74 95 66 96H61Q55 95 54 86Z','#fffaf0',2)+e(64,80.4,10,2.7,'#5a2a14',1.6)+plus(17,20,'+1','#2a78d8')),
+  v_cuerno2: ticket('#c0cc5a','#24361a', rays(40,40,16,'#fff8b0',.2)+q('M0 82H80V100H0Z','#4a7a34')+l('M0 82H80',INK,2),
+    o(22,42,8,'#ff9a2e')+o(36,36,9,'#ef3d45')+l('M36 28Q37 23 41 22',INK,2)+o(50,40,8,'#8fd04a')+mini(28,26,-16,'A',RED,1.05)+mini(49,24,14,'9',GRN,1.05)+o(29,48,6,'#8a45d6',1.7)+o(43,48,6,'#8a45d6',1.7)+coin(58,47,5.6)
+    +p('M6 46H68L58 74H20Z',G('#5ab0e0','#1f5f9c'),2.6)+l('M11 54H64M15 63H61','#123a64',1.6)+q('M12 49H24L28 71H22Z','#fff',.35)+l('M60 60L78 50M56 73L66 90',INK,6.4)+l('M60 60L78 50M56 73L66 90','#c98a4a',3.4)+l('M30 74L24 82',INK,5)
+    +o(24,84,11,'#3a3a4c',2.4)+o(24,84,4.6,'#ffd75a',1.7)+plus(65,20,'+1','#d3422e')),
+  v_tel2: ticket('#6a5ad8','#06061e', dots('12,10 28,20,1.3 70,12,1.4 74,44 10,48,1.2 60,6','#fff')+q('M0 82Q24 72 48 80T82 78V102H0Z','#1c2a5a')+l('M0 82Q24 72 48 80T82 78',INK,2)+[14,20,26].map(r=>`<path d="M${56+r*.5} ${20-r*.86}A${r} ${r} 0 0 1 ${56+r} ${20+r*.1}" fill="none" stroke="#8ff5e3" stroke-width="2.4"/>`).join(''),
+    l('M38 58L26 92M38 58L52 92M31 78H46',INK,6)+l('M38 58L26 92M38 58L52 92M31 78H46','#a8b8c8',3)+at(38,46,1,-38,p('M-30 -6Q0 34 30 -6Q0 4 -30 -6Z','#7a8aa0',2.4)+e(0,-6,30,9.6,G('#ffffff','#a8b8cc'),2.4)+e(0,-5,20,5,'#8a9cb4',0)+l('M-14 -4L0 -30L14 -4',INK,4)+l('M-14 -4L0 -30L14 -4','#ffd75a',1.8)+o(0,-31,4.4,'#ef3d45',1.8))
+    +coin(16,24,8)+txt(16.3,28,11,'#8a4a08','$')+b(34,54,9,9,'#5f7084',2,1.8)+spark(68,62,5)),
+  v_banco2: ticket('#8ab4c8','#142a3c', q('M0 0H80V100H0Z','#3c5468',.6)+l('M0 24H80M0 50H80M0 76H80M24 0V24M56 0V24M12 24V50M68 24V50M24 50V76M56 50V76M40 76V100','#1c3040',1.8),
+    b(10,14,60,66,G('#c4d2de','#5f7084'),5,2.8)+dots('16,20,2 64,20,2 16,74,2 64,74,2','#3a4a60')+o(40,47,26,G('#eef4f8','#7a8aa0'),2.6)+o(40,47,18,G('#ffe07a','#b8741a'),2.2)
+    +[0,60,120].map(r=>at(40,47,1,r,l('M-22 0H22',INK,6)+l('M-22 0H22','#eef4f8',3)+o(-22,0,3.6,'#ef3d45',1.6)+o(22,0,3.6,'#ef3d45',1.6))).join('')+o(40,47,7.4,'#eef4f8',2)+txt(40.3,51.8,12,'#8a4a08','$')
+    +b(6,28,7,12,'#5f7084',1,1.9)+b(6,54,7,12,'#5f7084',1,1.9)+b(20,84,24,10,'#2f8a3c',1.4,1.9)+txt(32,92.6,11,'#fff','$20')+coin(54,90,6)+coin(64,92,5.4)),
+  v_mercader2: ticket('#f09a5a','#3a1236', d(40,40,30,'#ffe9a0',.35)+q('M0 84H80V100H0Z','#7a3a2a')+l('M0 84H80',INK,2),
+    p('M10 38L40 6L70 38L64 46H16Z',G('#ef3d45','#a81a34'),2.6)+q('M40 6L30 42H22L16 40ZM40 6L50 42H58L64 40Z','#fff8ea')+l('M10 38L40 6L70 38L64 46H16Z',INK,2.6)+l('M40 6V-4',INK,2.6)+p('M40 -4L54 0L40 5Z','#ffd75a',1.7)
+    +[0,1,2,3,4,5].map(i=>p(`M${13+i*9} 42H${22+i*9}V50Q${17.5+i*9} 56 ${13+i*9} 50Z`,i%2?'#ffd75a':'#8a45d6',1.7)).join('')+q('M16 52H64V84H16Z','#2a1026')+l('M16 48V86M64 48V86',INK,5.4)+l('M16 48V86M64 48V86','#ffd75a',2.8)
+    +mini(26,64,-8,'A',RED,1.15)+mini(40,62,0,'J',GRN,1.15)+mini(54,64,8,'K',NAV,1.15)+b(12,74,56,16,G('#c98a4a','#7a4420'),1,2.3)+l('M12 82H68M30 75V89M50 75V89','#5a2d14',1.4)+o(20,71,3.4,'#5ae0f0',1.5)+o(60,71,3.4,'#4cc46a',1.5)+plus(40,91,'+1','#e07a1e')),
+  v_tijeras: ticket('#ffb0a0','#8a1a4a', rays(40,40,16,'#fff',.16),
+    at(46,40,1,0,b(-22,-26,40,50,'#fff8ea',2,2.2)+txt(-2,-6,20,RED,'$8')+l('M-15 -11H11',INK,3)+l('M-14 6H8M-14 12H2','#c8b48a',2))+`<path d="M10 62H72" stroke="${INK}" stroke-width="2" stroke-dasharray="4 4"/>`
+    +at(38,58,1,0,p('M-3 0L22 -34Q27 -32 25 -26L3 6Z',G('#f4f8fb','#a8b8c8'),2.2)+p('M3 0L-22 -34Q-27 -32 -25 -26L-3 6Z',G('#ffffff','#b8c6d2'),2.2)+l('M-3 6L-12 18M3 6L12 18',INK,8)+l('M-3 6L-12 18M3 6L12 18','#ffc83a',4.6)+`<circle cx="-15" cy="24" r="8.6" fill="none" stroke="${INK}" stroke-width="8"/><circle cx="-15" cy="24" r="8.6" fill="none" stroke="#ffc83a" stroke-width="4.4"/><circle cx="15" cy="24" r="8.6" fill="none" stroke="${INK}" stroke-width="8"/><circle cx="15" cy="24" r="8.6" fill="none" stroke="#ffc83a" stroke-width="4.4"/>`+o(0,2,3.6,'#ffe07a',1.7))
+    +at(62,82,1,8,o(0,0,12,'#ef3d45',2.2)+txt(.4,4,11,'#fff','25%'))+spark(14,14,6)),
+  v_derribo: ticket('#ffd05a','#6a2a14', q('M0 82H80V100H0Z','#5a4a3a')+l('M0 82H80',INK,2)+dots('66,60,8 74,70,10 10,74,9 22,78,6','#e8d8b8',.6),
+    p('M14 84V36H52L48 44L56 50L50 58L58 64L52 74L56 84Z',G('#e8785a','#9c3a2a'),2.6)+l('M14 48H50M14 60H52M14 72H52M24 36V48M38 36V48M31 48V60M44 48V60M24 60V72M38 60V72M31 72V84','#6a2014',1.5)+b(20,52,12,14,'#2a1420',0,1.8)
+    +at(34,34,1,-6,b(-26,-9,52,18,'#ffd75a',2,2.4)+txt(0,5.4,15,RED,'-50%'))+l('M62 -4V26',INK,4)+`<path d="M62 -4V26" stroke="#c4d2de" stroke-width="2" stroke-dasharray="4 2"/>`+o(62,38,14,'#4a4a5c',2.6)+q('M52 34Q55 27 62 26Q56 31 55 39Z','#fff',.5)
+    +p('M58 60L66 56L70 64L62 68ZM66 74L73 70L77 78L69 82Z','#e8785a',1.7)+l('M46 40L42 32M48 48L70 54',"#fff3c0",2)),
+  v_mochila: ticket('#7ac07a','#143a34', rays(40,50,14,'#fff',.13),
+    l('M30 24Q30 8 40 8Q50 8 50 24',INK,8)+l('M30 24Q30 8 40 8Q50 8 50 24','#a8683a',4.6)+mini(27,22,-18,'A',RED,1.05)+at(53,20,.9,16,b(-9,-13,18,26,'#3a2a7a',2,2)+spark(0,0,7,'#ffe27a'))
+    +p('M16 88V44Q16 20 40 20Q64 20 64 44V88Q40 95 16 88Z',G('#ffb84a','#c8661a'),2.6)+p('M15 50Q15 24 40 24Q65 24 65 50Q53 58 40 58Q27 58 15 50Z',G('#e8562e','#a82a1a'),2.3)+b(35,50,10,14,'#ffd75a',2,2)+d(40,58,1.9,INK)+b(21,66,38,20,'#d8781e',4,2.1)+l('M21 72H59',INK,1.7)
+    +eye(31,42,4.6,.6,.4)+eye(49,42,4.6,-.6,.4)+b(8,56,9,24,'#a84a1a',3,2)+b(63,56,9,24,'#a84a1a',3,2)+q('M20 40Q23 28 34 27Q26 33 25 44Z','#fff',.5)+plus(62,84,'+1','#7a45c8')),
+  v_baul: ticket('#e0b87a','#3a1c2c', q('M0 80H80V100H0Z','#6a3a24')+l('M0 80H80',INK,2)+dots('12,14,2 68,18,2 20,30,1.4','#fff3c0',.8),
+    mini(24,24,-16,'Q',ORA,1.15)+at(41,18,1,2,b(-10,-14,20,28,'#1c4a8c',2,2.1)+o(0,0,6,'#ff9a5a',1.6)+l('M-9 3Q0 6 9 -4','#ffe0a0',2))+at(58,23,1,16,b(-9,-13,18,26,'#5a2a7a',2,2)+spark(0,0,8,'#ffe27a'))
+    +p('M10 46Q10 28 24 28H56Q70 28 70 46Z',G('#8a4f22','#5a2c14'),2.5)+b(8,44,64,44,G('#c9804a','#7a3c1c'),3,2.7)+b(8,44,10,44,'#ffd75a',2,2)+b(62,44,10,44,'#ffd75a',2,2)+l('M18 58H62M18 74H62','#5a2810',1.7)+b(33,42,14,17,'#ffd75a',2,2.1)+d(40,49,2.5,INK)+q('M39 49H41L42 55H38Z',INK)
+    +at(28,67,1,-12,o(0,0,6.6,'#3fae7a',1.7)+txt(.2,3.4,9,'#fff','ES'))+at(52,69,1,10,b(-7,-5,14,10,'#ef3d45',1,1.6)+spark(0,0,4))+plus(65,30,'+1','#7a45c8')),
+  v_cera: ticket('#ffe07a','#b8501a', rays(40,56,18,'#fff',.24),
+    at(20,36,1,-14,b(-13,-19,26,38,G('#d0b0ff','#5fc0f0','d'),3,2.3)+l('M-9 -15H9V15H-9Z','#fff',1.4,.8)+p(diam,'#fff',1.5))+spark(20,20,8)+spark(32,46,6)
+    +e(46,82,28,11,'#7a3a1c',2.5)+b(18,66,56,16,'#e8b84a',0,0)+l('M18 66V82M74 66V82',INK,2.5)+q('M22 72H40V82H22Z','#fff',.35)+e(46,66,28,10,'#f4d88a',2.5)+e(46,66,21,6.4,'#fff6c8',1.6)+l('M36 66Q42 60 50 65T60 64','#d8a84a',2)
+    +at(56,44,1,18,p('M-15 6Q-18 -10 -4 -12Q6 -16 14 -8Q20 4 10 12Q-6 16 -15 6Z','#5fc0f0',2.3)+l('M-8 -4Q0 -8 6 -3M-6 5Q2 2 9 5','#fff',1.7,.8))+spark(68,24,7)+at(64,92,1,0,o(0,0,8,'#ef3d45',2)+txt(.3,3.8,10,'#fff','×2'))),
+  v_pulidora: ticket('#a0d8ff','#2a2a7a', rays(30,58,20,'#fff',.22),
+    l('M58 60L68 90M52 62L46 92',INK,6)+l('M58 60L68 90M52 62L46 92','#5f7084',3)+b(38,88,36,8,'#3a4a60',2,2.1)+b(42,42,30,22,G('#ff8a4a','#b8401a'),4,2.5)+b(50,34,12,9,'#3a4a60',2,2)+o(65,53,3.4,'#4cc46a',1.5)+l('M46 48H56M46 53H56M46 58H56','#7a2410',1.8)
+    +o(28,56,23,G('#fff0ff','#c090f0'),2.6)+[...Array(16)].map((_,i)=>at(28,56,1,i*22.5,q('M-2.4 -20L0 -12L2.4 -20Z',['#ff6b6b','#ffb84d','#7fe08a','#5fc0f0'][i%4]))).join('')+o(28,56,8,'#c4d2de',2)+d(28,56,2.4,INK)+l('M8 46Q12 34 24 31M48 66Q44 76 34 80','#fff',2.6,.9)
+    +at(20,20,1,-12,b(-10,-13,20,26,G('#ffd0ec','#8af0f0','d'),2,2)+at(0,0,.8,0,p(heart,'#fff',1.7)))+spark(38,24,9)+spark(12,38,6)+at(66,20,1,0,o(0,0,9.6,'#ef3d45',2)+txt(.3,4,11,'#fff','×3'))),
+  v_caja: ticket('#c8c0b0','#3a3440', d(40,46,30,'#fff',.14)+q('M0 82H80V100H0Z','#4a4450')+l('M0 82H80',INK,2),
+    e(40,86,32,5,'#241f2a',0)+p('M14 46L40 38L66 46L40 55Z','#5a4030',2.2)+p('M14 46V78L40 88V55Z',G('#d8a870','#a87440'),2.5)+p('M66 46V78L40 88V55Z',G('#b88448','#7a4c24'),2.5)+p('M14 46L2 36L30 28L40 38Z','#e8bc84',2.3)+p('M66 46L78 36L50 28L40 38Z','#d8a464',2.3)+p('M40 55L32 66L6 56L14 46Z','#e8bc84',2.2)+p('M40 55L48 66L74 56L66 46Z','#c89050',2.2)
+    +eye(27,73,3.4,0,.8)+eye(49,74,3.4,0,.8)+l('M35 82Q38 79 42 82',INK,2)+at(41,18,1,-8,p('M-10 2Q-16 -8 -8 -11Q-3 -13 0 -7Q3 -13 8 -11Q16 -8 10 2Q4 -1 0 3Q-4 -1 -10 2Z','#e8e4dc',1.8)+l('M0 -5V9',INK,2.4))+l('M50 26Q56 22 52 17Q48 14 54 9','#fff',1.6,.6)+txt(66,22,17,'#fff','?',3)),
+  v_fondo: ticket('#9a5af0','#0a041c', rays(40,34,18,'#d8a8ff',.24)+dots('10,14 70,10,1.4 74,52 8,58,1.2 24,6,1.2 62,64','#fff')+q('M0 84H80V100H0Z','#1c1034')+l('M0 84H80',INK,2),
+    p('M22 46L30 -4H50L58 46Z','#c89aff',0)+q('M30 46L35 -4H45L50 46Z','#fff',.6)+p('M14 46L40 38L66 46L40 55Z','#0a0416',2.2)+e(40,46,17,5,'#8a45f0',0)+e(40,46,9,2.6,'#fff',0)
+    +at(40,20,1.05,8,b(-12,-16,24,32,'#120a26',3,2.4)+`<rect x="-9.4" y="-13.4" width="18.8" height="26.8" rx="2" fill="none" stroke="#c89aff" stroke-width="1.3"/>`+at(0,1,.8,0,p('M-10 3Q-12 -10 -18 -6Q-14 -18 0 -9Q14 -18 18 -6Q12 -10 10 3Q0 -2 -10 3Z','#5ae0f0',2)+o(-18,-5,2.4,'#fff',1.3)+o(18,-5,2.4,'#fff',1.3)))
+    +p('M14 46V78L40 88V55Z',G('#7a4ac8','#3a1c78'),2.5)+p('M66 46V78L40 88V55Z',G('#5a30a0','#24104f'),2.5)+p('M14 46L2 38L28 31L36 39Z','#9a6ae8',2.2)+p('M66 46L78 38L52 31L44 39Z','#8a58d8',2.2)+spark(26,68,7,'#e8d0ff')+spark(54,72,6,'#e8d0ff')+plus(66,20,'+1','#d3228e')),
+  });
+  B.sp_neg = scene('#4a4a6a','#050508', rays(40,44,16,'#fff',.16),
+    at(40,48,1,-7,b(-25,-34,50,68,'#0c0c14',3,2.6)+[-29,-20,-11,-2,7,16,25].map(y=>b(-23,y,4.6,5,'#f0f0f8',1,0)+b(18.4,y,4.6,5,'#f0f0f8',1,0)).join('')+b(-16,-28,32,25,'#c8f4ff',1,1.6)+b(-16,2,32,25,'#ffd0f0',1,1.6)
+      +at(0,-13,.95,0,p('M-11 5Q-13 -9 -19 -5Q-14 -17 0 -9Q14 -17 19 -5Q13 -9 11 5Q0 0 -11 5Z','#0f2a4a',1.6)+d(-19,-4,2.4,'#0f2a4a')+d(19,-4,2.4,'#0f2a4a'))+at(0,14,1,0,q(spade,'#4a0f34')))
+    +spark(66,18,10)+spark(12,80,8)+spark(68,82,5)+spark(14,20,5));
+  TAGS_ART.neg = label('#d8d8f0','#3a3a5c', b(-14,-13,16,26,'#14141f',2,2)+b(-16,-16,20,5,'#c4c4dc',1,1.6)+b(-16,11,20,5,'#c4c4dc',1,1.6)+p('M2 -9H16V10H2Z','#0c0c14',1.8)+q('M4 -5H14V6H4Z','#a8f0ff')+at(9,1,.42,0,q(spade,'#0f2a4a'))+dots('5,-7,.9 9,-7,.9 13,-7,.9 5,8,.9 9,8,.9 13,8,.9','#fff')+q('M-11 -8H-8V8H-11Z','#fff',.35));
+
   const host=document.getElementById('inkH'); if(host) host.parentNode.insertAdjacentHTML('beforeend',defs.join(''));
   return { JOKER_ART:A, CONS_ART:B, MISC_ART:C, BACK_ART:BACKS, TAG_ART:TAGS_ART, deckSvg };
 })();
@@ -1929,6 +2358,7 @@ const ICON_ART = (() => {
     m_foil: svg(`<circle cx="32" cy="32" r="29" fill="#2f6fc7"/>${star(32,32,24,'#e4f2ff')}`),
     m_holo: svg(`<circle cx="32" cy="32" r="29" fill="#c23a86"/><circle cx="25" cy="32" r="13" fill="#ffc2e4"/><circle cx="39" cy="32" r="13" fill="#7ff0f0" opacity=".85"/>`),
     m_poly: svg(['#ff6b6b','#ffb84d','#7fe08a','#5fd0f0','#6f8cff','#d07bff'].map((c,i)=>`<path d="M32 32L32 3A29 29 0 0 1 57.1 17.5Z" fill="${c}" transform="rotate(${i*60} 32 32)"/>`).join('')+'<circle cx="32" cy="32" r="10" fill="#fff"/>'),
+    m_neg: svg(`<circle cx="32" cy="32" r="29" fill="#14141f"/><path d="M32 3A29 29 0 0 1 32 61Z" fill="#f0f0ff"/><path d="M32 16A16 16 0 0 0 32 48Z" fill="#f0f0ff"/><path d="M32 16A16 16 0 0 1 32 48Z" fill="#14141f"/>`),
     m_oro: svg(`<circle cx="32" cy="32" r="29" fill="#b67a14"/><circle cx="32" cy="32" r="22" fill="#ffcb45"/>${star(32,32,15,'#fff3c4')}`),
     m_acero: svg(`<path d="M16 14H48L60 50H4Z" fill="#66747f"/><path d="M19 18H45L50 34H14Z" fill="#d3dde4"/>`),
     m_cristal: svg(`<path d="M16 8H48L61 26L32 60L3 26Z" fill="#2f9cc4"/><path d="M16 8L24 26H3ZM48 8L40 26H24L32 8Z" fill="#c7f3ff"/>`),
@@ -2004,10 +2434,13 @@ const ENH_INFO = {
 
 /* ---------------- Ediciones (cartas y Jokers) ---------------- */
 const EDITIONS = {
-  foil: { mark:'m_foil', name:'Foil', desc:'+50 Fichas', apply:(ctx)=>ctx.addChips(50) },
-  holo: { mark:'m_holo', name:'Holográfico', desc:'+10 Mult', apply:(ctx)=>ctx.addMult(10) },
-  poly: { mark:'m_poly', name:'Policromático', desc:'×1.5 Mult', apply:(ctx)=>ctx.xMult(1.5) },
+  foil: { mark:'m_foil', name:'Foil', price:2, desc:'+50 Fichas', apply:(ctx)=>ctx.addChips(50) },
+  holo: { mark:'m_holo', name:'Holográfico', price:3, desc:'+10 Mult', apply:(ctx)=>ctx.addMult(10) },
+  poly: { mark:'m_poly', name:'Policromático', price:4, desc:'×1.5 Mult', apply:(ctx)=>ctx.xMult(1.5) },
+  neg:  { mark:'m_neg', name:'Negativo', price:5, desc:'+1 hueco de Joker', apply:()=>{} }, // el hueco se cuenta en jokerSlots()
 };
+/* edición al azar de un Joker nuevo; los vales de brillo suben todas menos la Negativa */
+function rollEdition(){ const k=S.edBoost||1; let r=Math.random(); for(const [e,p] of [['neg',.02],['poly',.05*k],['holo',.07*k],['foil',.08*k]]){ if(r<p) return e; r-=p; } return null; }
 /* ---------------- Sellos ---------------- */
 const SEAL_INFO = {
   rojo:   { color:'#ff5d73', name:'Sello Rojo', desc:'Esta carta se puntúa 2 veces.' },
@@ -2033,6 +2466,8 @@ const SPECTRAL_POOL = [
     desc:'Añade un As Policromático aleatorio a tu mazo.', special:'fantasma' },
   { id:'sp_eclipse', kind:'espectral', name:'Eclipse Total', price:6,
     desc:'Convierte hasta 3 cartas seleccionadas en Cristal (+4 Mult).', enh:'cristal', max:3, needSel:true },
+  { id:'sp_neg', kind:'espectral', name:'Contraluz', price:6,
+    desc:'Uno de tus Jokers sin edición, al azar, pasa a ser Negativo. −1 al tamaño de mano.', special:'negativo' },
 ];
 
 /* ---------------- Vales (mejoras permanentes de la tienda) ---------------- */
@@ -2049,7 +2484,40 @@ const VOUCHER_POOL = [
     desc:'El interés al final de ronda sube a $10.', apply:(st)=>{ st.interestCap=10; } },
   { id:'v_mercader', name:'Mercader', price:10,
     desc:'La tienda muestra 1 Joker/consumible extra.', apply:(st)=>{ st.shopSlots=(st.shopSlots||3)+1; } },
+  { id:'v_tijeras', name:'Tijeras de Oro', price:10,
+    desc:'Todo lo de la tienda cuesta un 25% menos.', apply:(st)=>{ st.discount=.25; } },
+  { id:'v_cera', name:'Cera de Abrillantar', price:10,
+    desc:'Los Jokers Foil, Holográficos y Policromáticos salen el doble.', apply:(st)=>{ st.edBoost=2; } },
+  { id:'v_mochila', name:'Mochila', price:10,
+    desc:'+1 hueco de consumible.', apply:(st)=>{ st.consMax++; } },
+  { id:'v_caja', name:'Caja Vacía', price:10,
+    desc:'No hace nada… por ahora.', apply:()=>{} },
+  // segundo nivel: solo salen cuando ya tienes el vale `req`
+  { id:'v_lupa2', name:'Microscopio', price:12, req:'v_lupa',
+    desc:'+1 más al tamaño de mano.', apply:(st)=>{ st.handSize++; } },
+  { id:'v_cafe2', name:'Termo sin Fondo', price:12, req:'v_cafe',
+    desc:'+1 mano más por ronda.', apply:(st)=>{ st.handsBase++; } },
+  { id:'v_cuerno2', name:'Carretilla Colmada', price:12, req:'v_cuerno',
+    desc:'+1 descarte más por ronda.', apply:(st)=>{ st.discardsBase++; } },
+  { id:'v_tel2', name:'Radiotelescopio', price:12, req:'v_tel',
+    desc:'Los rerolls cuestan otros $2 menos (mín $1).', apply:(st)=>{ st.rerollDiscount=(st.rerollDiscount||0)+2; } },
+  { id:'v_banco2', name:'Cámara Acorazada', price:12, req:'v_banco',
+    desc:'El interés al final de ronda sube a $20.', apply:(st)=>{ st.interestCap=20; } },
+  { id:'v_mercader2', name:'Gran Bazar', price:12, req:'v_mercader',
+    desc:'La tienda muestra otro Joker más.', apply:(st)=>{ st.shopSlots=(st.shopSlots||3)+1; } },
+  { id:'v_derribo', name:'Cierre por Derribo', price:12, req:'v_tijeras',
+    desc:'Todo lo de la tienda cuesta un 50% menos.', apply:(st)=>{ st.discount=.5; } },
+  { id:'v_pulidora', name:'Pulidora', price:12, req:'v_cera',
+    desc:'Los Jokers Foil, Holográficos y Policromáticos salen el triple.', apply:(st)=>{ st.edBoost=3; } },
+  { id:'v_baul', name:'Baúl de Viaje', price:12, req:'v_mochila',
+    desc:'+1 hueco de consumible más.', apply:(st)=>{ st.consMax++; } },
+  { id:'v_fondo', name:'Caja sin Fondo', price:12, req:'v_caja',
+    desc:'+1 hueco de Joker.', apply:(st)=>{ st.jokerMax++; } },
 ];
+/* vales que pueden salir ahora */
+const vouchersLeft = () => VOUCHER_POOL.filter(v=>!S.vouchersOwned.includes(v.id) && !(S.shop.vouchers||[]).some(x=>x&&x.id===v.id) && (!v.req || S.vouchersOwned.includes(v.req)));
+/* precio con los vales de descuento */
+const cost = p => p ? Math.max(1,Math.floor(p*(1-(S.discount||0)))) : 0;
 
 /* ---------------- Estado del juego ---------------- */
 let S;
@@ -2069,7 +2537,7 @@ const newRun = () => ({
     handTypesThisRound:[],
     shop:{items:[], packs:[], vouchers:[], rerollCost:5},
     vouchersOwned:[],
-    rerollDiscount:0, interestCap:5, shopSlots:3,
+    rerollDiscount:0, interestCap:5, shopSlots:3, discount:0, edBoost:1,
     weakSuit:null,
     phase:'ciega', cash:null, pack:null,
     deckId:'rojo', jokerMax:5, consMax:2, roundHand:0,
@@ -2290,11 +2758,11 @@ function render(){
   if(tok._ic!==ic){ tok._ic=ic; tok.className='tok-'+S.blindType; const c=$('blindCoin'); c.innerHTML = MISC_ART[ic] || ''; c.animate([{transform:'perspective(300px) rotateY(720deg) scale(.7)'},{transform:'perspective(300px) rotateY(0deg) scale(1)'}],{duration:ms(620),easing:'cubic-bezier(.2,.8,.3,1)'}); }
   $('roundscore').textContent = num(Math.floor(S.roundScore)); fitScore(); setGoal();
   $('jokerCount').textContent = S.jokers.length;
-  $('consCount').textContent = S.consumables.length; $('jokerMax').textContent=S.jokerMax; $('consMax').textContent=S.consMax;
+  $('consCount').textContent = S.consumables.length; $('jokerMax').textContent=jokerSlots(); $('consMax').textContent=S.consMax;
   renderTags();
   // mazo
   const ds=$('deckStack'); if(ds._id!==S.deckId){ ds._id=S.deckId; ds.innerHTML=deckSvg(S.deckId); document.body.style.setProperty('--bk',BACK_ART[S.deckId].c); }
-  const remain = (S.drawPile!=null) ? S.drawPile.length : (S.deck?S.deck.length:0);
+  const remain = S.phase==='ronda' ? S.drawPile.length : S.deck.length; // fuera de la ronda, el mazo está entero
   const total = S.deck ? S.deck.length : 0;
   if($('deckRemain')) $('deckRemain').textContent = remain;
   if($('deckTotal')) $('deckTotal').textContent = total;
@@ -2485,11 +2953,19 @@ let jokerEls = new WeakMap(); // objeto (Joker o consumible) -> elemento
 function renderSlots(box, items, make, exit){
   const els=items.map(o=>{ let el=jokerEls.get(o); if(!el || el._ed!==o.edition){ const old=el; el=make(o); el._ed=o.edition; el._new=!old; jokerEls.set(o,el); } return el; });
   let gone=0; for(const el of [...box.children]) if(!els.includes(el)) FX.leave(el, exit, gone++);
-  placeChildren(box,els);
+  placeChildren(box,els); fitBar();
   els.forEach((el,i)=>{ el.style.setProperty('--jdelay',(i*0.2).toFixed(2)+'s');
     if(el._new){ el._new=false; if(FX.origin){ FX.flyIn(el,FX.origin); FX.origin=null; } else { el._pos=FX.layoutPos(el); FX.pop(el); } } else FX.settle(el); });
 }
 let slotExit='sell';
+/* Jokers y consumibles siempre en una fila: si no caben, se solapan */
+function fitBar(){
+  const bar=$('jokerbar'), a=$('jokerSlots'), c=$('consSlots'), W=88, na=S.jokers.length, nc=S.consumables.length, css=getComputedStyle(bar);
+  const room=bar.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)-12-60, cw=Math.min(Math.max(170,nc*W-6),room*(na>4?.34:.5)), jw=Math.min(na*W-6,room-cw);
+  const lay=(box,n,w)=>{ box.style.width = n>1&&w<n*W-6 ? w+'px' : ''; box.style.setProperty('--jg',n>1?Math.min(6,(w-82-(n-1)*82)/(n-1)).toFixed(1)+'px':'6px'); };
+  lay(a,na,jw); lay(c,nc,cw); c.style.minWidth=Math.min(170,cw)+'px';
+}
+addEventListener('resize',()=>{ if(S) fitBar(); });
 function renderJokers(){
   renderSlots($('jokerSlots'), S.jokers, j=>{
     const el = document.createElement('div');
@@ -2502,11 +2978,12 @@ function renderJokers(){
     el.querySelector('.jsell').addEventListener('click', (e)=>{ e.stopPropagation(); sellJoker(S.jokers.indexOf(j)); });
     return el;
   }, slotExit);
+  for(const j of S.jokers) jokerEls.get(j).querySelector('.jsell').textContent='$'+sellPrice(j);
 }
 const edText = e => e ? ' · '+T(EDITIONS[e].name)+' ('+T(EDITIONS[e].desc)+')' : '';
 function tipDesc(j){
   let d = T(j.desc);
-  if(j.dynDesc) d += ' ('+j.dynDesc(j)+')';
+  const now = j.dynDesc && j.dynDesc(j); if(now) d += ' ('+now+')';
   return d;
 }
 function renderConsumables(){
@@ -2517,7 +2994,7 @@ function renderConsumables(){
     el.addEventListener('mousemove', e=>showTip(e, T(c.name), T(c.desc), T('Click para usar · vender por $1')));
     el.addEventListener('mouseleave', hideTip);
     el.addEventListener('click', ()=>{ useConsumable(S.consumables.indexOf(c)); refreshShop(); });
-    el.querySelector('.jsell').addEventListener('click',(e)=>{ e.stopPropagation(); const i=S.consumables.indexOf(c); if(S.busy||i<0) return; hideTip(); S.money+=1; S.consumables.splice(i,1); Sound.coin(); render(); refreshShop(); });
+    el.querySelector('.jsell').addEventListener('click',(e)=>{ e.stopPropagation(); const i=S.consumables.indexOf(c); if(S.busy||i<0) return; hideTip(); S.money+=1; S.consumables.splice(i,1); sold(); Sound.coin(); render(); refreshShop(); });
     return el;
   }, slotExit);
 }
@@ -2595,7 +3072,7 @@ function sortHand(mode){
   renderHand();
 }
 function drawUpTo(){
-  while(S.hand.length < S.handSize+S.roundHand && S.drawPile.length>0){
+  while(S.hand.length < handMax() && S.drawPile.length>0){
     S.hand.push(S.drawPile.pop());
   }
   sortHand(S._sortMode||'rank');
@@ -2604,12 +3081,13 @@ function drawUpTo(){
 /* ---------------- Jugar / descartar ---------------- */
 function startRound(){
   S.roundScore=0;
-  S.hands=S.handsBase; S.discards=S.discardsBase;
+  S.hands=S.handsBase; S.discards=S.discardsBase+S.jokers.reduce((n,j)=>n+(j.passiveDiscard||0),0);
   S.handTypesThisRound=[]; S.usedDiscards=0; S.roundHand=0; useTags('ronda');
+  for(const j of S.jokers.slice()){ const t=real(j); if(t&&t.onRoundStart) t.onRoundStart(S,acting(j,t)); }
   S.selected.clear();
   // boss effects que modifican manos/descartes
-  if(S.bossEffect==='menos_mano') S.hands=Math.max(1,S.handsBase-1);
-  if(S.bossEffect==='menos_descarte') S.discards=Math.max(0,S.discardsBase-2);
+  if(S.bossEffect==='menos_mano') S.hands=Math.max(1,S.hands-1);
+  if(S.bossEffect==='menos_descarte') S.discards=Math.max(0,S.discards-2);
   if(S.bossEffect==='una_mano') S.hands=1;
   if(S.bossEffect==='sin_descartes') S.discards=0;
   // reconstruir mazo de robo desde el mazo completo + mejoras aplicadas
@@ -2626,6 +3104,7 @@ async function playHand(){
   S.busy=true; hideTip();
   Sound.play();
   const ev = evaluate(sel);
+  if(hasJoker('charco')) ev.scoring = sel.slice();
   const playedCards = sel.slice();
   $('playBtn').disabled=true; $('discardBtn').disabled=true; $('selinfo').textContent='';
 
@@ -2662,6 +3141,8 @@ async function playHand(){
   // ejecuta un efecto anotando quién lo causa y si ha dado dinero
   const run = (who, fn) => { src=who; const m=S.money; fn(); if(S.money!==m) note('money', S.money-m); src={}; };
 
+  // un gancho de todos los Jokers, de izquierda a derecha
+  const fire = (hook, who) => { for(const j of S.jokers){ const t=real(j); if(t&&t[hook]) run({...who,joker:j},()=>t[hook]({...ctxBase, card:who.card, joker:acting(j,t)})); } };
   // 1) cartas puntuadas. Cada carta puede re-puntuar (Sello Rojo = 2 veces).
   const scoreOneCard = (card) => {
     let baseChips = card.rank.chips;
@@ -2674,20 +3155,21 @@ async function playHand(){
       if(card.edition && EDITIONS[card.edition]) EDITIONS[card.edition].apply({...ctxBase, card});
       if(card.seal==='dorado') S.money+=3;
     });
-    for(const j of S.jokers) if(j.onScored) run({card,joker:j},()=>j.onScored({...ctxBase, card, joker:j}));
+    fire('onScored',{card});
   };
   for(const card of ev.scoring){
     scoreOneCard(card);
     if(card.seal==='rojo'){ src={card}; note('again',0); scoreOneCard(card); }
+    for(const j of S.jokers){ const t=real(j); if(t&&t.again&&t.again(card)){ src={card,joker:j}; note('again',0); scoreOneCard(card); } }
   }
   // 2) cartas retenidas en la mano: sello azul + jokers onHeld
   for(const card of S.hand){
     if(card.seal==='azul') run({card,held:true},()=>ctxBase.addChips(40));
-    for(const j of S.jokers) if(j.onHeld) run({card,held:true,joker:j},()=>j.onHeld({...ctxBase, card, joker:j}));
+    fire('onHeld',{card,held:true});
   }
   // 3) jokers onHand (orden izquierda->derecha). La edición del Joker se aplica tras su efecto.
   for(const j of S.jokers) run({joker:j},()=>{
-    if(j.onHand) j.onHand({...ctxBase, joker:j});
+    const t=real(j); if(t&&t.onHand) t.onHand({...ctxBase, joker:acting(j,t)});
     if(j.edition && EDITIONS[j.edition]) EDITIONS[j.edition].apply({...ctxBase, joker:j});
   });
   // Mazo de Plasma: las dos cajas se reparten a partes iguales
@@ -2696,6 +3178,7 @@ async function playHand(){
   S.roundScore += gained;
   S.handTypesThisRound.push(ev.type);
   S.hands--; S.handsPlayed++; S.played[ev.type]=(S.played[ev.type]||0)+1;
+  for(const j of S.jokers.slice()) if(j.afterHand) j.afterHand(S,j);
   if(runActive){ PROFILE.hands++; if(gained>PROFILE.best) PROFILE.best=gained; saveProfile(); saveRun(); }
 
   // --- reproducción ---
@@ -2749,7 +3232,7 @@ async function playHand(){
   goal('g_10k',gained>=1e4); goal('g_100k',gained>=1e5); goal('g_ecolor',ev.type==='Escalera de Color'||ev.type==='Escalera Real'); goal('g_repoker',ev.type==='Repóker');
 
   if(S.roundScore >= S.target){ winRound(); return; }
-  if(S.hands<=0){ loseGame(); return; }
+  if(S.hands<=0){ outOfHands(); return; }
   drawUpTo();
   render();
 }
@@ -2775,7 +3258,7 @@ async function discard(){
   if(sel.length===0 || S.discards<=0) return;
   S.busy=true; hideTip(); Sound.discard(sel.length);
   // jokers que se disparan al descartar
-  for(const c of sel) for(const j of S.jokers) if(j.onDiscard){ j.onDiscard({state:S, card:c, joker:j}); FX.hit(jokerEls.get(j)); }
+  for(const c of sel) for(const j of S.jokers){ const t=real(j); if(t&&t.onDiscard){ t.onDiscard({state:S, card:c, joker:acting(j,t)}); FX.hit(jokerEls.get(j)); } }
   S.hand = S.hand.filter(c=>!S.selected.has(c.uid));
   // las descartadas van al fondo del discardPile (no vuelven esta ronda)
   S.discardPile.push(...sel);
@@ -2807,7 +3290,7 @@ function winRound(){
   let tagReward=0; const boss=S.blindType==='boss';
   if(boss) S.tags=S.tags.filter(t=>t.id!=='hucha' || !(tagReward+=25));
   S.money += blindReward + handsReward + discReward + interest + goldReward + tagReward;
-  for(const j of S.jokers) if(j.onBlindWin) j.onBlindWin(S);
+  for(const j of S.jokers.slice()){ const t=real(j); if(t&&t.onBlindWin) t.onBlindWin(S,acting(j,t)); }
 
   const jokerReward = S.money-moneyBefore-blindReward-handsReward-discReward-interest-goldReward-tagReward;
   const rows=[['Ciega superada',blindReward],[green?'Manos restantes (×$2)':'Manos restantes (×$1)',handsReward], green?['Descartes restantes (×$1)',discReward]:['Interés',interest]];
@@ -2828,6 +3311,12 @@ function showCashout(){
     `<div class="crow total" style="animation-delay:${ms(300+rows.length*170)}ms"><span>${T('Total')}</span><b style="color:var(--gold)">$${moneyBefore} → $${total}</b></div>`;
   $('winSub').textContent = T('{b} · puntuación {a} / {t}',{b:blindLabel(),a:num(Math.floor(S.roundScore)),t:num(S.target)});
   show('winOverlay'); Sound.muffle(true); rows.forEach((_,i)=>Sound.coin(ms(340+i*170)/1000,i)); Sound.coin(ms(340+rows.length*170)/1000,rows.length+2);
+}
+/* sin manos: el Salvavidas rescata una vez si vas por el 25% */
+function outOfHands(){
+  const j=S.jokers.find(k=>k.savior);
+  if(j && S.roundScore>=S.target*.25){ removeJoker(j,'¡El Salvavidas te ha rescatado!'); winRound(); return; }
+  loseGame();
 }
 function loseGame(){
   $('endDeck').innerHTML='';
@@ -2859,12 +3348,8 @@ function rollShop(fresh){
   // nº de huecos de Joker depende del vale Mercader (shopSlots)
   const jokerCount = Math.max(1, (S.shopSlots||3) - 1);
   for(const j of avail.slice(0,jokerCount)){
-    let edition=null, price=j.price;
-    const r=Math.random();
-    if(r<0.05){ edition='poly'; price+=4; }
-    else if(r<0.12){ edition='holo'; price+=3; }
-    else if(r<0.20){ edition='foil'; price+=2; }
-    items.push({type:'joker', data:j, price, edition});
+    const edition=rollEdition();
+    items.push({type:'joker', data:j, price:j.price+(edition?EDITIONS[edition].price:0), edition});
   }
   // un consumible (tarot/planeta/espectral)
   const pick = pool => { const c=pool[Math.floor(Math.random()*pool.length)]; items.push({type:'consumable', data:c, price:c.price}); };
@@ -2885,18 +3370,19 @@ function rollShelves(){
   if(S.deckId==='fantasma' || Math.random()<0.5) packs.push({type:'pack', id:'pk_espectral', kind:'espectral', name:'Sobre Espectral', price:5, count:3, pick:1});
   S.shop.packs=packs;
   // un vale no comprado (si quedan)
-  const ownedV=new Set(S.vouchersOwned);
-  const vAvail=VOUCHER_POOL.filter(v=>!ownedV.has(v.id)); shuffle(vAvail);
+  S.shop.vouchers=[];
+  const vAvail=shuffle(vouchersLeft());
   S.shop.vouchers = vAvail.length ? [vAvail[0]] : [];
 }
 /* crea una tarjeta de tienda: etiqueta de precio encima + carta clicable */
-function shopItemCard({art, name, tag, price, cls, edMark, affordable, hint, onBuy, tip}){
+function shopItemCard({art, name, tag, price, cls, edition, affordable, hint, onBuy, tip}){
   const el=document.createElement('div');
-  el.className='sitem '+(cls||'')+(affordable?'':' disabled');
+  const edMark=edition && ICON_ART[EDITIONS[edition].mark];
+  el.className='sitem '+(cls||'')+(edition?' ed ed-'+edition:'')+(affordable?'':' disabled');
   el.innerHTML=`${price!=null?`<div class="ptag${price?'':' free'}">${price?'$'+price:T('Gratis')}</div>`:''}
     <div class="scard">
       ${edMark?`<div class="sedbadge">${edMark}</div>`:''}
-      <div class="jframe sbig">${art}</div>
+      <div class="jframe sbig">${art}${edition?`<div class="sheen ${edition}"></div>`:''}</div>
       <div class="sname">${T(name)}</div>
       <div class="stag">${T(tag||'')}</div>
       <div class="shint">${T(hint||'Comprar')}</div>
@@ -2914,10 +3400,10 @@ function renderShop(){
     if(it.edition) tag = EDITIONS[it.edition].name;
     const edDesc = edText(it.edition);
     box.appendChild(shopItemCard({
-      art:artFor(d), name:d.name, tag, price:it.price,
-      cls:(it.type==='joker'?'jk':'k-'+(d.kind||''))+(it.edition?' ed':''),
-      edMark: it.edition?ICON_ART[EDITIONS[it.edition].mark]:'',
-      affordable:S.money>=it.price,
+      art:artFor(d), name:d.name, tag, price:cost(it.price),
+      cls:(it.type==='joker'?'jk':'k-'+(d.kind||'')),
+      edition:it.edition,
+      affordable:S.money>=cost(it.price),
       tip:{name:d.name, desc:(it.type==='joker'?tipDesc(d):T(d.desc))+edDesc},
       onBuy:()=>buyShopItem(i),
     }));
@@ -2926,8 +3412,8 @@ function renderShop(){
   S.shop.packs.forEach((p,i)=>{
     if(!p) return;
     pbox.appendChild(shopItemCard({
-      art:artFor(p), name:p.name, tag:T('Elige {a} de {b}',{a:p.pick,b:p.count}), price:p.price, cls:'pack',
-      affordable:S.money>=p.price, hint:'Abrir',
+      art:artFor(p), name:p.name, tag:T('Elige {a} de {b}',{a:p.pick,b:p.count}), price:cost(p.price), cls:'pack',
+      affordable:S.money>=cost(p.price), hint:'Abrir',
       tip:{name:p.name, desc:T('Abre el sobre y elige {a} de {b}.',{a:p.pick,b:p.count})},
       onBuy:()=>buyPack(i),
     }));
@@ -2939,8 +3425,8 @@ function renderShop(){
     S.shop.vouchers.forEach((v,i)=>{
       if(!v) return;
       vbox.appendChild(shopItemCard({
-        art:artFor(v), name:v.name, tag:'Vale', price:v.price, cls:'voucher',
-        affordable:S.money>=v.price,
+        art:artFor(v), name:v.name, tag:'Vale', price:cost(v.price), cls:'voucher',
+        affordable:S.money>=cost(v.price),
         tip:{name:v.name, desc:v.desc, cost:'Mejora permanente'},
         onBuy:()=>buyVoucher(i),
       }));
@@ -2954,24 +3440,24 @@ function renderShop(){
 function rerollPrice(){ return Math.max(S.shop.dice?0:1, S.shop.rerollCost - (S.rerollDiscount||0)); }
 function buyVoucher(i){
   const v=S.shop.vouchers[i]; if(!v) return;
-  if(S.money<v.price){ deny(T('Sin dinero suficiente')); return; }
-  S.money-=v.price; v.apply(S); S.vouchersOwned.push(v.id); discover(v.id);
+  if(S.money<cost(v.price)){ deny(T('Sin dinero suficiente')); return; }
+  S.money-=cost(v.price); v.apply(S); S.vouchersOwned.push(v.id); discover(v.id);
   S.shop.vouchers[i]=null; Sound.buy(); Sound.level(); if(FX.origin) FX.burst(FX.origin.x,FX.origin.y,{n:36,cols:['#ffcf4a','#fff','#ff9d43'],spd:300});
   toast(T('{n} activado',{n:T(v.name)}));
   renderShop(); render();
 }
 function buyShopItem(i){
   const it=S.shop.items[i]; if(!it) return;
-  if(S.money<it.price){ deny(T('Sin dinero suficiente')); return; }
+  if(S.money<cost(it.price)){ deny(T('Sin dinero suficiente')); return; }
   if(it.type==='joker'){
-    if(S.jokers.length>=S.jokerMax){ deny(T('Máx. {n} Jokers',{n:S.jokerMax})); return; }
-    S.money-=it.price;
+    if(!jokerFits(it.edition)){ deny(T('Máx. {n} Jokers',{n:jokerSlots()})); return; }
+    S.money-=cost(it.price);
     const jk=instantiateJoker(it.data);
     if(it.edition) jk.edition=it.edition;
     S.jokers.push(jk);
   } else {
     if(S.consumables.length>=S.consMax){ deny(T('Máx. {n} consumibles',{n:S.consMax})); return; }
-    S.money-=it.price;
+    S.money-=cost(it.price);
     S.consumables.push({...it.data});
   }
   S.shop.items[i]=null;
@@ -2981,22 +3467,24 @@ function buyShopItem(i){
 function instantiateJoker(def){ return Object.assign({}, def); }
 function buyPack(i){
   const p=S.shop.packs[i]; if(!p) return;
-  if(S.money<p.price){ deny(T('Sin dinero suficiente')); return; }
-  S.money-=p.price; S.shop.packs[i]=null; Sound.buy();
+  if(S.money<cost(p.price)){ deny(T('Sin dinero suficiente')); return; }
+  S.money-=cost(p.price); S.shop.packs[i]=null; Sound.buy();
   renderShop();
   openPack(p);
 }
 function sellJoker(i){
   const j=S.jokers[i]; if(!j || S.busy) return;
   S.money += sellPrice(j);
-  S.jokers.splice(i,1);
+  S.jokers.splice(i,1); sold();
   Sound.coin(); Sound.coin(.07,2); hideTip(); render(); refreshShop();
 }
-function sellPrice(j){ return Math.max(1, Math.floor((j.price||2)/2)); }
+function sellPrice(j){ return Math.max(1, Math.floor(((j.price||2)+(j.edition?EDITIONS[j.edition].price:0))/2))+(j.extra||0); }
+/* avisa a los Jokers que cuentan ventas */
+function sold(){ S.jokers.forEach(j=>j.onSell&&j.onSell(j)); saveRun(); }
 $('rerollBtn')?.addEventListener('click',()=>{
   const rc=rerollPrice();
   if(S.money<rc) return;
-  S.money-=rc; S.shop.rerollCost+=1; Sound.sort(); Sound.coin(.05); rollShop(); render();
+  S.money-=rc; S.shop.rerollCost+=1; S.jokers.forEach(j=>{ if(j.onReroll){ j.onReroll(j); FX.hit(jokerEls.get(j)); } }); Sound.sort(); Sound.coin(.05); rollShop(); render();
 });
 
 /* ---------------- Sobres ---------------- */
@@ -3006,7 +3494,7 @@ function openPack(p,saved){
   if(p.kind==='joker'){
     const owned=ownedJokerIds();
     const avail=JOKER_POOL.filter(j=>!owned.has(j.id)); shuffle(avail);
-    opts=avail.slice(0,p.count).map(d=>({type:'joker',data:d}));
+    opts=avail.slice(0,p.count).map(d=>({type:'joker',data:d,edition:rollEdition()}));
   } else if(p.kind==='espectral'){
     const sp=SPECTRAL_POOL.slice(); shuffle(sp);
     opts=sp.slice(0,p.count).map(d=>({type:'consumable',data:d}));
@@ -3025,14 +3513,14 @@ function openPack(p,saved){
   opts.forEach(o=>{
     const d=o.data;
     const el=shopItemCard({
-      art:artFor(d), name:d.name, tag:o.type==='joker'?(d.rarity||''):(d.kind||''),
+      art:artFor(d), name:d.name, tag:o.edition?EDITIONS[o.edition].name:o.type==='joker'?(d.rarity||''):(d.kind||''), edition:o.edition,
       cls:o.type==='joker'?'jk':'k-'+d.kind, affordable:true, hint:'Elegir',
-      tip:{name:d.name, desc:o.type==='joker'?tipDesc(d):d.desc},
+      tip:{name:d.name, desc:(o.type==='joker'?tipDesc(d):T(d.desc))+edText(o.edition)},
       onBuy:()=>{
         if(packState.picked>=packState.pick) return;
         if(o.type==='joker'){
-          if(S.jokers.length>=S.jokerMax){ deny(T('Máx. {n} Jokers',{n:S.jokerMax})); return; }
-          S.jokers.push(Object.assign({},d));
+          if(!jokerFits(o.edition)){ deny(T('Máx. {n} Jokers',{n:jokerSlots()})); return; }
+          const jk=instantiateJoker(d); if(o.edition) jk.edition=o.edition; S.jokers.push(jk);
         } else {
           if(S.consumables.length>=S.consMax){ deny(T('Máx. {n} consumibles',{n:S.consMax})); return; }
           S.consumables.push({...d});
@@ -3072,7 +3560,7 @@ function useConsumable(i){
   const done=()=>{ S.consumables.splice(i,1); slotExit='use'; };
   if(c.kind==='planeta'){
     const was=scoreForHandType(c.hand);
-    S.handLevels[c.hand]++;
+    S.handLevels[c.hand]++; S.jokers.forEach(j=>{ if(j.onPlanet){ j.onPlanet(j); FX.hit(jokerEls.get(j)); } });
     toast(T('{h} subió a Nv.{n}',{h:T(c.hand),n:S.handLevels[c.hand]}));
     done(); render(); slotExit='sell'; showLevelUp(c.hand,was); return;
   }
@@ -3085,6 +3573,12 @@ function useConsumable(i){
       S.deck.push(nc); if(S.drawPile) S.drawPile.unshift(nc);
       Sound.ghost(); toast(T('As Policromático añadido al mazo'));
       done(); render(); slotExit='sell'; FX.hit($('deckStack'),1.3); return;
+    }
+    if(c.special==='negativo'){
+      const l=S.jokers.filter(j=>!j.edition); if(!l.length){ deny(T('Necesitas un Joker sin edición')); return; }
+      const j=l[Math.floor(Math.random()*l.length)]; j.edition='neg'; S.handSize--;
+      Sound.ghost(); Sound.magic(); toast(T('{n} ahora es Negativo',{n:T(j.name)}));
+      done(); render(); slotExit='sell'; FX.hit(jokerEls.get(j),1.4); return;
     }
     // efectos que actúan sobre cartas seleccionadas de la mano
     if(c.needSel){
@@ -3114,7 +3608,7 @@ function useConsumable(i){
       toast(msg); done();
       S.selected.clear();
       // si la mano quedó corta (destruir) y estamos en ronda, repón
-      if(!S.busy && S.hand.length < S.handSize+S.roundHand && S.drawPile && S.drawPile.length) drawUpTo();
+      if(!S.busy && S.hand.length < handMax() && S.drawPile && S.drawPile.length) drawUpTo();
       render(); slotExit='sell'; return;
     }
   }
@@ -3362,8 +3856,9 @@ const TAGS = [
   {id:'foil', name:'Barniz', desc:'Un Joker de la próxima tienda será Foil y gratis.', when:'items', use:editionTag('foil')},
   {id:'holo', name:'Reflejos', desc:'Un Joker de la próxima tienda será Holográfico y gratis.', when:'items', use:editionTag('holo')},
   {id:'poly', name:'Arcoíris', desc:'Un Joker de la próxima tienda será Policromático y gratis.', when:'items', use:editionTag('poly')},
+  {id:'neg', name:'Carrete', desc:'Un Joker de la próxima tienda será Negativo y gratis.', min:2, when:'items', use:editionTag('neg')},
   {id:'hucha', name:'Saco Escondido', desc:'Ganas $25 al vencer al próximo jefe.', when:'jefe'},
-  {id:'vale', name:'Vale Extra', desc:'La próxima tienda trae un vale más.', when:'tienda', use:()=>{ const have=new Set([...S.vouchersOwned,...S.shop.vouchers.map(v=>v&&v.id)]), v=VOUCHER_POOL.filter(x=>!have.has(x.id)); if(v.length) S.shop.vouchers.push(shuffle(v)[0]); }},
+  {id:'vale', name:'Vale Extra', desc:'La próxima tienda trae un vale más.', when:'tienda', use:()=>{ const v=vouchersLeft(); if(v.length) S.shop.vouchers.push(shuffle(v)[0]); }},
   {id:'jefe', name:'Relevo', desc:'Cambia al jefe de este ante por otro.', when:'ya', use:()=>{ S._pendingBoss=rollBoss(S._pendingBoss); }},
   {id:'meteoro', name:'Lluvia de Estrellas', desc:'Abres gratis un Sobre Celestial grande: eliges 2 de 5.', min:2, when:'sobre', use:tagPack('pk_celestial','celestial','Sobre Celestial',5,2)},
   {id:'fiesta', name:'Mascarada', desc:'Abres gratis un Sobre de Jokers grande: eliges 2 de 4.', min:2, when:'sobre', use:tagPack('pk_joker','joker','Sobre de Jokers',4,2)},
@@ -3374,7 +3869,7 @@ const TAGS = [
   {id:'doble', name:'Calcomanía', desc:'Copia la próxima etiqueta que ganes.', when:'copia'},
   {id:'malabar', name:'Malabares', desc:'+3 al tamaño de mano en la próxima ronda.', when:'ronda', use:()=>{ S.roundHand+=3; }},
   {id:'dado', name:'Dado de la Suerte', desc:'Los rerolls de la próxima tienda empiezan en $0.', when:'tienda', use:()=>{ S.shop.dice=true; S.shop.rerollCost=0; }},
-  {id:'refuerzo', name:'Refuerzos', desc:'Ganas hasta 2 Jokers comunes, si tienes hueco.', min:2, when:'ya', use:()=>{ const own=ownedJokerIds(); shuffle(JOKER_POOL.filter(j=>j.rarity==='común'&&!own.has(j.id))).slice(0,Math.max(0,Math.min(2,S.jokerMax-S.jokers.length))).forEach(j=>S.jokers.push({...j})); }},
+  {id:'refuerzo', name:'Refuerzos', desc:'Ganas hasta 2 Jokers comunes, si tienes hueco.', min:2, when:'ya', use:()=>{ const own=ownedJokerIds(); shuffle(JOKER_POOL.filter(j=>j.rarity==='común'&&!own.has(j.id))).slice(0,Math.max(0,Math.min(2,freeSlots()))).forEach(j=>S.jokers.push({...j})); }},
   {id:'atajo', name:'Atajo', desc:'Ganas $5 por cada ciega saltada en la partida (ahora ${n}).', n:()=>5*(S.skips+(S.phase==='ciega'?1:0)), when:'ya', use:()=>earn(5*S.skips)},
   {id:'orbital', name:'Órbita', desc:'Sube 3 niveles la mano {h}.', min:2, when:'ya', use:t=>{ S.handLevels[t.hand]+=3; Sound.level(); }},
   {id:'doblon', name:'Doblón', desc:'Duplica tu dinero (hasta $40 más).', when:'ya', use:()=>earn(Math.max(0,Math.min(40,S.money)))},
@@ -3421,7 +3916,7 @@ function renderTags(){ for(const id of ['tagrow','blindTags']){ const box=$(id),
 /* ---------------- Portada ---------------- */
 function refreshTitle(){ $('startLabel').textContent=T(runActive?'CONTINUAR':'JUGAR'); $('newRunBtn').style.display=runActive?'':'none'; $('pfBtnName').textContent=PROFILE.name||T('Jugador'); $('pfBtnPct').textContent=T('Progreso')+' '+pc(profileStats().total);
   $('menuBtn').style.display=$('startOverlay').classList.contains('show')?'none':''; }
-function goTitle(){ if(S.busy){ deny(T('Termina la mano primero')); return; } hide('setOverlay'); hide('endOverlay'); document.body.classList.add('title'); show('startOverlay'); ambient('menu'); refreshTitle(); titleIn(); }
+function goTitle(){ if(S.busy){ deny(T('Termina la mano primero')); return; } hide('setOverlay'); hide('menuOverlay'); hide('endOverlay'); hideTip(); document.body.classList.add('title'); show('startOverlay'); ambient('menu'); refreshTitle(); titleIn(); }
 function leaveTitle(){ hide('startOverlay'); document.body.classList.remove('title'); setTimeout(refreshTitle,0); }
 function startRun(deckId){ resumePending=false; hide('deckOverlay'); hide('endOverlay'); leaveTitle(); FX.exit='deck'; slotExit='fade'; FX.resetMoney(); newGame(deckId); S._sortMode='rank'; runActive=true; PROFILE.runs++; saveProfile(); render(); slotExit='sell'; showBlindSelect(); }
 function titleIn(){ document.querySelectorAll('#title span').forEach((s,i)=>s.animate([{translate:'0 -70vh',rotate:(i%2?25:-25)+'deg'},{translate:'0 14px',rotate:'0deg',offset:.6},{translate:'0 -6px',offset:.8},{translate:'0 0'}],{duration:ms(760),delay:ms(90+i*75),easing:'cubic-bezier(.3,.6,.4,1)',fill:'backwards'}));
@@ -3474,23 +3969,78 @@ function resumeRun(){
   if(S.phase==='premio'){ S.hand=[]; S.drawPile=S.deck.slice(); render(); showCashout(); return; }
   // ronda: si se cerró a media mano, sigue por donde iba
   if(S.roundScore>=S.target) winRound();
-  else if(S.hands<=0) loseGame();
+  else if(S.hands<=0) outOfHands();
   else { drawUpTo(); render(); }
 }
+/* ---------------- Ver el mazo ----------------
+   En una ronda, las cartas que ya han salido se ven apagadas. */
+let dvAll=false;
+function openDeckView(){ if(!runActive) return; hideTip(); hide('menuOverlay'); dvAll=false; drawDeckView(); show('dvOverlay'); }
+function drawDeckView(){
+  const round=S.phase==='ronda', left=new Set(round?S.drawPile.map(c=>c.uid):S.deck.map(c=>c.uid)), on=c=>dvAll||left.has(c.uid), list=S.deck.filter(on);
+  $('dvName').textContent=T(findById(DECKS,S.deckId).name);
+  const tabs=$('dvTabs'); tabs.style.display=round?'':'none'; tabs.innerHTML='';
+  if(round) [[false,T('Por robar'),left.size],[true,T('Mazo completo'),S.deck.length]].forEach(([v,t,n])=>{ const b=document.createElement('button'); b.className='mini'+(v===dvAll?' on':''); b.innerHTML=`${t} <small>${n}</small>`; b.addEventListener('click',()=>{ dvAll=v; drawDeckView(); }); tabs.appendChild(b); });
+  const n=f=>list.filter(f).length, stat=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
+  $('dvStats').innerHTML=`<div class="dvbig"><b>${list.length}</b><small>${T('cartas')}</small></div>`+['S','H','C','D'].map(k=>findById(SUITS,k)).map(s=>stat(`<i class="dvs ${suitCls(s)}">${suitSvg(s)}</i>${T(s.name)}`,n(c=>c.suit.id===s.id))).join('')+'<hr>'+stat(T('Ases'),n(c=>c.rank.id===14))+stat(T('Figuras'),n(isFace))+stat(T('Números'),n(c=>c.rank.id<11))+stat(T('Mejoradas'),n(c=>c.enh||c.edition||c.seal));
+  const ranks=RANKS.slice().sort((a,b)=>b.id-a.id), top=Math.max(1,...ranks.map(r=>n(c=>c.rank.id===r.id)));
+  $('dvRanks').innerHTML=ranks.map(r=>{ const k=n(c=>c.rank.id===r.id); return `<div class="${k?'':'zero'}"><b>${r.label}</b><i style="height:${Math.round(k/top*20)}px"></i><small>${k}</small></div>`; }).join('');
+  const rows=$('dvRows'); rows.innerHTML='';
+  for(const s of ['S','H','C','D']){
+    const cs=S.deck.filter(c=>c.suit.id===s).sort((a,b)=>b.rank.id-a.rank.id||a.uid-b.uid); if(!cs.length) continue;
+    const row=document.createElement('div'); row.className='dvrow'; row.style.setProperty('--n',cs.length);
+    for(const c of cs){ const el=cardEl(c,'mazo'); if(!on(c)) el.classList.add('out');
+      el.addEventListener('mousemove',e=>showTip(e,cardTitle(c),c.enh||c.edition||c.seal?cardDesc(c):T(left.has(c.uid)?'En el mazo':'Ya ha salido en esta ronda'),'')); el.addEventListener('mouseleave',hideTip);
+      const w=document.createElement('div'); w.className='dvc'; w.appendChild(el); row.appendChild(w); }
+    rows.appendChild(row);
+  }
+}
+
+/* ---------------- Menú de la partida ---------------- */
+const sceneNow = () => ['tienda','sobre'].includes(S.phase) ? 'tienda' : roundScene();
+const playing = () => runActive && !document.body.classList.contains('title');
+function openMenu(){ if(!playing()) return; hideTip(); quitAsk(false); show('menuOverlay'); }
+function quitAsk(on){ $('menuList').style.display=on?'none':''; $('quitAsk').style.display=on?'':'none'; }
+function abandonRun(){
+  if(S.busy){ deny(T('Termina la mano primero')); return; }
+  runActive=false; clearRun(); FLAME.set(0);
+  ['menuOverlay','dvOverlay','shopOverlay','packOverlay','blindOverlay','winOverlay','handsOverlay'].forEach(hide);
+  S.pack=null; goTitle(); toast(T('Partida abandonada'));
+}
+
+/* ---------------- Reordenar Jokers arrastrando ---------------- */
+(function dragJokers(){
+  let d=null; const box=$('jokerSlots');
+  const place=()=>{ const p=FX.layoutPos(d.el); d.el.style.translate=(d.x-d.gx-p.x)+'px '+Math.max(-26,Math.min(26,d.y-d.gy-p.y))+'px'; };
+  box.addEventListener('pointerdown',e=>{ const el=e.target.closest('.joker'); if(!el || e.button || S.busy || e.target.closest('.jsell')) return;
+    const j=S.jokers.find(k=>jokerEls.get(k)===el); if(!j) return; const p=FX.layoutPos(el); d={j,el,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,gx:e.clientX-p.x,gy:e.clientY-p.y,on:false}; e.preventDefault(); });
+  addEventListener('pointermove',e=>{ if(!d) return; if(!(e.buttons&1) || S.busy){ drop(); return; } d.x=e.clientX; d.y=e.clientY;
+    if(!d.on){ if(Math.hypot(d.x-d.x0,d.y-d.y0)<6) return; d.on=true; hideTip(); d.el.classList.add('drag'); Sound.select(); }
+    hideTip();
+    // se coloca donde caiga su centro entre los demás
+    const others=S.jokers.filter(k=>k!==d.j), cx=d.x-d.gx+d.el.offsetWidth/2; let i=others.findIndex(k=>{ const o=jokerEls.get(k); return cx<FX.layoutPos(o).x+o.offsetWidth/2; }); if(i<0) i=others.length;
+    if(S.jokers.indexOf(d.j)!==i){ others.splice(i,0,d.j); S.jokers.splice(0,S.jokers.length,...others); renderJokers(); if(d.el._slide) d.el._slide.cancel(); Sound.card(0); }
+    place(); });
+  function drop(){ const x=d; d=null; if(!x.on) return; const t=x.el.style.translate; x.el.style.translate=''; x.el.classList.remove('drag'); x.el.animate([{translate:t},{translate:'0px 0px'}],{duration:ms(200),easing:'ease-out'}); saveRun(); }
+  addEventListener('pointerup',()=>d&&drop()); addEventListener('pointercancel',()=>d&&drop());
+})();
 
 /* ---------------- Botones ---------------- */
-$('startBtn').addEventListener('click',()=>{ if(!runActive){ openDecks(); return; } leaveTitle(); if(resumePending) resumeRun(); else ambient(roundScene(),false); });
+$('startBtn').addEventListener('click',()=>{ if(!runActive){ openDecks(); return; } leaveTitle(); if(resumePending) resumeRun(); else ambient(sceneNow(),false); });
 $('newRunBtn').addEventListener('click',openDecks); // avisa de que se pierde la partida en curso
 $('restartBtn').addEventListener('click',openDecks);
 $('deckPlay').addEventListener('click',playDeck); $('deckPrev').addEventListener('click',()=>pickDeck(deckIx-1)); $('deckNext').addEventListener('click',()=>pickDeck(deckIx+1));
 $('endMenuBtn').addEventListener('click',goTitle);
+$('rbDeck').addEventListener('click',openDeckView); $('deckpile').addEventListener('click',openDeckView); $('rbMenu').addEventListener('click',openMenu);
+$('mDeck').addEventListener('click',openDeckView); $('mHands').addEventListener('click',()=>{ hide('menuOverlay'); renderHandLevels(); show('handsOverlay'); }); $('mOpt').addEventListener('click',()=>{ hide('menuOverlay'); syncSettings(); refreshTitle(); show('setOverlay'); });
+$('mExit').addEventListener('click',goTitle); $('mQuit').addEventListener('click',()=>quitAsk(true)); $('mNo').addEventListener('click',()=>quitAsk(false)); $('mYes').addEventListener('click',abandonRun);
 $('optBtn').addEventListener('click',()=>{ syncSettings(); show('setOverlay'); });
 $('colBtn').addEventListener('click',()=>openCollection());
 $('profileBtn').addEventListener('click',openProfile);
 $('menuBtn').addEventListener('click',goTitle);
 $('helpBtn').addEventListener('click',()=>show('helpOverlay'));
 $('pfName').addEventListener('input',e=>{ PROFILE.name=e.target.value.trim(); saveProfile(); refreshTitle(); });
-const CLOSABLE=[['deckBack','deckOverlay'],['pfClose','profileOverlay'],['colClose','colOverlay'],['helpClose','helpOverlay'],['setCloseBtn','setOverlay'],['handsCloseBtn','handsOverlay']];
+const CLOSABLE=[['mCont','menuOverlay'],['dvClose','dvOverlay'],['deckBack','deckOverlay'],['pfClose','profileOverlay'],['colClose','colOverlay'],['helpClose','helpOverlay'],['setCloseBtn','setOverlay'],['handsCloseBtn','handsOverlay']];
 for(const [b,o] of CLOSABLE){ $(b).addEventListener('click',()=>{ hideTip(); hide(o); }); $(o).addEventListener('click',e=>{ if(e.target.id===o){ hideTip(); hide(o); } }); }
 document.querySelectorAll('#langBtns button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 document.querySelectorAll('[data-avatar]').forEach(a=>{ a.innerHTML=JOKER_ART.comodin; });
@@ -3539,7 +4089,8 @@ document.addEventListener('keydown',e=>{
   if(e.target.matches && e.target.matches('input[type=text]')){ if(e.key==='Enter'||e.key==='Escape') e.target.blur(); return; }
   if(e.key==='m'||e.key==='M'){ $('muteBtn').click(); return; }
   if($('deckOverlay').classList.contains('show') && ['ArrowLeft','ArrowRight','Enter'].includes(e.key)){ e.preventDefault(); if(e.key==='Enter') playDeck(); else pickDeck(deckIx+(e.key==='ArrowLeft'?-1:1)); return; }
-  if(e.key==='Escape'){ hideTip(); for(const o of ['deckOverlay','helpOverlay','setOverlay','handsOverlay','colOverlay','profileOverlay']) if($(o).classList.contains('show')){ hide(o); break; } return; }
+  if(e.key==='Escape'){ hideTip(); for(const o of ['deckOverlay','helpOverlay','setOverlay','handsOverlay','colOverlay','profileOverlay','dvOverlay','menuOverlay']) if($(o).classList.contains('show')){ hide(o); return; } openMenu(); return; }
+  if((e.key==='d'||e.key==='D') && playing()){ if($('dvOverlay').classList.contains('show')) hide('dvOverlay'); else if(!['deckOverlay','setOverlay','endOverlay'].some(o=>$(o).classList.contains('show'))) openDeckView(); return; }
   if(document.querySelector('.overlay.show')) return; // con una ventana abierta no se juega
   if(e.key==='Enter'){ if(!$('playBtn').disabled) playHand(); }
   if(e.key===' '){ if(!$('discardBtn').disabled){ e.preventDefault(); discard(); } }

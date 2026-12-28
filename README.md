@@ -31,13 +31,21 @@ con uno abre el siguiente.
 
 ### Saltar ciegas
 Antes de cada ciega ves las **tres del ante**. La pequeña y la grande se pueden **saltar**: te quedas
-sin su premio y sin tienda, pero ganas la **etiqueta** que se muestra (21 distintas: sobres gratis,
+sin su premio y sin tienda, pero ganas la **etiqueta** que se muestra (22 distintas: sobres gratis,
 dinero, Jokers, niveles, otro jefe…). Las que tienes guardadas aparecen encima del mazo.
 
 ### Atajos
-- **Enter** → jugar mano · **Espacio** → descartar · **M** → silenciar · **Esc** → cerrar ventana.
+- **Enter** → jugar mano · **Espacio** → descartar · **M** → silenciar · **D** → ver el mazo ·
+  **Esc** → cerrar ventana o abrir el menú.
 - **Opciones** (en la portada o junto al altavoz): volumen de música y de efectos, velocidad de las
   animaciones, idioma (**español / inglés**), ayuda y vuelta al menú principal.
+
+### Durante la partida
+Arriba a la derecha hay siempre dos botones, también en la tienda:
+- **Mazo**: todas tus cartas por palo y valor. En una ronda, las que ya han salido se ven apagadas.
+- **Menú**: continuar, opciones, **salir al menú principal** (la partida se guarda) o **abandonarla**.
+
+Los Jokers se **reordenan arrastrándolos**: actúan de izquierda a derecha y el Camaleón copia al de su derecha.
 
 ### Perfil y colección
 - **Perfil** (abajo a la derecha en la portada): nombre, progreso, colección, retos, Jokers con
@@ -58,15 +66,17 @@ dinero, Jokers, niveles, otro jefe…). Las que tienes guardadas aparecen encima
 - Textos en español en el código; `EN` contiene la traducción al inglés.
 - Animaciones con la Web Animations API y partículas en canvas (`FX`). Respeta la opción del
   sistema de reducir movimiento.
-- 40 Jokers originales con efectos variados (por carta, por mano, cartas retenidas,
+- 70 Jokers originales con efectos variados (por carta, por mano, cartas retenidas,
   al descartar, crecimiento permanente, aleatorios, sinergias con ediciones/sellos…).
 - Cartas de consumo: planetas (suben niveles de mano) y tarots que mejoran o
   **transforman** tus cartas (subir valor, cambiar de palo, duplicar, destruir).
-- **Cartas Espectrales** (8): añaden ediciones y sellos a tus cartas, o crean cartas nuevas.
-- **Ediciones** (Foil, Holográfico, Policromático) para cartas y Jokers.
+- **Cartas Espectrales** (9): añaden ediciones y sellos a tus cartas, o crean cartas nuevas.
+- **Ediciones** (Foil, Holográfico, Policromático) para cartas y Jokers, y **Negativo** solo para
+  Jokers: da +1 hueco.
 - **Sellos** de carta: Rojo (se puntúa 2 veces), Dorado (+$3) y Azul (+40 fichas si lo retienes).
 - Mejoras de carta (Oro, Acero, Cristal).
-- **Vales** en la tienda: mejoras permanentes (+tamaño de mano, +manos, +descartes, interés…).
+- **20 vales** en la tienda: mejoras permanentes (+tamaño de mano, +manos, descuentos, huecos…). La mitad
+  son de segundo nivel y solo salen si ya tienes el primero.
 - **9 efectos de ciega jefe** distintos.
 - Todos los iconos son dibujos SVG propios incluidos en el archivo (`JOKER_ART`, `CONS_ART`,
   `MISC_ART`, `BACK_ART`, `TAG_ART` e `ICON_ART`).
