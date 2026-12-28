@@ -438,7 +438,7 @@
   .card.enh-iman { background:linear-gradient(180deg,#e23a46 0 6px,#8f1424 6px 7.5px,transparent 7.5px calc(100% - 7.5px),#8f1424 calc(100% - 7.5px) calc(100% - 6px),#e23a46 calc(100% - 6px)), linear-gradient(120deg,#b4bfd0,#eef3f8 30%,#c3cddb 55%,#eef3f8 78%,#a3b0c2); }
   .card.enh-arcoiris .cface.court, .card.enh-marmol .cface.court, .card.enh-amuleto .cface.court, .card.enh-brasa .cface.court, .card.enh-iman .cface.court { background:rgba(255,250,232,.55); }
   .card .cbonus { position:absolute; left:50%; bottom:3px; transform:translateX(-50%); z-index:6; padding:0 5px 1px; border-radius:6px; background:#1f7fd0; color:#fff; font-size:13px; line-height:15px; box-shadow:0 0 0 1.5px #0d2f52; }
-  #selinfo.bad { color:#ff8a7a; }
+  #selinfo.bad { color:#ff8a7a; } #blindToken.gone #blindCoin { filter:grayscale(1) brightness(.65); }
   /* boca abajo, encadenada y Joker apagado */
   .card.down .cback { inset:0; border-radius:8px; } .card.down::after { display:none; }
   .card.forced.sel { box-shadow:0 0 0 3px #ff4a4a, 0 0 16px 3px rgba(255,60,60,.55), 0 5px 0 2px #7a1420, 0 20px 22px rgba(0,0,0,.5); }
@@ -929,6 +929,38 @@ const EN = {
   'Máximo 5 cartas':'5 cards maximum','Sin dinero suficiente':'Not enough money','Máx. {n} Jokers':'{n} Jokers maximum','Máx. {n} consumibles':'{n} items maximum','Selecciona cartas en tu mano primero':'Select cards in your hand first','Termina la mano primero':'Finish the hand first',
   '{h} subió a Nv.{n}':'{h} is now Lv.{n}','As Policromático añadido al mazo':'Prismatic Ace added to your deck','{n} carta(s) mejorada(s)':'{n} card(s) enhanced','{n} carta(s) con edición {e}':'{n} card(s) now {e}','{n} carta(s) con {e}':'{n} card(s) with {e}','{n} carta(s) +1 de valor':'{n} card(s) +1 rank','{n} carta(s) cambiada(s) de palo':'{n} card(s) changed suit','Carta duplicada en el mazo':'Card copied into your deck','Carta destruida del mazo':'Card destroyed',
   '{a} de {b}':'{a} of {b}','Mejora: {e}':'Enhancement: {e}','oro':'gold','acero':'steel','cristal':'glass','Corazones':'Hearts','Diamantes':'Diamonds','Tréboles':'Clubs','Picas':'Spades',
+  'Descubre los 100 Jokers.':'Discover all 100 Jokers.','{r} de {s}':'{r} of {s}','{n} copiada al mazo':'{n} copied to the deck','{a} se ha comido {b}':'{a} ate {b}','{n} ha explotado':'{n} popped','{a} ha echado a {b}':'{a} threw out {b}',
+  'Ahora: verde':'Now: green','Ahora: ámbar':'Now: amber','Ahora: rojo':'Now: red','Ciegas hasta el huevo: {n}':'Blinds until the egg: {n}','¡La próxima mano entra en erupción!':'The next hand erupts!','Manos hasta la erupción: {n}':'Hands until it erupts: {n}',
+  'Caracol sin Prisa':'Unhurried Snail','+6 Mult por cada mano que ya hayas jugado en esta ronda.':'+6 Mult for each hand you have already played this round.',
+  'Semáforo':'Traffic Light','Cambia con cada mano: verde da +15 Mult, ámbar da +60 Fichas y rojo no da nada.':'Changes with every hand: green gives +15 Mult, amber gives +60 Chips and red gives nothing.',
+  'Cactus Solitario':'Lonely Cactus','+18 Mult, pero 3 menos por cada otro Joker que tengas.':'+18 Mult, but 3 less for each other Joker you have.',
+  'Buzón Comilón':'Hungry Mailbox','Gana $1 por cada figura (J,Q,K) que descartas.':'Earn $1 for each face card (J,Q,K) you discard.',
+  'Calcetín Suelto':'Odd Sock','+12 Mult si juegas 4 cartas o más, todas de valor distinto.':'+12 Mult if you play 4 or more cards, all of different ranks.',
+  'Gallina Ponedora':'Laying Hen','Cada 3 ciegas superadas pone un huevo de oro: $15.':'Lays a golden egg every 3 blinds you beat: $15.',
+  'Tostada Sencilla':'Plain Toast','Cada carta normal (sin mejora, sello ni edición) puntuada da +15 Fichas y +1 Mult.':'Each plain card scored (no enhancement, seal or edition) gives +15 Chips and +1 Mult.',
+  'Ancla Gruñona':'Grumpy Anchor','Suma al Mult las fichas de la carta más alta que retienes en la mano.':'Adds the chips of the highest card held in your hand to Mult.',
+  'Brújula Loca':'Crazy Compass','Cada carta puntuada del palo que señala da +5 Mult. El palo cambia en cada ciega.':'Each scored card of the suit it points at gives +5 Mult. The suit changes every blind.',
+  'Yoyó Inquieto':'Restless Yo-yo','Vuelve a puntuar dos veces la última carta que puntúa.':'Scores the last scoring card two more times.',
+  'Pompa de Jabón':'Soap Bubble','×2.5 Mult. Tras cada mano, 1 de cada 10 veces explota.':'×2.5 Mult. After each hand, 1 in 10 chance to pop.',
+  'Trituradora':'Shredder','Si la primera mano de la ronda es una sola carta, la destruye y ganas $3.':'If the first hand of the round is a single card, it is destroyed and you earn $3.',
+  'Caldero Burbujeante':'Bubbling Cauldron','Gana +3 Mult permanente cada vez que usas un tarot.':'Permanently gains +3 Mult each time you use a tarot.',
+  'Oveja Contable':'Accountant Sheep','+4 Mult por cada carta que le falte a tu mazo respecto al inicio de la partida.':'+4 Mult for each card your deck is missing compared to the start of the run.',
+  'Robot Remendado':'Patched-up Robot','+2 Mult por cada carta mejorada que haya en tu mazo.':'+2 Mult for each enhanced card in your deck.',
+  'Tortuga Previsora':'Prudent Tortoise','+3 al tamaño de mano, pero −1 mano en cada ronda.':'+3 hand size, but −1 hand each round.',
+  'Cupón Recortable':'Clip-out Coupon','Todo en la tienda cuesta $1 menos.':'Everything in the shop costs $1 less.',
+  'Portero de Noche':'Night Bouncer','Echa al próximo jefe: anula su efecto (el objetivo no cambia). Después se marcha.':'Throws out the next boss: cancels its effect (the target stays the same). Then it leaves.',
+  'Pila Cargada':'Charged Battery','Los efectos de las cartas que retienes en la mano actúan dos veces.':'The effects of cards held in your hand trigger twice.',
+  'Despertador':'Alarm Clock','En la última mano de la ronda, todas las cartas vuelven a puntuar.':'On the last hand of the round, every card scores again.',
+  'Juego de Damas':'Game of Checkers','×2 Mult si puntúan tantos Corazones y Diamantes como Picas y Tréboles.':'×2 Mult if as many Hearts and Diamonds score as Spades and Clubs.',
+  'Maestra de Tiza':'Chalk Teacher','Al vencer a un jefe, sube 1 nivel la mano que más hayas jugado.':'When you beat a boss, your most played hand goes up 1 level.',
+  'Ladrillo Albañil':'Bricklayer Brick','Gana +12 Fichas permanentes con cada mano en la que puntúan 5 cartas.':'Permanently gains +12 Chips with each hand in which 5 cards score.',
+  'Abeja Reina':'Queen Bee','Cada Reina que retienes en la mano da +10 Mult.':'Each Queen held in your hand gives +10 Mult.',
+  'Fantasma Remendado':'Patched Ghost','×Mult +0.25 por cada carta tuya destruida en esta partida.':'×Mult +0.25 for each of your cards destroyed this run.',
+  'Grulla de Papel':'Paper Crane','×3 Mult si la mano es Color o Full.':'×3 Mult if the hand is a Flush or a Full House.',
+  'Volcán Dormilón':'Sleepy Volcano','Entra en erupción cada 4 manos jugadas: ×4 Mult.':'Erupts every 4 hands played: ×4 Mult.',
+  'Planta Golosa':'Greedy Plant','Al empezar cada ciega se come un consumible tuyo al azar y gana ×0.4 Mult.':'At the start of each blind it eats one of your consumables at random and gains ×0.4 Mult.',
+  'Fotocopiadora':'Photocopier','Al vencer a un jefe, añade a tu mazo una copia de una carta al azar de tu mano.':'When you beat a boss, adds a copy of a random card in your hand to your deck.',
+  'Bombo de Bingo':'Bingo Cage','Cada carta puntuada del número cantado da ×1.5 Mult. En cada ciega sale otro, de entre los de tu mazo.':'Each scored card of the called number gives ×1.5 Mult. A new one is drawn every blind, from those in your deck.',
   'común':'common','poco común':'uncommon','raro':'rare','planeta':'planet','Mercurio':'Mercury','Urano':'Uranus','Venus':'Venus','Saturno':'Saturn','Júpiter':'Jupiter','Tierra':'Earth','Marte':'Mars','Planeta X':'Planet X','Neptuno':'Neptune','Plutón':'Pluto','Sol':'Sun','tarot':'tarot','espectral':'spectral',
   'Foil':'Foil','Holográfico':'Holo','Policromático':'Prismatic','+50 Fichas':'+50 Chips','+10 Mult':'+10 Mult','×1.5 Mult':'×1.5 Mult',
   'Sello Rojo':'Red Seal','Sello Dorado':'Gold Seal','Sello Azul':'Blue Seal','Esta carta se puntúa 2 veces.':'This card scores twice.','Gana $3 cuando esta carta puntúa.':'Earn $3 when this card scores.','+40 Fichas si retienes esta carta al puntuar.':'+40 Chips if held in hand while scoring.',
@@ -974,7 +1006,7 @@ const EN = {
   'Animal de costumbres':'Creature of Habit','Juega 25 veces el mismo tipo de mano en una partida.':'Play the same hand type 25 times in one run.','De todo un poco':'A Bit of Everything','Juega 8 tipos de mano distintos en una partida.':'Play 8 different hand types in one run.','Fuera de órbita':'Out of Orbit','Sube una mano de póker al nivel 10.':'Raise a poker hand to level 10.','No cabe un alfiler':'Full House Party','Ten 7 Jokers a la vez.':'Have 7 Jokers at once.','Mundo al revés':'Upside Down','Consigue un Joker Negativo.':'Get a Negative Joker.',
   'Todo brilla':'All That Glitters','Ten 3 Jokers con edición a la vez.':'Have 3 Jokers with an edition at once.','Pieza de museo':'Museum Piece','Ten 3 Jokers raros a la vez.':'Have 3 rare Jokers at once.','Rastrillo':'Yard Sale','Vende 10 cartas en una partida.':'Sell 10 cards in one run.','Otra ronda':'One More Time','Haz 5 rerolls en la misma tienda.':'Reroll 5 times in the same shop.','Cliente preferente':'Preferred Customer','Compra un vale de segundo nivel.':'Buy a second-level voucher.','Dueño de la tienda':'Shop Owner','Compra 8 vales en una misma partida.':'Buy 8 vouchers in one run.',
   'Con permiso':'Excuse Me','Sáltate una ciega.':'Skip a blind.','Rana':'Leapfrog','Sáltate 5 ciegas en una partida.':'Skip 5 blinds in one run.','Mano de cartas':'Card Reader','Usa 10 tarots en una partida.':'Use 10 tarots in one run.','Mirando al cielo':'Stargazer','Usa 10 planetas en una partida.':'Use 10 planets in one run.','¿Hay alguien ahí?':'Anybody There?','Usa una carta espectral.':'Use a spectral card.','Mazo de lujo':'Luxury Deck','Ten 10 cartas mejoradas en el mazo.':'Have 10 enhanced cards in your deck.','Mazo a reventar':'Bursting Deck','Ten 60 cartas en el mazo.':'Have 60 cards in your deck.',
-  'Dieta estricta':'Strict Diet','Destruye 10 cartas en una partida.':'Destroy 10 cards in one run.','Donde hubo fuego':'Where There Was Fire','Pierde una carta de Brasa entre las llamas.':'Lose an Ember card to the flames.','Premio gordo':'Jackpot','Consigue los $20 de una carta Amuleto.':'Win the $20 from a Charm card.','Veterano':'Veteran','Juega 500 manos en total.':'Play 500 hands in total.','Caras conocidas':'Familiar Faces','Descubre 15 jefes.':'Discover 15 bosses.','Media plantilla':'Half the Cast','Descubre 35 Jokers.':'Discover 35 Jokers.','Álbum completo':'Full Album','Descubre los 70 Jokers.':'Discover all 70 Jokers.',
+  'Dieta estricta':'Strict Diet','Destruye 10 cartas en una partida.':'Destroy 10 cards in one run.','Donde hubo fuego':'Where There Was Fire','Pierde una carta de Brasa entre las llamas.':'Lose an Ember card to the flames.','Premio gordo':'Jackpot','Consigue los $20 de una carta Amuleto.':'Win the $20 from a Charm card.','Veterano':'Veteran','Juega 500 manos en total.':'Play 500 hands in total.','Caras conocidas':'Familiar Faces','Descubre 15 jefes.':'Discover 15 bosses.','Media plantilla':'Half the Cast','Descubre 35 Jokers.':'Discover 35 Jokers.','Álbum completo':'Full Album',
   'Barajar y repartir':'Shuffle and Deal','Gana con 5 mazos distintos.':'Win with 5 different decks.','Todos los reversos':'Every Card Back','Gana con los 15 mazos.':'Win with all 15 decks.','Acepto el reto':'Challenge Accepted','Supera un desafío.':'Beat a challenge.','Sin miedo':'Fearless','Supera 5 desafíos.':'Beat 5 challenges.','Imparable':'Unstoppable','Supera 10 desafíos.':'Beat 10 challenges.','No queda nada':'Nothing Left','Supera los 20 desafíos.':'Beat all 20 challenges.',
   'Mazos':'Decks','Elige un desafío':'Choose a challenge','Partidas con reglas especiales. No desbloquean mazos, pero cuentan para tu perfil.':'Runs with special rules. They don’t unlock decks, but they count towards your profile.','Superado: {n}':'Beaten: {n}','Aún sin superar':'Not beaten yet','¡DESAFÍO SUPERADO!':'CHALLENGE BEATEN!',
   'Cuesta Arriba':'Uphill','Todos los objetivos se duplican.':'All targets are doubled.','Empiezas con $25.':'Start with $25.','A Ciegas':'Blindfolded','Una de cada tres cartas se reparte boca abajo.':'One in three cards is dealt face down.','Bolsillo Roto':'Torn Pocket','Nunca puedes tener más de $15.':'You can never have more than $15.','Audiencia Real':'Royal Audience','El mazo solo tiene figuras y ases: 48 cartas.':'The deck only has face cards and aces: 48 cards.','Inflación':'Inflation','Cada compra sube $1 todos los precios, para siempre.':'Every purchase raises all prices by $1, forever.',
@@ -1534,8 +1566,96 @@ const JOKER_POOL = [
     onHand:(ctx)=>ctx.xMult(1+(ctx.joker.xtra||0)), dynDesc:(j)=>nowX(1+(j.xtra||0)) },
   { id:'lunanueva', name:'Luna Nueva', price:8, rarity:'raro',
     desc:'×3 Mult si todas las cartas que retienes son Picas o Tréboles.', onHand:(ctx)=>{ if(ctx.state.hand.every(c=>isSuit(c,'S')||isSuit(c,'C'))) ctx.xMult(3); } },
+
+  /* --- tercera tanda ---
+     Más ganchos: again(card,ctx) recibe la jugada · againHeld (las retenidas actúan dos veces) · onTarot(joker)
+     · passiveHands (manos por ronda) · shred (destruye la primera mano de una carta) · priceOff · bouncer */
+  { id:'caracol', name:'Caracol sin Prisa', price:5, rarity:'común',
+    desc:'+6 Mult por cada mano que ya hayas jugado en esta ronda.', onHand:(ctx)=>ctx.addMult(6*ctx.state.handTypesThisRound.length),
+    dynDesc:()=>nowMult(6*S.handTypesThisRound.length) },
+  { id:'semaforo', name:'Semáforo', price:5, rarity:'común',
+    desc:'Cambia con cada mano: verde da +15 Mult, ámbar da +60 Fichas y rojo no da nada.', xtra:0,
+    onHand:(ctx)=>{ const x=ctx.joker.xtra; if(x===0) ctx.addMult(15); else if(x===1) ctx.addChips(60); }, afterHand:(st,j)=>{ j.xtra=(j.xtra+1)%3; },
+    dynDesc:(j)=>T(['Ahora: verde','Ahora: ámbar','Ahora: rojo'][j.xtra||0]) },
+  { id:'cactus', name:'Cactus Solitario', price:4, rarity:'común',
+    desc:'+18 Mult, pero 3 menos por cada otro Joker que tengas.', onHand:(ctx)=>ctx.addMult(lonely()), dynDesc:()=>nowMult(lonely()) },
+  { id:'buzon', name:'Buzón Comilón', price:5, rarity:'común',
+    desc:'Gana $1 por cada figura (J,Q,K) que descartas.', onDiscard:(ctx)=>{ if(isFace(ctx.card)) ctx.state.money+=1; } },
+  { id:'calcetin', name:'Calcetín Suelto', price:5, rarity:'común',
+    desc:'+12 Mult si juegas 4 cartas o más, todas de valor distinto.', onHand:(ctx)=>{ const r=ctx.played.map(c=>c.rank.id); if(r.length>=4 && new Set(r).size===r.length) ctx.addMult(12); } },
+  { id:'gallina', name:'Gallina Ponedora', price:5, rarity:'común',
+    desc:'Cada 3 ciegas superadas pone un huevo de oro: $15.', xtra:0, onBlindWin:(st,j)=>{ j.xtra=(j.xtra||0)+1; if(j.xtra>=3){ j.xtra=0; st.money+=15; } },
+    dynDesc:(j)=>T('Ciegas hasta el huevo: {n}',{n:3-(j.xtra||0)}) },
+  { id:'tostada', name:'Tostada Sencilla', price:4, rarity:'común',
+    desc:'Cada carta normal (sin mejora, sello ni edición) puntuada da +15 Fichas y +1 Mult.',
+    onScored:(ctx)=>{ const c=ctx.card; if(!c.enh && !c.seal && !c.edition){ ctx.addChips(15); ctx.addMult(1); } } },
+  { id:'ancla', name:'Ancla Gruñona', price:5, rarity:'común',
+    desc:'Suma al Mult las fichas de la carta más alta que retienes en la mano.', onHand:(ctx)=>ctx.addMult(Math.max(0,...ctx.state.hand.map(c=>c.rank.chips))) },
+  { id:'brujula', name:'Brújula Loca', price:5, rarity:'común',
+    desc:'Cada carta puntuada del palo que señala da +5 Mult. El palo cambia en cada ciega.', xtra:'H',
+    onRoundStart:(st,j)=>{ j.xtra=SUITS[Math.floor(Math.random()*SUITS.length)].id; }, onScored:(ctx)=>{ if(isSuit(ctx.card,ctx.joker.xtra)) ctx.addMult(5); },
+    dynDesc:(j)=>T('Ahora: {n}',{n:T(findById(SUITS,j.xtra).name)}) },
+
+  { id:'yoyo', name:'Yoyó Inquieto', price:6, rarity:'poco común',
+    desc:'Vuelve a puntuar dos veces la última carta que puntúa.', again:(c,ctx)=>c===ctx.scoring[ctx.scoring.length-1] ? 2 : 0 },
+  { id:'burbuja', name:'Pompa de Jabón', price:5, rarity:'poco común',
+    desc:'×2.5 Mult. Tras cada mano, 1 de cada 10 veces explota.', onHand:(ctx)=>ctx.xMult(2.5), afterHand:(st,j)=>{ if(Math.random()<.1) removeJoker(j,'{n} ha explotado'); } },
+  { id:'trituradora', name:'Trituradora', price:6, rarity:'poco común',
+    desc:'Si la primera mano de la ronda es una sola carta, la destruye y ganas $3.', shred:true },
+  { id:'caldero', name:'Caldero Burbujeante', price:6, rarity:'poco común',
+    desc:'Gana +3 Mult permanente cada vez que usas un tarot.', xtra:0, onTarot:(j)=>{ j.xtra=(j.xtra||0)+3; }, onHand:(ctx)=>ctx.addMult(ctx.joker.xtra||0), dynDesc:(j)=>nowMult(j.xtra||0) },
+  { id:'oveja', name:'Oveja Contable', price:6, rarity:'poco común',
+    desc:'+4 Mult por cada carta que le falte a tu mazo respecto al inicio de la partida.', onHand:(ctx)=>ctx.addMult(missing()*4), dynDesc:()=>nowMult(missing()*4) },
+  { id:'robot', name:'Robot Remendado', price:6, rarity:'poco común',
+    desc:'+2 Mult por cada carta mejorada que haya en tu mazo.', onHand:(ctx)=>ctx.addMult(2*enhanced()), dynDesc:()=>nowMult(2*enhanced()) },
+  { id:'tortuga', name:'Tortuga Previsora', price:6, rarity:'poco común',
+    desc:'+3 al tamaño de mano, pero −1 mano en cada ronda.', passiveHand:3, passiveHands:-1 },
+  { id:'cupon', name:'Cupón Recortable', price:5, rarity:'poco común',
+    desc:'Todo en la tienda cuesta $1 menos.', priceOff:1 },
+  { id:'portero', name:'Portero de Noche', price:6, rarity:'poco común',
+    desc:'Echa al próximo jefe: anula su efecto (el objetivo no cambia). Después se marcha.', bouncer:true },
+  { id:'pila', name:'Pila Cargada', price:6, rarity:'poco común',
+    desc:'Los efectos de las cartas que retienes en la mano actúan dos veces.', againHeld:true },
+  { id:'despertador', name:'Despertador', price:6, rarity:'poco común',
+    desc:'En la última mano de la ronda, todas las cartas vuelven a puntuar.', again:(c,ctx)=>ctx.state.hands===1 },
+  { id:'damas', name:'Juego de Damas', price:7, rarity:'poco común',
+    desc:'×2 Mult si puntúan tantos Corazones y Diamantes como Picas y Tréboles.',
+    onHand:(ctx)=>{ const w=ctx.scoring.filter(c=>c.enh==='arcoiris').length, n=ctx.scoring.filter(c=>c.enh!=='arcoiris'), r=n.filter(c=>c.suit.id==='H'||c.suit.id==='D').length, d=Math.abs(n.length-2*r); if(d<=w && (w-d)%2===0) ctx.xMult(2); } },
+  { id:'maestra', name:'Maestra de Tiza', price:7, rarity:'poco común',
+    desc:'Al vencer a un jefe, sube 1 nivel la mano que más hayas jugado.',
+    onBlindWin:(st)=>{ const top=Object.entries(st.played).sort((a,b)=>b[1]-a[1])[0]; if(st.blindType==='boss' && top){ st.handLevels[top[0]]++; toast(T('{h} subió a Nv.{n}',{h:T(top[0]),n:st.handLevels[top[0]]})); } } },
+  { id:'albanil', name:'Ladrillo Albañil', price:6, rarity:'poco común',
+    desc:'Gana +12 Fichas permanentes con cada mano en la que puntúan 5 cartas.', xtra:0,
+    onHand:(ctx)=>{ if(ctx.scoring.length===5) ctx.joker.xtra=(ctx.joker.xtra||0)+12; ctx.addChips(ctx.joker.xtra||0); }, dynDesc:(j)=>T('Ahora: +{n} Fichas',{n:j.xtra||0}) },
+  { id:'abeja', name:'Abeja Reina', price:6, rarity:'poco común',
+    desc:'Cada Reina que retienes en la mano da +10 Mult.', onHeld:(ctx)=>{ if(ctx.card.rank.id===12) ctx.addMult(10); } },
+
+  { id:'sabana', name:'Fantasma Remendado', price:8, rarity:'raro',
+    desc:'×Mult +0.25 por cada carta tuya destruida en esta partida.', onHand:(ctx)=>ctx.xMult(1+ctx.state.destroyed*.25), dynDesc:()=>nowX(1+S.destroyed*.25) },
+  { id:'grulla', name:'Grulla de Papel', price:8, rarity:'raro',
+    desc:'×3 Mult si la mano es Color o Full.', onHand:(ctx)=>{ if(ctx.handType==='Color'||ctx.handType==='Full') ctx.xMult(3); } },
+  { id:'volcan', name:'Volcán Dormilón', price:8, rarity:'raro',
+    desc:'Entra en erupción cada 4 manos jugadas: ×4 Mult.', xtra:0, onHand:(ctx)=>{ if(ctx.joker.xtra===3) ctx.xMult(4); }, afterHand:(st,j)=>{ j.xtra=((j.xtra||0)+1)%4; },
+    dynDesc:(j)=>j.xtra===3 ? T('¡La próxima mano entra en erupción!') : T('Manos hasta la erupción: {n}',{n:3-(j.xtra||0)}) },
+  { id:'planta', name:'Planta Golosa', price:8, rarity:'raro',
+    desc:'Al empezar cada ciega se come un consumible tuyo al azar y gana ×0.4 Mult.', xtra:0,
+    onRoundStart:(st,j)=>{ if(!st.jokers.includes(j) || !st.consumables.length) return; // una copia no come
+      const [c]=st.consumables.splice(Math.floor(Math.random()*st.consumables.length),1); j.xtra=+((j.xtra||0)+.4).toFixed(1); toast(T('{a} se ha comido {b}',{a:T(j.name),b:T(c.name)})); },
+    onHand:(ctx)=>ctx.xMult(1+(ctx.joker.xtra||0)), dynDesc:(j)=>nowX(1+(j.xtra||0)) },
+  { id:'fotocopiadora', name:'Fotocopiadora', price:9, rarity:'raro',
+    desc:'Al vencer a un jefe, añade a tu mazo una copia de una carta al azar de tu mano.',
+    onBlindWin:(st)=>{ if(st.blindType!=='boss' || !st.hand.length) return; const c=st.hand[Math.floor(Math.random()*st.hand.length)]; st.deck.push({...c, uid:++CARD_UID, down:0}); toast(T('{n} copiada al mazo',{n:cardName(c)})); } },
+  { id:'bingo', name:'Bombo de Bingo', price:8, rarity:'raro',
+    desc:'Cada carta puntuada del número cantado da ×1.5 Mult. En cada ciega sale otro, de entre los de tu mazo.', xtra:14,
+    onRoundStart:(st,j)=>{ j.xtra=st.deck[Math.floor(Math.random()*st.deck.length)].rank.id; }, onScored:(ctx)=>{ if(ctx.card.rank.id===ctx.joker.xtra) ctx.xMult(1.5); },
+    dynDesc:(j)=>T('Ahora: {n}',{n:findById(RANKS,j.xtra).label}) },
 ];
 const isFace = c => c.rank.id>=11 && c.rank.id<=13;
+const lonely = () => Math.max(0,18-3*Math.max(0,S.jokers.length-1)); // Cactus Solitario
+const missing = () => Math.max(0,(S.deck0||52)-S.deck.length);       // Oveja Contable
+const enhanced = () => S.deck.filter(c=>c.enh).length;                // Robot Remendado
+const sumJ = k => S.jokers.reduce((n,j)=>n+(j[k]||0),0);
+const cardName = c => T('{r} de {s}',{r:c.rank.label,s:T(c.suit.name)});
 const nowMult = n => T('Ahora: +{n} Mult',{n:num(+n.toFixed(1))}), nowX = n => T('Ahora: ×{n} Mult',{n:num(+n.toFixed(2))});
 const hasJoker = id => !!S && S.jokers.some(j=>j.id===id);
 /* huecos: cada Joker Negativo trae el suyo */
@@ -1544,7 +1664,7 @@ const freeSlots = () => Math.max(0, jokerSlots()-S.jokers.length);
 const jokerFits = ed => ed==='neg' || freeSlots()>0;
 const handMax = () => Math.max(1,S.handSize+S.roundHand+S.jokers.reduce((n,j)=>n+(j.passiveHand||0),0)-(S.bossEffect==='mano_corta'?2:0));
 /* el Joker cuyo efecto manda: el propio o, si es un Camaleón, el de su derecha */
-const COPYABLE = ['onHand','onScored','onHeld','again','onDiscard','onRoundStart','onBlindWin'];
+const COPYABLE = ['onHand','onScored','onHeld','again','againHeld','shred','onDiscard','onRoundStart','onBlindWin'];
 function real(j){
   let i=S.jokers.indexOf(j), t=j;
   if(j.off) return null;
@@ -2542,6 +2662,182 @@ const { JOKER_ART, CONS_ART, MISC_ART, BACK_ART, TAG_ART, deckSvg } = (() => {
     +p('M54 98V84Q54 80 59 79V74H73V79Q78 80 78 84V98Z',G('#3a4a9a','#141a44'),2.2)+b(57,71,18,5,'#ffcb45',1.4,1.8)+eye(62,87,3.2,-.6,-.4)+eye(70.4,87,3.2,-.6,-.4)+l('M63 93Q66.4 95.6 70 93','#fff',1.6)+spark(12,14,5)+spark(70,54,4)),
   });
 
+  /* ---- tercera tanda de Jokers ---- */
+  const brow=(x,y,w,t=0)=>l(`M${x-w} ${y+t}Q${x} ${y-w*.55} ${x+w} ${y-t}`,INK,2.3);
+  const blush=(x,y,r=3.4)=>d(x,y,r,'#f0525a',.45);
+  const smile=(x,y,w,c=INK)=>l(`M${x-w} ${y}Q${x} ${y+w*.9} ${x+w} ${y}`,c,2.2);
+  const frown=(x,y,w)=>l(`M${x-w} ${y}Q${x} ${y-w*.8} ${x+w} ${y}`,INK,2.2);
+  Object.assign(A,{
+  caracol: sky('#bfe8f8','#6ab84a', d(64,20,10,'#fff6c0')+q('M-4 60Q20 46 44 56T84 50V100H-4Z','#4f9a3c')+q('M0 80H80V100H0Z','#8a6a3a')+dots('10,88,1.8 26,92,1.4 58,90,2 70,86,1.4','#5a4020')+l('M4 78L2 70M9 78L11 69M72 78L70 69M77 78L79 70','#2f6a26',2),
+    p('M6 82Q4 74 16 74L50 72Q54 60 56 44Q58 32 67 34Q76 37 73 52Q71 72 62 80Q58 84 50 84H12Q7 84 6 82Z',G('#ffe0a0','#d8944a'),2.4)+l('M62 36L56 18M69 36L74 20',INK,5.4)+l('M62 36L56 18M69 36L74 20','#f0b870',2.8)+eye(55.6,17,5,1,.6)+eye(74,18.6,4.8,.4,.6)
+    +o(33,54,25,G('#ff8a5a','#a8305a'),2.6)+l('M33 54Q36 48 40 53Q42 61 33 62Q22 61 23 50Q26 38 39 40Q53 43 51 58Q48 72 33 73','#6a1838',3)+l('M17 40Q23 32 32 31','#fff',2.6,.65)+smile(66,57,4.4)+blush(61,53,2.8)
+    +at(18,24,1,-10,b(-11,-7,22,14,'#fff8ea',2,2)+txt(0,4.4,12,RED,'ZZZ'))+l('M2 90H20','#fff3c0',2.2,.8)),
+
+  semaforo: scene('#6a8ac8','#151a38', q('M0 60L12 50V30H26V56H54V24H70V50L80 58V100H0Z','#0e1430',.8)+dots('16,38,1.3 22,38,1.3 16,44,1.3 58,32,1.3 64,32,1.3 64,40,1.3','#ffe27a')+d(40,44,40,'#ffd06a',.14),
+    b(36,84,8,20,'#4a5468',0,2.2)+p('M20 12Q20 5 27 5H53Q60 5 60 12V80Q60 87 53 87H27Q20 87 20 80Z',G('#ffc43a','#b8740e'),2.6)+b(26,10,28,71,'#2a2438',4,2)
+    +o(40,22,9.6,'#5a1c28',2)+l('M29 17Q40 8 51 17',INK,3.4)+o(40,45,9.6,'#5a4014',2)+l('M29 40Q40 31 51 40',INK,3.4)+d(40,68,17,'#5aff8a',.25)+o(40,68,10.4,'#3ad46a',2)+l('M29 62Q40 53 51 62',INK,3.4)
+    +eye(36,21.6,3.2,.4,1.2)+eye(44,21.6,3.2,-.4,1.2)+frown(40,48,4)+l('M35 43L38 44M45 43L42 44','#ffd890',1.8)+smile(40,68,5,'#0c3a1c')+d(36,65,1.6,'#0c3a1c')+d(44,65,1.6,'#0c3a1c')
+    +l('M20 30Q8 32 9 44M60 30Q72 28 71 17',INK,6.4)+l('M20 30Q8 32 9 44M60 30Q72 28 71 17','#ffc43a',3.4)+o(9,47,4.6,'#fff',2)+o(71,14,4.6,'#fff',2)+l('M69 10L68 5M73 10L74 5M76 13L79 11',INK,2)),
+
+  cactus: sky('#ffc27a','#d86a4a', d(60,26,13,'#fff0b0',.95)+q('M0 66Q18 54 38 64T84 58V100H0Z','#c8803a')+q('M0 80Q30 70 80 82V100H0Z','#a8602c'),
+    p('M24 90V34Q24 14 40 14Q56 14 56 34V90Z',G('#7ad06a','#1f7a44'),2.6)+p('M25 62H17Q8 62 8 52V44Q8 39 13 39Q18 39 18 44V50Q18 52 20 52H25Z',G('#7ad06a','#2a8a4a'),2.3)+p('M55 54H62Q71 54 71 44V34Q71 29 66 29Q61 29 61 34V41Q61 43 59 43H55Z',G('#7ad06a','#2a8a4a'),2.3)
+    +l('M32 24V34M32 62V84M48 24V32M48 62V84M40 66V86','#145a34',1.6,.8)+l('M27 74L24 72M53 72L57 70M27 28L23 26M54 26L58 24M10 46L6 44M69 38L74 36M66 30V25M13 40V35M36 78L34 75M44 74L46 71','#fff6d0',1.7)
+    +eye(33.4,42,5,.6,.6)+eye(46.6,42,5,-.6,.6)+brow(33,34,4,-1.4)+brow(47,34,4,1.4)+smile(40,51,5)+blush(28.6,50)+blush(51.4,50)
+    +p('M40 14Q30 14 31 6Q36 7 38 9Q37 2 40 -1Q43 2 42 9Q44 7 49 6Q50 14 40 14Z','#ff5a9a',2)+d(40,11,2,'#ffe27a')+p('M58 92Q58 82 64 82Q70 82 70 92Z','#8a8298',1.8)),
+
+  buzon: scene('#8ad0a8','#1c4a58', q('M0 76H80V100H0Z','#3a7a4a')+l('M6 78V60M14 78V60M66 78V60M74 78V60M2 65H20M62 65H80','#fff',3,.75)+dots('12,20,3 20,16,4 28,20,3 62,30,2.4 68,27,3.2 74,30,2.4','#fff',.75),
+    b(34,74,12,30,'#8a5a34',0,2.4)+p('M10 74V38Q10 14 34 14H54Q72 14 72 36V74Z',G('#4a8af0','#1c3a90'),2.6)+p('M10 74V38Q10 16 30 16Q50 16 50 38V74Z',G('#6aa8ff','#2a56b8'),2.4)+l('M56 20Q64 26 64 40V70','#fff',2,.4)
+    +p('M16 56Q30 48 44 56V68Q30 74 16 68Z','#3a0c20',2)+q('M18 57L22 62L26 56L30 61L34 56L38 62L42 57Q30 51 18 57Z','#fff')+p('M20 67Q24 60 32 62Q40 63 41 68Q30 73 20 67Z','#ff6a7a',1.4)
+    +at(17,58,1,-38,b(-9,-13,16,24,'#fff8ea',2,1.9)+txt(-1,4.6,14,RED,'K'))+eye(23.4,36,5.6,-.8,1.6)+eye(37,36,5.6,-.8,1.6)+brow(23,27,5,1.4)+brow(37,27,5,-1.4)
+    +b(58,30,4,20,'#e8ecf4',1,1.8)+p('M60 30H76L72 36L76 42H60Z','#ef3d45',2)+coin(62,88,6)+coin(70,94,6)+coin(16,92,6)+txt(16,95.4,8,'#8a4a08','$')),
+
+  calcetin: scene('#ffb0c8','#5a2a7a', l('M-2 12Q40 20 82 10','#fff',2)+dots('10,34,2 70,40,2.6 66,78,2 12,80,3 72,62,1.4 8,58,1.4','#fff',.6)+rays(40,56,12,'#fff',.1),
+    p('M26 16H54V56Q54 62 60 66L68 72Q76 79 70 87Q63 94 52 88L30 74Q24 70 25 62Z',G('#58c8d8','#1f6a9a'),2.6)+q('M26 24H54V31H26ZM26 38H54V45H26Z','#ffe27a')+q('M54 74L68 72Q76 79 70 87Q63 94 52 88Z','#ff7a5a')+q('M25 58Q34 62 32 75Q24 70 25 62Z','#ff7a5a')+l('M26 16H54V56Q54 62 60 66L68 72Q76 79 70 87Q63 94 52 88L30 74Q24 70 25 62Z',INK,2.6)
+    +p('M23 9H57V21H23Z','#fff8ea',2.2)+l('M29 10V20M35 10V20M41 10V20M47 10V20M53 10V20','#c8b89a',1.6)+at(30,9,1,-8,b(-3,-8,6,16,'#d8a05a',1,1.7)+l('M-3 0H3',INK,1.4))+at(50,9,1,8,b(-3,-8,6,16,'#d8a05a',1,1.7)+l('M-3 0H3',INK,1.4))
+    +eye(35,53,5,.4,1)+eye(47,53,5,.4,1)+l('M29 46Q34 45 39 47M53 46Q48 45 43 47',INK,2.2)+frown(42,66,4.4)+p('M30 60Q26 66 30 68Q34 66 30 60Z','#bfeeff',1.4)+l('M60 80L66 84M66 78L62 86',INK,1.8)
+    +at(14,46,.8,-16,q('M0 0',"#fff")+l('M-6 -8Q-6 -14 0 -14Q7 -14 6 -7Q5 -3 0 0V4','#fff',3.4)+d(0,10,2.4,'#fff'))),
+
+  gallina: sky('#ffe2a0','#c8703a', q('M0 0H80V8H0ZM0 20H80V24H0Z','#a8602c',.5)+q('M0 78H80V100H0Z','#7a4420')+l('M2 84L18 78M10 92L30 82M46 82L70 90M54 78L78 82','#f0c860',2.6),
+    p('M58 56Q76 44 76 28Q68 30 66 36Q66 26 60 22Q54 32 52 46Z','#e8dcc8',2.2)+p('M12 62Q8 34 26 26Q30 44 46 46Q62 48 66 60Q66 84 40 84Q16 84 12 62Z',G('#fffdf4','#d8bfa0'),2.6)+p('M36 58Q52 52 60 62Q54 76 40 72Q33 68 36 58Z','#efe0c4',2)+l('M42 64Q48 70 55 66','#b89a74',1.8)
+    +p('M14 40Q10 14 26 12Q42 14 38 40Q26 48 14 40Z',G('#fffdf4','#e8d4b4'),2.4)+q('M15 38Q26 46 37 38L38 44Q26 50 14 44Z','#f4e8d0')+p('M18 14Q12 8 16 4Q20 4 21 8Q21 0 26 0Q31 1 30 8Q33 4 36 7Q37 12 32 16Q24 11 18 14Z','#ef3d45',2)
+    +eye(20.6,26,4.6,-.6,.6)+eye(32,26,4.6,-.6,.6)+brow(20,19,4,1)+brow(32,19,4,-1)+p('M21 31H31L26 38Z','#ffb02a',1.8)+p('M23 38Q22 46 26 46Q30 46 29 38Z','#ef3d45',1.6)
+    +p('M10 80Q40 70 70 80L66 94H14Z','#b8783a',2.4)+l('M14 84L24 92M26 80L38 92M40 78L50 92M54 80L62 92M24 80L16 90M38 78L28 92M52 78L42 92M66 82L54 92','#7a4a1c',1.5)+e(56,76,8.6,10.4,G('#ffe88a','#d8920e'),2.2)+q('M51 73Q52 68 56 68Q53 72 53 77Z','#fff',.8)+spark(66,66,6)+spark(70,14,4)),
+
+  tostada: scene('#ffe6b0','#c87a3a', lozenges('#fff',.12)+q('M0 82H80V100H0Z','#fff',.35),
+    p('M12 88Q8 88 8 82V44Q0 40 2 28Q6 10 40 10Q74 10 78 28Q80 40 72 44V82Q72 88 68 88Z',G('#c8803a','#7a4218'),2.6)+q('M16 82Q14 82 14 78V42Q6 38 8 29Q12 16 40 16Q68 16 72 29Q74 38 66 42V78Q66 82 64 82Z','#ffe2a8')+q('M16 82Q14 82 14 78V60Q30 74 66 66V78Q66 82 64 82Z','#f0c078',.6)
+    +dots('20,34,1.6 60,30,1.8 56,74,1.6 24,72,1.8 40,24,1.4 62,54,1.4 18,56,1.4','#d8a05a')+eye(30,46,6,.6,.4)+eye(50,46,6,-.6,.4)+brow(30,37,5)+brow(50,37,5)+blush(22,56,4)+blush(58,56,4)+grin(40,56,8)
+    +at(56,24,1,14,p('M-8 -5H8V5H-8Z','#fff3a0',1.9)+p('M-8 -5L-5 -9H11L8 -5ZM8 -5L11 -9V1L8 5Z','#ffe05a',1.7))+p('M50 31Q58 34 64 31Q66 40 62 42Q58 42 58 37Q53 38 50 31Z','#ffe05a',0)+l('M18 6Q14 2 18 -3M40 6Q36 2 40 -3M62 6Q58 2 62 -3','#fff',2.2,.7)),
+
+  ancla: sky('#3ab0d0','#0c2a5a', q('M0 0H80V10Q60 18 40 10T0 12Z','#c8f4ff',.5)+q('M0 84Q20 76 44 84T80 80V100H0Z','#d8b06a')+dots('12,30,2.4 16,22,1.6 66,40,2.6 70,30,1.6 64,20,2 10,62,1.6 72,66,1.6','#d8f8ff',.8)+l('M8 88Q4 76 9 66Q12 58 8 50M72 88Q76 78 71 70','#2f9a6a',3.4),
+    `<circle cx="40" cy="15" r="7.4" fill="none" stroke="${INK}" stroke-width="8"/><circle cx="40" cy="15" r="7.4" fill="none" stroke="#c8a04a" stroke-width="4"/>`+p('M34 24H46V72Q58 70 62 58L55 60L66 44L74 62L68 60Q62 84 40 90Q18 84 12 60L6 62L14 44L25 60L18 58Q22 70 34 72Z',G('#b8c4d4','#4a5872'),2.6)+b(20,30,40,8,'#8a98b0',3,2.2)+dots('24,34,1.4 56,34,1.4 30,82,1.4 50,82,1.4','#2a3448')
+    +q('M36 60Q40 64 44 62V72H36ZM16 64Q20 66 22 72L18 70ZM60 72L64 64L62 74Z','#c8643a',.85)+e(40,50,14,12,'#a8b4c8',2.2)+eye(34.6,48,4.8,.4,1)+eye(45.4,48,4.8,-.4,1)+l('M28 41L38 44M52 41L42 44',INK,2.4)+frown(40,57.6,4.4)
+    +l('M46 12Q62 6 64 18Q64 26 72 24','#e8c88a',3.2)+at(64,80,1,16,p('M0 -8L2.6 -2.6L8 -2L4 2L5 8L0 5L-5 8L-4 2L-8 -2L-2.6 -2.6Z','#ff7a4a',1.7))),
+
+  brujula: scene('#ffd890','#5a3018', q('M0 0H80V100H0Z','#e8c484',.35)+l('M4 20Q20 14 28 26T54 24T78 12M2 78Q20 88 34 80T78 86','#a8743a',1.6,.7)+l('M8 40L14 46M14 40L8 46','#c8303a',2.6),
+    b(35,2,10,9,'#c88a2a',2,2)+`<circle cx="40" cy="5" r="5" fill="none" stroke="${INK}" stroke-width="5"/><circle cx="40" cy="5" r="5" fill="none" stroke="#ffd75a" stroke-width="2.2"/>`+o(40,52,37,G('#ffd75a','#a8640e'),2.6)+o(40,52,29.6,'#f4f0e0',2.2)
+    +at(40,31,.72,0,p(heart,'#e0303c',1.6))+at(61,52,.7,0,p(diam,'#f0781e',1.6))+at(40,74,.68,0,p(club,'#1c7a3c',1.6))+at(19,52,.68,0,p(spade,'#22307a',1.6))
+    +at(40,52,1,38,p('M0 -24L5 0H-5Z','#ef3d45',2)+p('M0 24L5 0H-5Z','#5a6a88',2))+eye(33,48,5.4,1.6,-1.4)+eye(47,48,5.4,-1.8,1.6)+grin(40,56.6,6.4)+q('M18 38Q24 26 36 25Q26 32 22 42Z','#fff',.75)+l('M68 18Q74 22 76 28M70 12Q78 16 80 24','#fff',2.2,.8)),
+
+  yoyo: scene('#8af0d0','#1c3a7a', rays(40,56,16,'#fff',.13)+dots('10,70,2 72,78,2.4 14,86,1.6 70,24,1.8','#fff',.7),
+    p('M22 -4H50V6Q50 14 42 14L38 14V20Q38 24 34 24Q30 24 30 20V12Q22 10 22 2Z','#ffd8b0',2.3)+l('M30 14Q34 16 38 14M34 -2V6M42 -2V6','#a86a4a',1.6)+l('M34 19V36','#fff',2.2)+`<circle cx="34" cy="19" r="4.6" fill="none" stroke="#fff" stroke-width="2"/>`
+    +o(43,60,28,G('#c02a5a','#7a1440'),2.6)+o(37,60,28,G('#ff6a8a','#d02a58'),2.6)+`<circle cx="37" cy="60" r="22" fill="none" stroke="#fff" stroke-width="2.4" opacity=".8"/>`+p('M37 34L41 42H33ZM37 86L41 78H33ZM11 60L19 56V64ZM63 60L55 56V64Z','#ffe27a',1.4)
+    +eye(29,56,5.8,.4,-1.2)+eye(45,56,5.8,.4,-1.2)+brow(29,47,5)+brow(45,47,5)+grin(37,65,8)+l('M70 40Q76 46 76 56M72 82Q66 90 58 92M4 44Q8 36 14 32','#fff',2.6,.75)+q('M14 52Q17 40 27 36Q20 44 19 54Z','#fff',.6)),
+
+  burbuja: sky('#c8b8ff','#5a8ad8', dots('10,18,5 70,24,7 14,78,6 68,82,4 62,10,3 8,50,2.6 74,56,3','#fff',.28)+rays(40,50,10,'#fff',.1),
+    d(40,50,34,'#e8f8ff',.35)+`<circle cx="40" cy="50" r="34" fill="none" stroke="${INK}" stroke-width="2.6"/><circle cx="40" cy="50" r="31" fill="none" stroke="#ff9ae0" stroke-width="2.4" opacity=".75"/><circle cx="40" cy="50" r="28.6" fill="none" stroke="#8af4ff" stroke-width="2" opacity=".8"/><circle cx="40" cy="50" r="26.6" fill="none" stroke="#ffe88a" stroke-width="1.6" opacity=".7"/>`
+    +q('M14 44Q17 26 34 21Q24 30 21 46Z','#fff',.9)+q('M60 70Q66 62 66 54Q62 64 54 72Z','#fff',.7)+d(26,66,3,'#fff',.8)+eye(31,50,6.4,.6,-.4)+eye(49,50,6.4,-.6,-.4)+l('M24 41Q30 37 36 41M44 41Q50 37 56 41',INK,2.2)+e(40,63,3.4,4,'#7a2a5a',2)+blush(23,59,3.8)+blush(57,59,3.8)
+    +p('M64 96L76 72L80 74L70 98Z','#ffb02a',1.8)+`<ellipse cx="74" cy="68" rx="7" ry="8" fill="none" stroke="${INK}" stroke-width="5"/><ellipse cx="74" cy="68" rx="7" ry="8" fill="none" stroke="#ffd75a" stroke-width="2.4"/>`+at(18,26,1,0,'')+spark(60,30,6)),
+
+  trituradora: scene('#a8b8c8','#2a2c48', l('M0 20H80M0 40H80M20 0V20M50 20V40M30 40V60','#fff',1.6,.16)+q('M0 84H80V100H0Z','#4a3a58'),
+    at(40,16,1,-4,b(-13,-20,26,38,'#fff8ea',2.4,2.1)+txt(-6,-8,11,RED,'Q')+at(0,4,.9,0,q(heart,RED)))
+    +b(6,28,68,32,G('#5a6480','#252a42'),6,2.6)+b(14,30,52,6,INK,3,0)+q('M10 40H70V43H10Z','#fff',.18)+eye(28,47,6,.6,.8)+eye(52,47,6,-.6,.8)+l('M20 38.6L35 43M60 38.6L45 43',INK,3)+o(66,54,2.6,'#ff4a4a',1.4)+o(14,54,2.6,'#4ae07a',1.4)
+    +p('M12 58H68L64 66H16Z','#1c1e30',2)+q('M16 59L20 65L24 59L28 65L32 59L36 65L40 59L44 65L48 59L52 65L56 59L60 65L64 59Z','#e8eef6')
+    +['18,#fff8ea,-3','25,#ffd0d0,2','32,#fff8ea,-1','39,#fff8ea,3','46,#ffc0c4,-2','53,#fff8ea,1','60,#fff8ea,-3'].map(s=>{ const [x,c,k]=s.split(','); return p(`M${+x-2.4} 66Q${+x+ +k*2} 78 ${+x-2.4+ +k} 92H${+x+2.4+ +k}Q${+x+5+ +k} 78 ${+x+2.4} 66Z`,c,1.5); }).join('')+l('M6 92Q14 86 22 93M44 95Q54 88 60 95M64 90Q72 86 76 93','#fff8ea',3)+coin(8,90,5.6)+coin(73,92,5.6)),
+
+  caldero: sky('#2c1a54','#6a2a7a', d(62,18,11,'#ffeeb0')+d(57,15,10,'#321e5c')+dots('10,14,1.2 26,8,1 44,14,1.4 72,40,1 8,38,1.2','#fff')+q('M0 82Q40 72 80 84V100H0Z','#1a0e34'),
+    p('M20 88L14 98M60 88L66 98','#000',0)+p('M22 90L28 78L36 92L44 78L50 92L58 80L62 92L54 99H28Z',G('#ffd03a','#f0461e'),2)+p('M18 82L14 92H20L24 84ZM62 82L66 92H60L56 84Z','#2a2438',1.8)
+    +p('M10 48Q4 88 40 88Q76 88 70 48Z',G('#5a5478','#1c182c'),2.6)+e(40,46,35,9.6,'#3c3656',2.6)+e(40,45.4,29,6.6,'#5aea6a',2)+q('M14 46Q22 40 40 41Q24 44 20 49Z','#d0ffb8',.8)+l('M14 58Q14 74 24 80','#fff',2.8,.35)
+    +o(28,40,6,'#7af07a',1.8)+o(52,38,7.4,'#7af07a',1.8)+o(42,29,4.4,'#a0ff8a',1.6)+o(30,22,3,'#a0ff8a',1.4)+o(56,24,2.6,'#a0ff8a',1.3)+at(40,20,1,10,'')+at(66,28,1,18,b(-7,-11,14,22,'#7a3ab8',2,1.9)+`<rect x="-4.8" y="-8.6" width="9.6" height="17.2" rx="1" fill="none" stroke="#ffd75a" stroke-width="1.2"/>`+spark(0,0,5.4,'#ffe27a'))
+    +eye(29,63,6,.6,.2)+eye(51,63,6,-.6,.2)+l('M21 55L35 58M59 55L45 58',INK,3)+grin(40,72,9,'#5aea6a')),
+
+  oveja: sky('#1c2a6a','#6a6ac0', d(16,18,9,'#fff3c0')+dots('34,10,1.2 50,18,1 70,10,1.4 74,34,1 6,44,1.1 60,30,1','#fff')+q('M0 74Q24 62 48 72T84 66V100H0Z','#2f6a5a'),
+    b(-2,72,84,5,'#d8a868',0,2)+b(10,62,6,34,'#e8bc7c',1,2)+b(64,62,6,34,'#e8bc7c',1,2)+b(-2,84,84,5,'#d8a868',0,2)
+    +l('M30 70L26 84M52 70L56 84',INK,7)+l('M30 70L26 84M52 70L56 84','#4a4058',3.6)+p('M18 60Q8 58 12 48Q8 38 19 37Q22 26 33 31Q42 22 50 31Q62 28 63 40Q72 46 66 54Q68 66 56 65Q50 74 41 68Q32 76 27 67Q18 69 18 60Z',G('#ffffff','#c0c0e0'),2.5)+l('M24 44Q28 38 33 42M46 60Q52 64 56 58M54 42Q58 40 60 46','#a8a8cc',2)
+    +p('M28 44Q28 38 40 38Q52 38 52 44L49 60Q46 66 40 66Q34 66 31 60Z',G('#6a5c80','#352c4c'),2.3)+p('M28 44Q18 40 16 48Q22 54 30 50ZM52 44Q62 40 64 48Q58 54 50 50Z','#5a4c70',2)+p('M29 42Q27 32 35 33Q40 27 45 33Q53 32 51 42Q46 45 40 41Q34 45 29 42Z','#fff',2)
+    +eye(35,50,4.4,.4,1)+eye(45,50,4.4,-.4,1)+q('M30 45H40V49.4H30ZM40 45H50V49.4H40Z','#4a3e60')+l('M31 49.6H39M41 49.6H49',INK,2)+e(40,60.4,3,2,'#ff9ab0',1.4)+at(66,20,1,8,b(-9,-13,18,26,'#fff8ea',2.2,2)+txt(.4,5,15,NAV,'52'))),
+  });
+
+  Object.assign(A,{
+  robot: scene('#88b8c0','#23304a', q('M0 70H80V100H0Z','#4a4252')+p('M-2 72L8 58L20 64L30 56L44 66L58 56L70 64L82 58V100H-2Z','#6a5a62',0)+l('M4 68L14 74M60 64L70 72M26 66L34 72','#8a7a80',3)+dots('12,14,2 68,12,2.6 70,40,1.6','#fff',.4),
+    l('M40 18V8',INK,5)+l('M40 18V8','#c8d4e0',2.4)+o(40,6,4.6,'#ff5a5a',2)+b(18,18,44,34,G('#d0dce8','#7488a0'),6,2.6)+p('M18 38V24Q18 18 24 18H36L30 38Z','#d88a4a',1.8)+dots('22,22,1.2 33,22,1.2 22,35,1.2 29,35,1.2',INK)
+    +o(12,34,5.4,'#8a98ac',2)+o(68,34,5.4,'#8a98ac',2)+eye(30,32,6.4,.6,.4)+b(43,26,13,12,'#1c2a4a',2,2)+q('M45 28H54V36H45Z','#5af0c0')+d(50,32,2.2,INK)+l('M22 22L35 25M58 21L46 24',INK,2.4)+b(29,42,22,6,'#1c2a4a',2,1.8)+l('M33 42V48M37 42V48M41 42V48M45 42V48','#5af0c0',1.4)
+    +b(33,52,14,6,'#8a98ac',0,2)+b(20,57,40,34,G('#e0a05a','#8a4a24'),4,2.6)+b(27,63,26,16,'#fff8ea',2,1.8)+at(33.6,71,.5,0,q(heart,RED))+at(46.6,71,.5,0,q(spade,NAV))+dots('24,61,1.3 56,61,1.3 24,87,1.3 56,87,1.3',INK)+l('M38 84L42 88M42 84L38 88','#fff',1.8)
+    +l('M20 62L8 70L12 82M60 62L74 58L70 46',INK,7)+l('M20 62L8 70L12 82M60 62L74 58L70 46','#a8b8c8',3.8)+p('M64 46L62 38L67 40L70 34L73 40L78 38L76 47Z','#8a98ac',2)+o(12,85,4.4,'#8a98ac',2)),
+
+  tortuga: sky('#9ae8d8','#2a8a8a', d(62,18,11,'#fff8d0')+q('M0 58Q20 50 40 58T80 56V76H0Z','#3ab0c8')+l('M6 64H18M30 62H44M58 66H72','#d0fbff',2,.8)+q('M0 74Q30 66 80 76V100H0Z','#f0d090')+dots('10,90,1.4 70,92,1.6 40,94,1.2','#b88a4a'),
+    p('M14 72Q4 74 6 84Q14 90 22 80ZM52 76Q58 90 66 86Q70 78 60 70Z','#5ab84a',2.2)+p('M4 70Q2 34 34 32Q64 34 62 70Q34 82 4 70Z',G('#c88a4a','#6a3a1c'),2.6)+p('M33 40L44 47V59L33 66L22 59V47Z','#e8b46a',1.8)+l('M33 40V32M44 47L55 42M44 59L56 68M33 66V76M22 59L10 68M22 47L12 42',INK,1.8)+at(33,53,.82,0,q(club,'#7a4420'))+l('M9 58Q10 42 22 38','#fff',2.4,.5)
+    +p('M4 68Q34 82 62 68L64 75Q34 88 2 75Z','#f0d08a',2)+p('M54 66Q56 54 54 42Q54 28 66 28Q79 29 78 42Q77 52 69 54Q67 66 60 72Z',G('#8ae070','#3a9a44'),2.4)+eye(62,38,4.8,.8,.4)+eye(73,38,4.4,.4,.4)+l('M57 32L65 33M77 32L70 33',INK,2)+smile(68,46,4.6)+blush(60,46,2.6)
+    +at(20,20,1,-14,mini(-8,2,-14,'7',RED,.9)+mini(2,0,0,'8',NAV,.9)+mini(12,2,14,'9',GRN,.9))),
+
+  cupon: scene('#ff9a8a','#8a1a4a', rays(40,48,18,'#ffe27a',.22)+dots('10,16,2.4 70,14,2 72,84,2.6 8,82,2','#fff',.7),
+    at(38,50,1,-9,p('M-34 -22H34V-6A6 6 0 0 0 34 6V22H-34V6A6 6 0 0 0 -34 -6Z',G('#fff3a8','#f0b43a'),2.6)+`<rect x="-27" y="-17" width="54" height="34" rx="2" fill="none" stroke="#c0342e" stroke-width="1.7" stroke-dasharray="4 3"/>`+eye(-9,-4,5.4,.6,.4)+eye(9,-4,5.4,-.6,.4)+brow(-9,-12,5)+brow(9,-12,5)+grin(0,4,8)+blush(-19,3)+blush(19,3)+txt(-20,-7,10,'#c0342e','-1')+txt(21,-7,10,'#c0342e','$'))
+    +at(60,76,1,-28,p('M-4 -2L20 -9Q24 -8 23 -5L-2 4ZM-4 2L21 7Q24 6 22 3L-2 -3Z',G('#f4f8fc','#8a98ac'),1.9)+`<g fill="none"><ellipse cx="-10" cy="-6" rx="6.4" ry="5" stroke="${INK}" stroke-width="6.4"/><ellipse cx="-10" cy="7" rx="6.4" ry="5" stroke="${INK}" stroke-width="6.4"/><ellipse cx="-10" cy="-6" rx="6.4" ry="5" stroke="#3a8af0" stroke-width="3"/><ellipse cx="-10" cy="7" rx="6.4" ry="5" stroke="#3a8af0" stroke-width="3"/></g>`+d(2,0,1.6,INK))
+    +coin(18,84,7)+txt(18,87.6,9,'#8a4a08','$')+coin(30,90,5.4)+spark(14,24,5)+spark(66,22,6)),
+
+  portero: scene('#6a3aa0','#120a28', q('M54 0H80V100H54Z','#2a1450')+q('M58 26H78V100H58Z','#ff5ac0',.35)+l('M58 100V26H78V100','#ff8ae0',2)+rays(68,60,12,'#ff8ae0',.13)+b(54,10,24,12,'#1c0c38',2,1.8)+txt(66,20,10,'#ffe27a','CLUB'),
+    p('M-2 104Q0 72 18 68H50Q68 72 70 104Z',G('#2e3348','#12141f'),2.6)+p('M24 68L34 88L44 68Z','#fff',1.8)+l('M18 70L29 88M50 70L39 88','#5a6080',2)+p('M34 76L24 71V83ZM34 76L44 71V83Z','#e0303c',1.7)+o(34,77,2.8,'#a81a2c',1.4)
+    +p('M12 24Q2 18 4 34Q8 40 15 36ZM56 24Q66 18 64 34Q60 40 53 36Z','#a8683f',2.2)+p('M10 40Q8 14 34 14Q60 14 58 40Q62 66 34 70Q6 66 10 40Z',G('#fff4e4','#c8a88a'),2.6)+q('M11.4 38Q10 16 30 15.4Q32 30 24 40Z','#a8683f',.9)+l('M28 18Q34 22 40 18M30 23Q34 26 38 23','#a8866a',1.7)
+    +p('M34 46Q20 44 14 54Q12 66 24 67Q31 67 34 60Q37 67 44 67Q56 66 54 54Q48 44 34 46Z',G('#ffffff','#d8bca0'),2.2)+p('M27 64Q34 60 41 64L39 69H29Z','#7d1522',1.6)+p('M27.4 65L29 58.6L31.6 64ZM40.6 65L39 58.6L36.4 64Z','#fff',1.4)+dots('20,56,1 23,60,1 48,56,1 45,60,1',INK)+p('M28 44Q34 41 40 44Q40 50 34 51Q28 50 28 44Z',INK,1)+d(32,45,1.3,'#fff',.8)
+    +p('M9 32H59V35Q57 44 47 44Q39 44 37 37H31Q29 44 21 44Q11 44 9 35Z',INK,1.6)+q('M14 35H26L19 41.6Q14 41 14 35ZM42 35H54L47 41.6Q42 41 42 35Z','#8ab0ff',.65)+l('M12 27L29 31M56 27L39 31',INK,3.2)
+    +at(64,80,1,8,p('M-11 4Q-13 -9 -6 -10Q-5 -15 0 -14Q4 -17 7 -13Q12 -14 12 -8Q17 -5 13 6Q10 14 0 14Q-9 13 -11 4Z',G('#fff4e4','#c8a88a'),2.2)+e(1,5,5.6,4.4,'#e88a9a',1.4)+dots('-6,-3,2.3 -1,-6.4,2.5 5,-6,2.5 9.4,-2,2.2','#e88a9a'))),
+
+  pila: scene('#7affa0','#0f4a4a', rays(40,50,14,'#fff',.14)+l('M4 30L12 38L6 44L14 54M76 26L68 34L74 42L66 50','#ffe95a',3),
+    b(31,7,18,9,'#d8e0ea',2,2.4)+b(19,15,42,76,G('#3a4058','#181a2a'),7,2.6)+q('M19.8 40H60.2V84Q60 90 54 90H26Q20 90 19.8 84Z','#ffb02a')+q('M19.8 40H60.2V46H19.8Z','#fff',.35)+b(19,15,42,76,'#fff0',7,2.6)+l('M26 20V86','#fff',3.4,.35)
+    +l('M40 22V32M35 27H45','#fff',3)+eye(32,54,6,.6,.4)+eye(48,54,6,-.6,.4)+brow(32,44.6,5)+brow(48,44.6,5)+grin(40,64,9)+blush(26,63,3.4)+blush(54,63,3.4)+p('M43 74L33 83H39L36 90L47 81H41Z','#fff',1.6)
+    +l('M19 58L8 52L10 42M61 58L72 52L70 42',INK,6.4)+l('M19 58L8 52L10 42M61 58L72 52L70 42','#ffb02a',3.2)+o(10,40,4.6,'#fff',2)+o(70,40,4.6,'#fff',2)+at(12,78,.9,-12,'')+mini(10,80,-12,'K',RED,.95)+mini(70,80,12,'Q',NAV,.95)),
+
+  despertador: sky('#ffb86a','#c8405a', d(40,60,40,'#ffe890',.5)+rays(40,56,18,'#fff',.14)+q('M0 84H80V100H0Z','#6a2a4a'),
+    l('M20 80L12 92M60 80L68 92',INK,8)+l('M20 80L12 92M60 80L68 92','#c8d4e0',4.4)+p('M8 34Q2 18 16 12Q28 8 34 20ZM72 34Q78 18 64 12Q52 8 46 20Z',G('#ffe27a','#c8860e'),2.4)+l('M40 22V12',INK,5)+b(33,6,14,7,'#c8d4e0',3,2)+l('M12 6Q4 8 2 18M68 6Q76 8 78 18','#fff',2.6,.85)
+    +o(40,56,32,G('#ff5a5a','#a01a34'),2.6)+o(40,56,25,'#fffaf0',2.2)+l('M40 34V38M62 56H58M40 78V74M18 56H22M55 41L53 43M25 41L27 43','#7a4a5a',2.2)+eye(31,53,6.4,.4,.8)+eye(49,53,6.4,-.4,.8)+l('M23 43L36 47M57 43L44 47',INK,2.8)
+    +e(40,67,8.4,6,'#7d1522',2)+q('M33 64.6H47L45.6 67H34.4Z','#fff')+q('M35 71Q40 68 45 71Q42 73 38 72.8Z','#ff6a7a')+l('M4 48L-2 46M4 60L-2 62M76 48L82 46M76 60L82 62','#fff',2.8)+txt(68,82,15,'#fff','!!!',3)),
+
+  damas: scene('#d8a868','#4a2418', [...Array(9)].map((_,r)=>[...Array(7)].map((_,k)=>(r+k)%2?q(`M${k*12-2} ${r*12-4}h12v12h-12Z`,'#5a2c18',.55):'').join('')).join(''),
+    p('M4 62Q4 54 24 54Q44 54 44 62V70Q44 80 24 80Q4 80 4 70Z',G('#ef4a52','#94182a'),2.5)+e(24,61,20,8,'#ff6a6a',2)+p('M36 78Q36 70 56 70Q76 70 76 78V86Q76 96 56 96Q36 96 36 86Z',G('#3a4270','#151936'),2.5)+e(56,77,20,8,'#4a548c',2)
+    +p('M4 42Q4 34 24 34H26Q44 34 44 42V54Q44 64 24 64Q4 64 4 54Z',G('#3a4270','#151936'),2.5)+e(24,41,20,8.4,'#5a66a4',2)+p('M36 56Q36 48 56 48Q76 48 76 56V70Q76 80 56 80Q36 80 36 70Z',G('#ff6a62','#a81a28'),2.5)+e(56,55,20,8.4,'#ff8a80',2)
+    +p('M12 40L9 24L17 30L24 20L31 30L39 24L36 40Q24 45 12 40Z','#ffd75a',2)+p('M44 54L41 38L49 44L56 34L63 44L71 38L68 54Q56 59 44 54Z','#ffd75a',2)+o(24,20,2.4,'#ef3d45',1.3)+o(56,34,2.4,'#3a8af0',1.3)
+    +eye(17.6,52.6,4,.8,.2)+eye(30,52.6,4,.8,.2)+l('M12 47L21 49M35 47L27 49','#fff',2)+l('M20 59.6Q24 57.6 28 59.6','#fff',2)+eye(50,66.6,4,-.8,.2)+eye(62.4,66.6,4,-.8,.2)+l('M44 61L53 63M68 61L59 63',INK,2.2)+smile(56,73,4)),
+
+  maestra: scene('#2f7a5a','#123a34', b(-4,2,88,62,'#2a6a50',0,0)+l('M-2 64H82','#c88a4a',5)+txt(16,20,12,'#eafff0','3+2')+txt(17,33,11,'#eafff0','FULL')+at(66,18,1,0,l('M-7 6L0 -8L7 6ZM-4 1H4','#eafff0',1.7))+l('M58 36H74M58 42H70','#eafff0',1.8,.7),
+    p('M4 104Q6 78 26 74H54Q74 78 76 104Z',G('#a84aa0','#5a1f66'),2.5)+p('M30 73L40 86L50 73Z','#fff8ea',1.8)+o(40,87,2.6,'#ffd75a',1.4)+p('M20 42Q14 16 40 14Q66 16 60 42Q64 56 56 62H24Q16 56 20 42Z',G('#d8dce8','#98a0b8'),2.4)+o(40,10,9,'#d0d4e2',2.3)+l('M34 5L48 14','#e0a030',3)
+    +p('M24 40Q24 26 40 26Q56 26 56 40V54Q54 72 40 73Q26 72 24 54Z',G('#ffdcc0','#e8a884'),2.4)+p('M23 38Q26 24 40 28Q54 24 57 38Q48 34 40 33Q32 34 23 38Z','#d8dce8',2)
+    +`<g fill="none" stroke="#e0303c" stroke-width="2.8"><circle cx="32" cy="48" r="7.4"/><circle cx="48" cy="48" r="7.4"/><path d="M39.4 47H40.6"/></g>`+eye(32,48,4.4,.8,.2)+eye(48,48,4.4,.2,.2)+l('M26 38L36 40M54 38L44 40',INK,2.2)+l('M34 63Q40 66 47 61','#b8303c',2.6)+blush(27,58,3)+blush(53,58,3)
+    +at(68,70,1,24,b(-2.6,-26,5.2,40,'#c98a4a',1,1.8)+p('M-2.6 -26L0 -34L2.6 -26Z','#fff',1.5))+o(66,80,6,'#ffdcc0',2)+at(12,84,1,-12,b(-11,-9,22,18,'#e0503a',2,2)+b(-8,-6,16,7,'#fff8ea',1,1.4)+txt(0,.6,7,INK,'A+')))
+  ,
+  albanil: sky('#a8dcf4','#e8c890', dots('14,14,6 22,12,7 30,15,5 60,24,4 66,22,5.4 73,25,4','#fff',.9)+[0,1,2,3].map(r=>[...Array(5)].map((_,k)=>b(k*20-10+(r%2)*10,62+r*10,19,9,r%2?'#c8583a':'#d86a44',1,1.5)).join('')).join(''),
+    p('M12 64V34Q12 30 16 30H64Q68 30 68 34V64Q68 68 64 68H16Q12 68 12 64Z',G('#f08a5a','#a83a24'),2.6)+dots('20,38,1.2 60,60,1.4 58,37,1 22,60,1.2 40,64,1','#7a2414')+l('M16 36V60','#fff',2.4,.4)
+    +p('M18 32Q18 10 40 10Q62 10 62 32Z',G('#ffe05a','#e09a10'),2.4)+p('M12 32Q40 24 68 32L66 37Q40 30 14 37Z','#ffd02a',2)+p('M36 11Q36 7 40 7Q44 7 44 11V28H36Z','#ffe88a',1.8)
+    +eye(30,46,5.8,.8,.4)+eye(50,46,5.8,-.2,.4)+brow(30,38.6,4.4)+brow(50,38.6,4.4)+p('M28 55Q34 51 40 55Q46 51 52 55Q46 61 40 58Q34 61 28 55Z','#4a2414',1.7)+l('M36 62H44',INK,2)
+    +l('M68 52L74 58L70 70M12 52L5 58L10 68',INK,6.4)+l('M68 52L74 58L70 70M12 52L5 58L10 68','#f08a5a',3.4)+at(66,78,1,-24,b(-2,-10,5,10,'#8a4a24',1,1.8)+p('M-9 0H10L6 13L.5 18L-5 13Z',G('#eef4fa','#8494a8'),2))+p('M4 66H24V74Q18 78 14 75Q8 79 4 74Z','#d8d4cc',1.8)),
+
+  abeja: scene('#ffe89a','#c8781a', q([[8,14],[24,14],[72,20],[16,28],[66,88],[74,74],[10,86]].map(([x,y])=>`M${x} ${y-9}l8 4.5v9l-8 4.5l-8 -4.5v-9Z`).join(''),'#f0a01a',.45),
+    `<g opacity=".88">`+p('M26 46Q-4 24 4 14Q18 6 32 38ZM54 46Q84 24 76 14Q62 6 48 38Z','#e8f8ff',2.1)+p('M24 52Q-2 52 2 62Q12 70 30 56ZM56 52Q82 52 78 62Q68 70 50 56Z','#d0f0ff',2)+'</g>'+l('M10 18Q20 26 28 40M70 18Q60 26 52 40','#8ac8e8',1.4)
+    +p('M22 60Q22 46 40 46Q58 46 58 60Q58 84 40 97Q22 84 22 60Z',G('#ffd03a','#e08a10'),2.5)+q('M22.4 64Q40 72 57.6 64L56.4 72Q40 80 23.6 72ZM26 78.6Q40 86 54 78.6L49 87Q40 92 31 87Z',INK)+l('M34 20Q30 10 24 10M46 20Q50 10 56 10',INK,2.6)+o(23,10,3,INK,0)+o(57,10,3,INK,0)
+    +p('M22 36Q22 18 40 18Q58 18 58 36Q58 54 40 54Q22 54 22 36Z',G('#ffe06a','#f0a820'),2.5)+p('M27 21L24 7L33 13L40 3L47 13L56 7L53 21Q40 16 27 21Z',G('#fff0a0','#e8a818'),2)+o(40,4,2.6,'#ef3d45',1.3)+o(24.4,8,2,'#5ac8f0',1.2)+o(55.6,8,2,'#5ac8f0',1.2)
+    +eye(32,36,5.6,.4,.6)+eye(48,36,5.6,-.4,.6)+l('M26 31L23 28M29 29L27 26M54 31L57 28M51 29L53 26',INK,1.8)+p('M35 46Q40 43 45 46Q40 52 35 46Z','#d8203c',1.4)+blush(27,44,3)+blush(53,44,3)+at(62,76,1,14,b(-1.4,-6,2.8,26,'#c98a4a',1,1.5)+o(0,-9,5.4,'#ef3d45',1.8)+at(0,-9,.42,0,q(heart,'#fff')))),
+
+  sabana: sky('#3a3f8a','#0e1030', d(18,20,11,'#fff6c8')+d(22,17,10,'#353a80')+dots('44,10,1.4 66,16,1 74,36,1.4 8,44,1.2 30,8,1','#fff')+q('M0 84Q20 74 40 82T80 80V100H0Z','#070818')+p('M4 86V72Q4 66 10 66Q16 66 16 72V86ZM64 88V76Q64 70 70 70Q76 70 76 76V88Z','#5a6080',1.8),
+    p('M16 92Q10 40 20 26Q28 12 42 12Q58 13 62 28Q70 48 66 90L58 82L50 93L41 83L32 94L24 83Z',G('#ffffff','#b0b8e0'),2.6)+l('M24 78Q20 58 25 44M56 76Q60 60 56 46M40 78V68','#8a94c4',2.2,.8)+p('M50 64H61V75H50Z','#ff9a6a',1.6)+l('M50 64L61 75M61 64L50 75','#fff',1.2,.7)+l('M48 67H46M63 67H65M53 62V60M58 77V79',INK,1.4)
+    +e(33,40,6.4,8,INK,0)+e(50,40,6.4,8,INK,0)+d(34,41,2.6,'#ff5a7a')+d(49,41,2.6,'#ff5a7a')+d(31.4,36.6,1.7,'#fff')+d(48.4,36.6,1.7,'#fff')+e(41,57,4,5,INK,0)+blush(26,52,3.4)+blush(57,52,3.4)
+    +l('M17 58Q8 54 6 46M65 56Q72 52 74 45',INK,7.4)+l('M17 58Q8 54 6 46M65 56Q72 52 74 45','#e4e8fa',4.2)+at(12,34,1,-20,p('M-8 -11H8V-2L4 1L6 5L1 4L-2 10L-4 6L-8 8Z','#fff0d0',1.7)+txt(0,-1,9,RED,'7')+q('M8 -2L4 1L6 5L1 4L-2 10L0 5L-1 2L4 -1Z','#ff8a2a'))+at(68,30,1,16,p('M-7 -10H7V8L3 4L0 9L-3 3L-7 6Z','#fff0d0',1.7)+txt(0,1,9,NAV,'J'))),
+
+  grulla: sky('#ffc8d0','#8a5ac0', d(40,40,29,'#ff7a6a',.75)+l('M-4 88Q20 74 34 60M84 10Q70 16 62 8','#5a3040',3.4)+[[8,78],[18,74],[26,62],[70,14],[76,8],[6,88]].map(([x,y])=>d(x,y,4,'#ffe0ea')+d(x,y,1.5,'#f06a90')).join('')+dots('14,20,2 62,80,2 72,60,1.6 20,40,1.4','#ffe0ea',.9),
+    p('M38 58L8 14L52 46Z',G('#ffffff','#c8d8f0'),2.3)+p('M42 58L74 10L52 46Z','#e8eefa',2.3)+q('M38 58L8 14L42 50Z','#8ab0e8',.55)+p('M50 58L78 64L56 76Z','#d0dcf2',2.2)+p('M52 58L78 64L58 66Z','#fff',1.7)
+    +p('M26 62L40 48L56 60L48 84L34 82Z',G('#ffffff','#b0c4e8'),2.4)+l('M40 48L42 83M26 62L42 70L56 60',INK,1.6)+at(47,71,.5,10,q(heart,RED))+at(34,73,.5,-8,q(diam,ORA))
+    +p('M30 64L12 34L22 32L38 56Z','#f4f8ff',2.3)+l('M20 34L33 58','#8a9cc4',1.6)+p('M12 34L22 32L24 40L15 43L2 46Z','#ff6a5a',2.2)+eye(17.4,37.6,3.4,-.6,.2)+l('M13 32.6L20 34',INK,1.8)+l('M66 34L74 38M68 44L76 50M58 28L62 22','#fff',2,.8)+spark(62,88,5)),
+
+  volcan: sky('#3a1a4a','#e8603a', dots('10,12,1.2 70,18,1.4 24,20,1 60,8,1','#ffe0a0')+[[26,14,9],[38,8,12],[52,13,10],[44,18,9]].map(([x,y,r])=>d(x,y,r,'#5a4458')).join('')+[[25,11,6],[38,4,8],[52,10,6]].map(([x,y,r])=>d(x,y,r,'#7a6070')).join('')+q('M0 84Q30 76 80 84V100H0Z','#2a4a3a'),
+    p('M2 92L26 34Q40 28 54 34L78 92Z',G('#9a6a5a','#3e2230'),2.6)+p('M25 36Q40 29 55 36L60 48Q56 54 53 48Q50 44 48 54Q46 62 42 56Q40 48 36 52Q32 64 29 56Q28 46 24 50Q19 52 21 46Z',G('#ffe04a','#f0401a'),2.2)+e(40,34.6,14.6,4.6,'#ffb02a',2)
+    +p('M34 32Q30 22 36 16Q37 22 40 23Q40 14 45 11Q44 19 48 22Q51 25 47 32Z',G('#fff08a','#ff6a1e'),1.8)+eye(31,66,6,.4,.6)+eye(50,66,6,-.4,.6)+q('M24 58H38V65Q31 61 24 65ZM43 58H57V65Q50 61 43 65Z','#6a3e40')+l('M24.6 65H37.6M43.6 65H56.6',INK,2.4)+l('M34 78Q40 82 47 77',INK,2.6)+l('M12 84L18 76M66 82L61 72M20 90L24 84','#2a1420',2)
+    +o(14,34,3.6,'#ff7a2a',1.6)+o(66,30,4.4,'#ff7a2a',1.6)+o(70,46,2.6,'#ffb02a',1.4)+l('M18 26Q16 28 15 30M62 22Q65 24 66 26','#ffe04a',1.8)+txt(66,64,12,'#fff','Zz',3)+at(8,88,.7,0,p('M-8 8L0 -12L8 8Z','#3a9a54',1.8))+at(72,90,.8,0,p('M-8 8L0 -12L8 8Z','#3a9a54',1.8))),
+
+  planta: scene('#d8f08a','#2a6a4a', q('M-4 0Q24 12 10 40Q-2 30 -4 0ZM84 4Q58 14 70 44Q82 34 84 4Z','#3a9a4a',.6)+dots('12,58,1.8 70,60,2 64,12,1.6','#fff',.6),
+    l('M38 78Q26 66 36 54',INK,9)+l('M38 78Q26 66 36 54','#3a9a44',5.4)+p('M36 76Q14 78 8 62Q26 56 36 76ZM42 76Q64 80 74 62Q54 58 42 76Z','#4ab84a',2.2)+l('M14 65Q26 66 33 74M68 65Q54 68 45 75','#1f6a2c',1.6)
+    +p('M10 34Q8 8 38 8Q70 8 72 28L44 36L70 46Q64 62 38 62Q12 60 10 34Z',G('#c86ae0','#6a2490'),2.6)+p('M72 28L40 34L70 46Q58 50 44 46Q34 42 34 35Q36 26 52 24Z','#5a0c30',2)+q('M70 28L65 33L61 27L56 33L52 26L47 32L44 27L52 24ZM68 45L63 39L59 46L54 38L50 47L46 40L43 45Q58 50 68 45Z','#fff')+l('M70 28L65 33L61 27L56 33L52 26L47 32M68 45L63 39L59 46L54 38L50 47L46 40',INK,1.2)
+    +l('M14 36Q22 36 30 32M14 45Q24 44 31 42M20 54Q28 50 35 48M36 60Q38 55 42 52M56 58Q56 54 58 51','#e8a0f8',2,.7)+p('M12 26Q2 22 -1 10Q12 10 18 17Q18 6 28 2Q32 6 31 11Q20 14 12 26Z','#4ab84a',2.1)+l('M4 14Q10 18 13 23M27 6Q22 10 19 17','#1f6a2c',1.5)+eye(28,24,6.4,1.4,.6)+eye(43,18,5.6,1.4,.8)+l('M20 17L34 18M38 11L50 14',INK,2.6)+at(71,37,1,18,b(-6,-9,12,18,'#7a3ab8',2,1.8)+spark(0,0,5,'#ffe27a'))
+    +p('M20 78H58L53 100H25Z',G('#e88a4a','#a0481e'),2.5)+b(17,74,44,9,'#f09a5a',2,2.3)+at(39,91,.62,0,q(spade,'#7a3012'))),
+
+  fotocopiadora: scene('#c8e0f0','#3a4a78', l('M0 22H80M0 46H80','#fff',1.6,.25)+q('M0 82H80V100H0Z','#5a5278'),
+    d(40,22,30,'#8affd0',.35)+at(40,20,1,0,p('M-32 10L-26 -16H26L32 10Z',G('#6a748c','#3a4058'),2.4)+q('M-24 6L-20 -11H20L24 6Z','#8affd8',.85)+q('M-6 6L-4 -11H4L6 6Z','#fff',.8))+b(5,29,70,42,G('#f4f6fa','#98a4bc'),5,2.6)+b(5,29,70,9,'#5a648a',4,2)+dots('13,33.6,1.8 20,33.6,1.8','#5aff8a')+d(27,33.6,1.8,'#ff5a5a')+b(50,31.4,18,4.4,'#1c2a4a',1,1.2)
+    +eye(28,49,6,.4,1)+eye(52,49,6,-.4,1)+brow(28,41.6,4.6)+brow(52,41.6,4.6)+blush(18,58,3.4)+blush(62,58,3.4)+b(17,60,46,6,INK,3,0)
+    +at(28,78,1,-7,b(-9.6,-15,19.2,27,'#fff8ea',2,2)+txt(0,1,15,RED,'A'))+at(52,78,1,7,b(-9.6,-15,19.2,27,'#fff8ea',2,2)+txt(0,1,15,RED,'A'))+q('M17 60H63V65H17Z',INK)+l('M36 80H44M40 76V84','#fff',0)+txt(40,90,12,'#fff','×2',3)+b(8,71,8,14,'#5a648a',0,2)+b(64,71,8,14,'#5a648a',0,2)),
+
+  bingo: scene('#ff9ad0','#4a1a7a', rays(40,44,16,'#ffe27a',.18)+[[8,12,'#ffd75a'],[72,10,'#5af0c0'],[74,58,'#ffd75a'],[6,60,'#5ac8f0'],[66,30,'#ff6a7a'],[14,34,'#5af0c0']].map(([x,y,c])=>at(x,y,1,x*7,q('M-2.4 -1.4H2.4V1.4H-2.4Z',c))).join(''),
+    l('M18 78L26 92M62 78L54 92',INK,8)+l('M18 78L26 92M62 78L54 92','#ffd75a',4.4)+b(12,88,56,8,'#c8860e',2,2.3)+l('M70 44H77V56',INK,6.4)+l('M70 44H77V56','#ffd75a',3.4)+o(77,59,4.2,'#ef3d45',1.8)
+    +d(40,44,31,'#fff',.22)+[[24,60,'#ef4a52','4'],[38,65,'#3a8af0','9'],[53,61,'#3ac06a','J'],[31,50,'#ffb02a','2'],[47,51,'#a85ae0','K']].map(([x,y,c,t])=>o(x,y,8.6,c,2)+d(x,y,5,'#fff')+txt(x+.3,y+3.6,9,INK,t)).join('')
+    +`<g fill="none" stroke="#ffe9a0" stroke-width="1.6" opacity=".9"><ellipse cx="40" cy="44" rx="11" ry="31"/><ellipse cx="40" cy="44" rx="23" ry="31"/><path d="M12 32Q40 40 68 32M10 46Q40 56 70 46M16 62Q40 72 64 62"/></g><circle cx="40" cy="44" r="31" fill="none" stroke="${INK}" stroke-width="5.4"/><circle cx="40" cy="44" r="31" fill="none" stroke="#ffd75a" stroke-width="2.6"/>`
+    +eye(31,29,6.4,.6,1)+eye(49,29,6.4,-.6,1)+brow(31,20,5)+brow(49,20,5)+at(40,8,1,0,o(0,2,9.6,'#fff',2.2)+txt(.4,6.4,13,RED,'7'))+q('M16 36Q18 22 30 16Q22 26 21 40Z','#fff',.75)),
+  });
+
   const host=document.getElementById('inkH'); if(host) host.parentNode.insertAdjacentHTML('beforeend',defs.join(''));
   return { JOKER_ART:A, CONS_ART:B, MISC_ART:C, BACK_ART:BACKS, TAG_ART:TAGS_ART, deckSvg };
 })();
@@ -2758,7 +3054,7 @@ const VOUCHER_POOL = [
 /* vales que pueden salir ahora */
 const vouchersLeft = () => VOUCHER_POOL.filter(v=>!S.vouchersOwned.includes(v.id) && !(S.shop.vouchers||[]).some(x=>x&&x.id===v.id) && (!v.req || S.vouchersOwned.includes(v.req)));
 /* precio con los vales de descuento */
-const cost = p => p ? Math.max(1,Math.floor(p*(1-(S.discount||0))))+(S.infl||0) : 0;
+const cost = p => p ? Math.max(1,Math.floor(p*(1-(S.discount||0)))-sumJ('priceOff'))+(S.infl||0) : 0;
 const bought = () => { if(rule('inflation')) S.infl++; };
 
 /* ---------------- Estado del juego ---------------- */
@@ -2796,6 +3092,7 @@ function newGame(deckId='rojo',chId=null){
   for(const h of HAND_ORDER) S.handLevels[h]=1;
   S.deck = deck.cards ? deck.cards() : freshDeck();
   if(deck.apply) deck.apply(S);
+  S.deck0=S.deck.length;
   S.hands=S.handsBase; S.discards=S.discardsBase;
 }
 
@@ -3001,8 +3298,9 @@ function render(){
   $('discardsVal').textContent = S.discards;
   $('blindname').textContent = blindLabel();
   $('targetVal').textContent = num(S.target);
-  const tok=$('blindToken'), ic=S.bossEffect || 'b_'+S.blindType;
+  const tok=$('blindToken'), ic=S.bossEffect || S.bossGone || 'b_'+S.blindType;
   if(tok._ic!==ic){ tok._ic=ic; tok.className='tok-'+(S.bossEffect?'boss':S.blindType); const c=$('blindCoin'); c.innerHTML = MISC_ART[ic] || ''; c.animate([{transform:'perspective(300px) rotateY(720deg) scale(.7)'},{transform:'perspective(300px) rotateY(0deg) scale(1)'}],{duration:ms(620),easing:'cubic-bezier(.2,.8,.3,1)'}); }
+  tok.classList.toggle('gone',!!S.bossGone);
   $('roundscore').textContent = num(Math.floor(S.roundScore)); fitScore(); setGoal();
   $('jokerCount').textContent = S.jokers.length;
   $('consCount').textContent = S.consumables.length; $('jokerMax').textContent=jokerSlots(); $('consMax').textContent=S.consMax;
@@ -3350,9 +3648,11 @@ function redraw(when){ drawUpTo(when, S.bossEffect==='goteo' ? 3 : null); }
 /* ---------------- Jugar / descartar ---------------- */
 function startRound(){
   S.roundScore=0;
-  S.hands=S.handsBase; S.discards=S.discardsBase+S.jokers.reduce((n,j)=>n+(j.passiveDiscard||0),0);
+  S.hands=Math.max(1,S.handsBase+sumJ('passiveHands')); S.discards=S.discardsBase+sumJ('passiveDiscard');
   S.handTypesThisRound=[]; S.usedDiscards=0; S.roundHand=0; useTags('ronda');
   for(const j of S.jokers.slice()){ const t=real(j); if(t&&t.onRoundStart) t.onRoundStart(S,acting(j,t)); }
+  { const j=S.bossEffect && S.jokers.find(k=>k.bouncer); // el Portero echa al jefe
+    if(j){ const b=findById(BOSS_EFFECTS,S.bossEffect); S.bossGone=b.id; S.bossEffect=null; S.weakSuit=null; S.bossHand=null; removeJoker(j); toast(T('{a} ha echado a {b}',{a:T(j.name),b:T(b.name)})); Sound.slam(1); } }
   S.selected.clear(); S.forced=null; S.bossOff=false; blackout();
   // boss effects que modifican manos/descartes
   if(S.bossEffect==='menos_mano') S.hands=Math.max(1,S.hands-1);
@@ -3405,7 +3705,7 @@ async function playHand(){
   const steps=[]; let src={};
   const note = (k,n) => steps.push({k, n, chips, mult, ...src});
   const ctxBase = {
-    state:S, handType:ev.type, scoring:ev.scoring, playedCount:playedCards.length,
+    state:S, handType:ev.type, scoring:ev.scoring, played:playedCards, playedCount:playedCards.length,
     handRemaining,
     addChips:(n)=>{ chips+=n; if(n) note('chips',n); },
     addMult:(n)=>{ mult+=n; if(n) note('mult',n); },
@@ -3434,26 +3734,33 @@ async function playHand(){
   for(const card of blocked?[]:ev.scoring){
     scoreOneCard(card);
     if(card.seal==='rojo'){ src={card}; note('again',0); scoreOneCard(card); }
-    for(const j of S.jokers){ const t=real(j); if(t&&t.again&&t.again(card)){ src={card,joker:j}; note('again',0); scoreOneCard(card); } }
+    for(const j of S.jokers){ const t=real(j); for(let n=t&&t.again?+t.again(card,ctxBase):0;n>0;n--){ src={card,joker:j}; note('again',0); scoreOneCard(card); } }
   }
   // 2) cartas retenidas en la mano: sello azul + jokers onHeld
-  for(const card of blocked?[]:S.hand){
+  const holdOne = (card) => {
     if(card.enh==='iman') run({card,held:true},()=>ctxBase.xMult(1.5));
     if(card.seal==='azul') run({card,held:true},()=>ctxBase.addChips(40));
     fire('onHeld',{card,held:true});
+  };
+  for(const card of blocked?[]:S.hand){
+    const n=steps.length; holdOne(card); if(steps.length===n) continue;
+    for(const j of S.jokers){ const t=real(j); if(t&&t.againHeld){ src={card,held:true,joker:j}; note('again',0); holdOne(card); } }
   }
   // 3) jokers onHand (orden izquierda->derecha). La edición del Joker se aplica tras su efecto.
   for(const j of blocked?[]:S.jokers) if(!j.off) run({joker:j},()=>{
     const t=real(j); if(t&&t.onHand) t.onHand({...ctxBase, joker:acting(j,t)});
     if(j.edition && EDITIONS[j.edition]) EDITIONS[j.edition].apply({...ctxBase, joker:j});
   });
+  // Trituradora: la primera mano de la ronda, si es una sola carta
+  const cutter = !S.handTypesThisRound.length && playedCards.length===1 && S.jokers.find(j=>{ const t=real(j); return t&&t.shred; });
+  if(cutter) run({joker:cutter},()=>{ S.money+=3; });
   // Mazo de Plasma: las dos cajas se reparten a partes iguales
   if(isDeck('plasma')){ chips=mult=Math.floor((chips+mult)/2); note('plasma',0); }
   const gained = Math.floor(chips*mult), before = S.roundScore;
   S.roundScore += gained;
   S.handTypesThisRound.push(ev.type); for(const c of playedCards) if(!S.anteCards.includes(c.uid)) S.anteCards.push(c.uid);
   // las cartas de Brasa que puntúan pueden arder
-  const burnt = blocked ? [] : ev.scoring.filter(c=>c.enh==='brasa' && Math.random()<.25); burnt.forEach(c=>{ destroyCard(c); S.destroyed++; }); goal('g_brasa',burnt.length>0); goal('g_destruye',S.destroyed>=10);
+  const burnt = blocked ? [] : ev.scoring.filter(c=>c.enh==='brasa' && Math.random()<.25); burnt.forEach(c=>{ destroyCard(c); S.destroyed++; }); goal('g_brasa',burnt.length>0); if(cutter && !burnt.length){ burnt.push(playedCards[0]); destroyCard(playedCards[0]); S.destroyed++; } goal('g_destruye',S.destroyed>=10);
   S.needDraw=true;
   S.hands--; S.handsPlayed++; S.played[ev.type]=(S.played[ev.type]||0)+1;
   for(const j of S.jokers.slice()) if(j.afterHand && !j.off) j.afterHand(S,j);
@@ -3562,7 +3869,7 @@ function winRound(){
   goal('g_una',S.handTypesThisRound.length===1); goal('g_nodesc',S.blindType==='boss' && !S.usedDiscards);
   S.busy=true; Sound.win(); FX.confetti();
   // recompensa: base por tipo de ciega + $1 por mano restante + interés + jokers
-  const blindReward = blindPay(S.blindType,S.bossEffect); S.forced=null; S.jokers.forEach(j=>{ j.off=false; }); S.deck.forEach(c=>{ c.down=0; });
+  const blindReward = blindPay(S.blindType,S.bossEffect||S.bossGone); S.forced=null; S.jokers.forEach(j=>{ j.off=false; }); S.deck.forEach(c=>{ c.down=0; });
   const green = isDeck('verde'), handsReward = rule('noHandPay') ? 0 : S.hands*(green?2:1), discReward = green?S.discards:0; // $1 por mano no usada
   S.unusedDiscards+=S.discards;
   let interestCap = S.interestCap || 5;
@@ -3854,7 +4161,7 @@ function useConsumable(i){
   const c=S.consumables[i]; if(!c || S.busy) return;
   hideTip();
   const done=()=>{ S.consumables.splice(i,1); slotExit='use';
-    if(c.kind==='espectral') goal('g_espectral'); else { if(c.id!=='tr_elefante') S.lastCons=c.id; S.used[c.kind]=(S.used[c.kind]||0)+1; goal('g_tarots',S.used.tarot>=10); goal('g_planetas',S.used.planeta>=10); } };
+    if(c.kind==='espectral') goal('g_espectral'); else { if(c.id!=='tr_elefante') S.lastCons=c.id; S.used[c.kind]=(S.used[c.kind]||0)+1; if(c.kind==='tarot') S.jokers.forEach(j=>{ if(j.onTarot){ j.onTarot(j); FX.hit(jokerEls.get(j)); } }); goal('g_tarots',S.used.tarot>=10); goal('g_planetas',S.used.planeta>=10); } };
   const no=c.can && c.can(S); if(no){ deny(T(no)); return; }
   if(c.kind==='planeta'){
     const was=scoreForHandType(c.hand);
@@ -4055,7 +4362,7 @@ function showBlindSelect(){
 }
 function beginBlind(opt,target){
   S.blindType=opt.type; S.blindName=opt.name; S.target=target;
-  S.bossEffect = opt.effect||null;
+  S.bossEffect = opt.effect||null; S.bossGone=null;
   if(opt.type==='boss'){ S.lastBoss=S.bossEffect; S._pendingBoss=null; }
   { const top=Object.entries(S.played).sort((a,b)=>b[1]-a[1])[0]; S.bossHand = S.bossEffect==='ladron' && top ? top[0] : null; }
   S.phase='ronda';
@@ -4081,7 +4388,7 @@ function advanceBlindType(skipped){
   if(S.blindType==='small') S.blindType='big';
   else if(S.blindType==='big') S.blindType='boss';
   else { S.blindType='small'; S.ante++; S.anteCards=[]; }
-  S.bossEffect=null; S.weakSuit=null; S.bossHand=null; // el jefe se queda atrás
+  S.bossEffect=null; S.bossGone=null; S.weakSuit=null; S.bossHand=null; // el jefe se queda atrás
   if(!skipped) S.round++;
 }
 
@@ -4156,7 +4463,7 @@ const GOALS = [
   {id:'g_manos', name:'Veterano', desc:'Juega 500 manos en total.'},
   {id:'g_jefes', name:'Caras conocidas', desc:'Descubre 15 jefes.'},
   {id:'g_j35', name:'Media plantilla', desc:'Descubre 35 Jokers.'},
-  {id:'g_j70', name:'Álbum completo', desc:'Descubre los 70 Jokers.'},
+  {id:'g_j70', name:'Álbum completo', desc:'Descubre los 100 Jokers.'},
   {id:'g_mazos', name:'Barajar y repartir', desc:'Gana con 5 mazos distintos.'},
   {id:'g_mazos15', name:'Todos los reversos', desc:'Gana con los 15 mazos.'},
   {id:'g_ch1', name:'Acepto el reto', desc:'Supera un desafío.'},
@@ -4177,7 +4484,7 @@ function showGoal(){ const g=goalQueue[0]; if(!g) return; const d=document.creat
   d.animate([{translate:'-120% 0'},{translate:'0 0',offset:.12},{translate:'0 0',offset:.88},{translate:'-120% 0'}],{duration:3000,easing:'ease-out'}).onfinish=()=>{ d.remove(); goalQueue.shift(); showGoal(); }; }
 /* retos al superar una ciega */
 function winGoals(boss){ const h=S.handTypesThisRound; goal('g_pelos',S.hands===0); goal('g_alta',h[h.length-1]==='Carta Alta');
-  if(boss){ goal('g_unica',h.length===1); goal('g_sinjoker',!S.jokers.length && !rule('noJokers')); goal('g_pobre',S.cash0<3); goal('g_final',!!(BOSS_EFFECTS.find(b=>b.id===S.bossEffect)||{}).final); } }
+  if(boss){ goal('g_unica',h.length===1); goal('g_sinjoker',!S.jokers.length && !rule('noJokers')); goal('g_pobre',S.cash0<3); goal('g_final',!!(BOSS_EFFECTS.find(b=>b.id===(S.bossEffect||S.bossGone))||{}).final); } }
 /* se llama en cada render: retos que dependen del estado */
 function checkGoals(){ if(!runActive) return; S.jokers.forEach(j=>discover(j.id)); S.consumables.forEach(c=>discover(c.id));
   goal('g_ante8',S.ante>=8); goal('g_100',S.money>=100); goal('g_nivel10',Object.values(S.handLevels).some(l=>l>=10)); goal('g_siete',S.jokers.length>=7); goal('g_neg',S.jokers.some(j=>j.edition==='neg')); goal('g_ed3',S.jokers.filter(j=>j.edition).length>=3);
@@ -4422,7 +4729,7 @@ function loadRun(){
     const {cards:saved, v, ...rest}=d;
     const cards=new Map(saved.map(c=>[c.uid,{...c, rank:findById(RANKS,c.rank), suit:findById(SUITS,c.suit)}]));
     const list=l=>l.map(u=>{ if(!cards.has(u)) throw new Error('carta perdida'); return cards.get(u); });
-    const s={...newRun(), ...rest, selected:new Set(), deck:list(d.deck), hand:list(d.hand), drawPile:list(d.drawPile), discardPile:list(d.discardPile),
+    const s={...newRun(), ...rest, deck0:d.deck0||d.deck.length, selected:new Set(), deck:list(d.deck), hand:list(d.hand), drawPile:list(d.drawPile), discardPile:list(d.discardPile),
       jokers:d.jokers.map(j=>({...findById(JOKER_POOL,j.id),...j})), consumables:d.consumables.map(c=>({...findById(CONS_ALL(),c.id),...c})),
       shop:{...d.shop, items:d.shop.items.map(unoffer), vouchers:d.shop.vouchers.map(x=>x&&findById(VOUCHER_POOL,x))}, pack:d.pack && {p:d.pack.p, opts:d.pack.opts.map(unoffer)} };
     CARD_UID=Math.max(CARD_UID,...cards.keys()); S=s; runActive=resumePending=true; return true;

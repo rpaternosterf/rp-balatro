@@ -73,8 +73,8 @@ Los Jokers se **reordenan arrastrándolos**: actúan de izquierda a derecha y el
 - Textos en español en el código; `EN` contiene la traducción al inglés.
 - Animaciones con la Web Animations API y partículas en canvas (`FX`). Respeta la opción del
   sistema de reducir movimiento.
-- 70 Jokers originales con efectos variados (por carta, por mano, cartas retenidas,
-  al descartar, crecimiento permanente, aleatorios, sinergias con ediciones/sellos…).
+- **100 Jokers** originales con efectos variados (por carta, por mano, cartas retenidas,
+  al descartar, crecimiento permanente, aleatorios, copiar o destruir cartas, echar a un jefe…).
 - Cartas de consumo: planetas (suben niveles de mano) y **26 tarots** que mejoran o
   **transforman** tus cartas (subir valor, cambiar de palo, duplicar, destruir), crean otras cartas o dan dinero.
   También salen en el **Sobre de Tarots**.
