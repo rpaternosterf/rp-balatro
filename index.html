@@ -160,18 +160,18 @@
   .card .corner.tl { top:5px; left:6px; }
   .card .corner.br { bottom:5px; right:6px; transform:rotate(180deg); }
   .card .corner .cr { font-size:16px; }
-  .card .corner .cs { font-size:11px; margin-top:1px; }
-  .card .cface { position:absolute; top:15px; bottom:15px; left:16px; right:16px; }
-  .card .cpip { position:absolute; font-size:14px; line-height:1; }
-  .card .bigpip { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:44px; }
-  .card .cface.court { display:flex; align-items:center; justify-content:center; top:10px; bottom:10px; left:8px; right:8px;
-    border:2px solid rgba(0,0,0,.12); border-radius:7px; background:radial-gradient(circle at 50% 35%, rgba(255,255,255,.6), rgba(0,0,0,.05)); }
-  .card .portrait { font-size:40px; filter:drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
-  .card .court-suit { position:absolute; bottom:2px; left:50%; transform:translateX(-50%); font-size:12px; }
-  .card.red { color:#e23c4e; }
-  .card.blue { color:#2b7fe0; }
-  .card.black { color:#20262c; }
-  .card.green { color:#1fa06a; }
+  .card .corner .cs { width:11px; height:11px; margin-top:1px; }
+  .card .sv { display:block; width:100%; height:100%; }
+  .card .sv path { fill:currentColor; }
+  .card .cface { position:absolute; top:14px; bottom:14px; left:15px; right:15px; }
+  .card .cpip { position:absolute; width:14px; height:14px; }
+  .card .bigpip { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:42px; height:42px; }
+  .card .cface.court { top:8px; bottom:8px; left:7px; right:7px;
+    border:2px solid rgba(0,0,0,.14); border-radius:7px; overflow:hidden;
+    background:linear-gradient(160deg,#fbf6e9,#efe6cf); }
+  .card .court-fig { display:block; width:100%; height:100%; }
+  .card.red { color:#d8342f; }
+  .card.black { color:#1f242b; }
   .card .seal { position:absolute; top:4px; right:4px; border-radius:50%; width:12px; height:12px; box-shadow:0 0 5px currentColor; z-index:4; }
   .card .enh { position:absolute; bottom:3px; left:4px; font-size:11px; z-index:4; }
   .card .editbadge { position:absolute; bottom:3px; left:50%; transform:translateX(-50%); font-size:11px; z-index:4; }
@@ -525,10 +525,16 @@ const Sound = (() => {
 })();
 
 /* ---------------- Cartas ---------------- */
+const SUIT_PATH = {
+  H:'M50 86C50 86 13 60 13 34C13 20 23 11 34 11C42 11 47 16 50 23C53 16 58 11 66 11C77 11 87 20 87 34C87 60 50 86 50 86Z',
+  D:'M50 6L86 50L50 94L14 50Z',
+  S:'M50 8C50 8 14 41 14 60C14 72 23 79 32 79C39 79 45 75 48 69C47 81 42 87 33 91L67 91C58 87 53 81 52 69C55 75 61 79 68 79C77 79 86 72 86 60C86 41 50 8 50 8Z',
+  C:'M50 9C59 9 66 16 66 25C66 30 64 34 60 37C64 35 68 34 72 34C81 34 88 41 88 50C88 59 81 66 72 66C65 66 60 62 57 56C58 69 63 81 70 91L30 91C37 81 42 69 43 56C40 62 35 66 28 66C19 66 12 59 12 50C12 41 19 34 28 34C32 34 36 35 40 37C36 34 34 30 34 25C34 16 41 9 50 9Z',
+};
 const SUITS = [
-  {id:'H', name:'Corazones', sym:'❤', cls:'red'},
-  {id:'D', name:'Diamantes', sym:'◆', cls:'blue'},
-  {id:'C', name:'Tréboles', sym:'♣', cls:'green'},
+  {id:'H', name:'Corazones', sym:'♥', cls:'red'},
+  {id:'D', name:'Diamantes', sym:'♦', cls:'red'},
+  {id:'C', name:'Tréboles', sym:'♣', cls:'black'},
   {id:'S', name:'Picas', sym:'♠', cls:'black'},
 ];
 const RANKS = [
@@ -922,7 +928,46 @@ function render(){
 }
 
 /* figuras (J,Q,K) con ilustración propia */
-const PORTRAIT = { 11:'💂', 12:'👸', 13:'🤴' };
+/* pinta dibujada en SVG (hereda color via currentColor) */
+function suitSvg(suit){ return `<svg class="sv" viewBox="0 0 100 100"><path d="${SUIT_PATH[suit.id]}"/></svg>`; }
+/* figura dibujada (J/Q/K) en SVG; robe = color del palo */
+function courtSvg(rankId, suit){
+  const red = suit.cls==='red';
+  const robe = red ? '#d23b3b' : '#2b2f38';
+  const robe2= red ? '#a82a2a' : '#171a20';
+  const skin='#f1c9a5', skinSh='#e0ad83', hair = rankId===12 ? '#8a5a2b' : (rankId===13?'#cfcfcf':'#5a3a1e');
+  const gold='#f2c14e', goldD='#cf9b2a', cream='#f3ead3';
+  // corona o sombrero segun figura
+  let hat;
+  if(rankId===13){ // Rey: corona alta con cruz
+    hat = `<path d="M30 40 L30 24 L38 32 L50 20 L62 32 L70 24 L70 40 Z" fill="${gold}" stroke="${goldD}" stroke-width="1.5"/>`
+        + `<rect x="47" y="12" width="6" height="10" fill="${gold}" stroke="${goldD}" stroke-width="1"/><rect x="43" y="15" width="14" height="4" fill="${gold}" stroke="${goldD}" stroke-width="1"/>`
+        + `<circle cx="30" cy="40" r="2.6" fill="#d94b4b"/><circle cx="50" cy="40" r="2.6" fill="#4b7bd9"/><circle cx="70" cy="40" r="2.6" fill="#d94b4b"/>`;
+  } else if(rankId===12){ // Reina: corona redondeada con joyas
+    hat = `<path d="M30 40 Q30 22 38 30 Q44 18 50 28 Q56 18 62 30 Q70 22 70 40 Z" fill="${gold}" stroke="${goldD}" stroke-width="1.5"/>`
+        + `<circle cx="38" cy="29" r="2.4" fill="#d94b4b"/><circle cx="50" cy="26" r="2.6" fill="#4bb0d9"/><circle cx="62" cy="29" r="2.4" fill="#d94b4b"/>`;
+  } else { // Jota: gorro con pluma
+    hat = `<path d="M28 42 Q30 24 50 24 Q70 24 72 42 Z" fill="${robe}" stroke="${robe2}" stroke-width="1.5"/>`
+        + `<path d="M50 24 Q58 10 70 12 Q60 18 58 30 Z" fill="${gold}" stroke="${goldD}" stroke-width="1"/>`
+        + `<circle cx="39" cy="34" r="2.4" fill="${gold}"/>`;
+  }
+  const beard = rankId===13 ? `<path d="M36 64 Q50 92 64 64 Q64 76 50 80 Q36 76 36 64 Z" fill="${hair}"/>` : '';
+  const qHair = rankId===12 ? `<path d="M32 50 Q24 72 34 88 L40 88 Q34 70 40 56 Z" fill="${hair}"/><path d="M68 50 Q76 72 66 88 L60 88 Q66 70 60 56 Z" fill="${hair}"/>` : '';
+  return `<svg class="court-fig" viewBox="0 0 100 120" preserveAspectRatio="xMidYMid meet">`
+    + `<path d="M18 120 L18 94 Q50 76 82 94 L82 120 Z" fill="${robe}"/>`
+    + `<path d="M18 120 L18 94 Q34 86 34 120 Z" fill="${robe2}"/><path d="M82 120 L82 94 Q66 86 66 120 Z" fill="${robe2}"/>`
+    + qHair
+    + `<path d="M34 92 Q50 108 66 92 L62 84 Q50 92 38 84 Z" fill="${cream}"/>`
+    + `<rect x="45" y="78" width="10" height="12" fill="${skinSh}"/>`
+    + `<circle cx="50" cy="60" r="18" fill="${skin}"/>`
+    + `<path d="M32 56 Q32 38 50 38 Q68 38 68 56 Q68 48 50 48 Q32 48 32 56 Z" fill="${hair}"/>`
+    + beard
+    + `<circle cx="43" cy="60" r="2.2" fill="#2a2a2a"/><circle cx="57" cy="60" r="2.2" fill="#2a2a2a"/>`
+    + `<path d="M45 68 Q50 71 55 68" stroke="#b5553f" stroke-width="2" fill="none" stroke-linecap="round"/>`
+    + hat
+    + `<path transform="translate(42,95) scale(0.16)" d="${SUIT_PATH[suit.id]}" fill="${red?'#d8342f':'#1f242b'}"/>`
+    + `</svg>`;
+}
 /* posiciones clásicas de pintas (en % dentro de la zona central) */
 function pipPositions(n){
   const L=27, C=50, R=73;
@@ -943,20 +988,20 @@ function cardEl(card, where){
   const el = document.createElement('div');
   el.className = 'card '+suitCls(card.suit);
   el.dataset.uid = card.uid;
-  const sym = card.suit.sym, lbl = card.rank.label;
+  const sv = suitSvg(card.suit), lbl = card.rank.label;
   el.innerHTML =
-    `<div class="corner tl"><span class="cr">${lbl}</span><span class="cs">${sym}</span></div>`+
-    `<div class="corner br"><span class="cr">${lbl}</span><span class="cs">${sym}</span></div>`+
+    `<div class="corner tl"><span class="cr">${lbl}</span><span class="cs">${sv}</span></div>`+
+    `<div class="corner br"><span class="cr">${lbl}</span><span class="cs">${sv}</span></div>`+
     `<div class="cface"></div>`;
   const face = el.querySelector('.cface');
   if(card.rank.id===14){
-    face.innerHTML = `<span class="bigpip">${sym}</span>`;
+    face.innerHTML = `<span class="bigpip">${sv}</span>`;
   } else if(card.rank.id>=11 && card.rank.id<=13){
     face.classList.add('court');
-    face.innerHTML = `<span class="portrait">${PORTRAIT[card.rank.id]}</span><span class="court-suit">${sym}</span>`;
+    face.innerHTML = courtSvg(card.rank.id, card.suit);
   } else {
     face.innerHTML = pipPositions(card.rank.id).map(([x,y])=>
-      `<span class="cpip" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%) rotate(${y>50?180:0}deg)">${sym}</span>`
+      `<span class="cpip" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%) rotate(${y>50?180:0}deg)">${sv}</span>`
     ).join('');
   }
   if(card.enh){
