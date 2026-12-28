@@ -12,17 +12,27 @@ ciegas, tienda, mejoras de cartas), pero con **arte y sonidos originales** (la f
 No necesitas instalar nada. Es un único archivo:
 
 1. Abre **`index.html`** con doble clic (se abre en tu navegador: Chrome, Firefox, Edge, Safari…).
-2. Pulsa **Jugar**.
+2. Pulsa **Jugar** y elige mazo.
 
 ### Reglas
-- Cada ronda tienes una **mano de 8 cartas**, **4 manos** para jugar y **3 descartes**.
-- Selecciona hasta **5 cartas** y pulsa **Jugar mano** para formar una jugada de póker.
+- Cada ronda tienes una **mano de 8 cartas**, **4 manos** para jugar y **3 descartes** (el mazo
+  puede cambiarlo).
+- Selecciona hasta **5 cartas**, con clics o arrastrando el ratón por encima, y pulsa **Jugar mano** para formar una jugada de póker.
 - La puntuación es **Fichas × Multiplicador**. Cada tipo de mano tiene su base, y sube de nivel
   con los **Planetas**.
 - Supera el **objetivo** de la ciega antes de quedarte sin manos.
 - Entre ciegas visitas la **tienda**: compra **Jokers** (modifican el puntaje), consumibles y sobres.
   El dinero que no gastas genera **interés**.
 - Hay **ciegas jefe** con efectos especiales. Gana el **Ante 8** para ganar la partida.
+
+### Mazos
+Hay **15 mazos**, cada uno con su ventaja (o su reto). Se desbloquean en orden: ganar una partida
+con uno abre el siguiente.
+
+### Saltar ciegas
+Antes de cada ciega ves las **tres del ante**. La pequeña y la grande se pueden **saltar**: te quedas
+sin su premio y sin tienda, pero ganas la **etiqueta** que se muestra (21 distintas: sobres gratis,
+dinero, Jokers, niveles, otro jefe…). Las que tienes guardadas aparecen encima del mazo.
 
 ### Atajos
 - **Enter** → jugar mano · **Espacio** → descartar · **M** → silenciar · **Esc** → cerrar ventana.
@@ -58,7 +68,8 @@ No necesitas instalar nada. Es un único archivo:
 - Mejoras de carta (Oro, Acero, Cristal).
 - **Vales** en la tienda: mejoras permanentes (+tamaño de mano, +manos, +descartes, interés…).
 - **9 efectos de ciega jefe** distintos.
-- Todos los iconos son dibujos SVG propios incluidos en el archivo (`JOKER_ART`, `CONS_ART`, `MISC_ART` e `ICON_ART`).
+- Todos los iconos son dibujos SVG propios incluidos en el archivo (`JOKER_ART`, `CONS_ART`,
+  `MISC_ART`, `BACK_ART`, `TAG_ART` e `ICON_ART`).
 
 ## Créditos
 - Fuente de los textos: **m6x11**, de Daniel Linssen (<https://managore.itch.io/m6x11>).

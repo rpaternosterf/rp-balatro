@@ -353,9 +353,9 @@
   #fxlayer { position:fixed; inset:0; z-index:120; pointer-events:none; overflow:hidden; }
   #fxcanvas { position:fixed; inset:0; width:100%; height:100%; z-index:130; pointer-events:none; }
   .leaving { position:fixed !important; margin:0 !important; pointer-events:none !important; animation:none !important; }
-  .cback { position:absolute; inset:-2px; z-index:6; border-radius:8px; background:#b7222e; border:3px solid #f3ead3; }
+  .cback { position:absolute; inset:-2px; z-index:6; border-radius:8px; background:var(--bk,#b7222e); border:3px solid #f3ead3; }
   .cback::before { content:''; position:absolute; inset:5px; border:1.5px solid rgba(243,234,211,.8); border-radius:5px; }
-  .cback::after { content:''; position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px; background:#f3ead3; transform:rotate(45deg); box-shadow:inset 0 0 0 5px #f3ead3, inset 0 0 0 20px #b7222e; }
+  .cback::after { content:''; position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px; background:#f3ead3; transform:rotate(45deg); box-shadow:inset 0 0 0 5px #f3ead3, inset 0 0 0 20px var(--bk,#b7222e); }
   .card { transition:transform .22s cubic-bezier(.2,1.5,.4,1), box-shadow .15s, opacity .2s, filter .2s; }
   .card:hover { transform:rotate(var(--rot,0deg)) translateY(calc(var(--dy,0px) - 9px)) perspective(420px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) !important; }
   .card.sel:hover { transform:rotate(var(--rot,0deg)) translateY(calc(var(--dy,0px) - 30px)) perspective(420px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) !important; }
@@ -413,7 +413,7 @@
       0 1px 0 #d9c8a3, 0 2px 0 #c4b088, 0 3px 0 #d6c49d, 0 4px 0 #a38d64, 0 5px 0 #6e5b3b, 0 9px 8px rgba(0,0,0,.42), 0 16px 20px rgba(0,0,0,.28); }
   .card::after, .joker::after { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:5; /* brillo del barniz, sigue al puntero */
     background:radial-gradient(70px 90px at var(--gx,28%) var(--gy,8%), rgba(255,255,255,.26), rgba(255,255,255,0) 70%), linear-gradient(118deg, transparent 32%, rgba(255,255,255,.17) 43%, rgba(255,255,255,.05) 50%, transparent 58%); }
-  #handcards { min-height:134px; } #handcards .card + .card { margin-left:-9px; }
+  #handcards { min-height:134px; } #handcards { flex-wrap:nowrap; gap:0; user-select:none; touch-action:none; } #handcards .card + .card { margin-left:var(--ov,-9px); }
   .card.suitH { color:#c81e2a; } .card.suitD { color:#e2680a; } .card.suitC { color:#0f5a2c; } .card.suitS { color:#17235c; }
   .card .corner { line-height:.8; gap:2px; } .card .corner.tl { top:6px; left:4px; } .card .corner.br { bottom:6px; right:4px; }
   .card .corner .cr { font-size:21px; font-weight:700; letter-spacing:-1.5px; text-shadow:0 1px 0 rgba(255,255,255,.7); }
@@ -481,7 +481,9 @@
   #title span:hover { scale:1.09; } #title span:last-child { color:#ffc64a !important; }
   #tagline { position:relative; z-index:3; font-size:clamp(14px,1.7vw,22px); margin-top:3.2vh; color:#eafff7; text-shadow:0 2px 0 rgba(0,0,0,.5); letter-spacing:2px; }
   #titleCards { position:absolute; left:50%; top:-.4em; z-index:1; width:0; height:0; }
-  #titleCards > * { position:absolute; left:-44px; top:0; cursor:default;  transform-origin:50% 60%; animation:tcard 6s ease-in-out infinite !important; animation-delay:var(--d) !important; }
+  #titleCards > .tc { position:absolute; left:-44px; top:0; transform-origin:50% 60%; animation:tcard 6s ease-in-out infinite; animation-delay:var(--d); }
+  #titleCards .tc > * { cursor:default; animation:none !important; transition:transform .25s cubic-bezier(.2,1.5,.4,1); }
+  #titleCards .tc:hover > * { transform:translateY(-10px) scale(1.05) perspective(420px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) !important; }
   @keyframes tcard { 0%,100%{ transform:translate(var(--x),var(--y)) rotate(var(--a)) scale(var(--s)); } 50%{ transform:translate(var(--x),calc(var(--y) - 12px)) rotate(calc(var(--a) + 2.5deg)) scale(var(--s)); } }
   #titleMenu { position:relative; z-index:3; display:flex; gap:16px; align-items:stretch; padding:14px 16px 18px; border-radius:20px; background:rgba(6,20,26,.62); border:3px solid rgba(4,14,18,.8); box-shadow:inset 0 0 0 2px rgba(255,255,255,.09), 0 14px 34px rgba(0,0,0,.4); }
   .tbtn { border:none; border-radius:13px; padding:15px 30px 17px; font:700 24px var(--pix); color:#fff; cursor:pointer; text-shadow:0 3px 0 rgba(0,0,0,.35); box-shadow:inset 0 2px 0 rgba(255,255,255,.35), inset 0 -4px 0 rgba(0,0,0,.18), 0 6px 0 var(--e), 0 12px 14px rgba(0,0,0,.35); background:linear-gradient(180deg,var(--c1),var(--c2)); transition:transform .08s, filter .12s; }
@@ -542,6 +544,40 @@
   .sitem.pack .sbig { background:radial-gradient(circle at 50% 45%,#ffe9b8,#c98f4a 62%,#7d4a22); } .sitem.pack .sbig svg { filter:drop-shadow(0 2px 1.5px rgba(40,10,0,.55)) !important; }
   .joker.k-jefe .jart svg { width:74px; height:74px; }
   @media (max-height:700px){ .shoppanel { padding:10px 14px; gap:8px; } .shop-shelf { padding:10px 14px 8px; min-height:0; } .shop-lower > div { padding-top:5px; padding-bottom:6px; } .shop-left { gap:7px; } .shopnext, .shopreroll { padding-block:10px; } }
+
+  /* ===== Elegir mazo ===== */
+  #deckPick { display:grid; grid-template-columns:48px 190px 1fr 48px; gap:18px; align-items:center; background:#081e25; border:3px solid var(--line); border-radius:16px; box-shadow:inset 0 0 0 2px #15424d; padding:14px; }
+  .dkarrow { height:120px; border:none; border-radius:12px; color:#fff; cursor:pointer; background:linear-gradient(180deg,#ff6a5a,#c8322c); box-shadow:0 5px 0 #7d1f1f; } .dkarrow svg { width:20px; } .dkarrow:active { transform:translateY(3px); box-shadow:0 2px 0 #7d1f1f; }
+  #deckView { position:relative; height:230px; display:flex; align-items:center; justify-content:center; } #deckView svg { height:100%; filter:drop-shadow(0 8px 6px rgba(0,0,0,.45)); }
+  #deckView.locked > svg { filter:grayscale(.85) brightness(.42); } #deckView i { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; } #deckView i svg { width:76px; height:76px; }
+  #deckInfo { text-align:left; min-height:170px; display:flex; flex-direction:column; justify-content:center; } #deckInfo b { font-size:28px; line-height:1.1; } #deckInfo p { margin:10px 0 14px; font-size:17px; line-height:1.35; background:#f6eed6; color:#3c2f13; border-radius:10px; padding:12px 14px; } #deckInfo small { font-size:14px; color:var(--muted); } #deckInfo small.won { color:var(--gold); } #deckInfo small.no { color:#ff9a8a; }
+  #deckThumbs { display:flex; gap:7px; justify-content:center; flex-wrap:wrap; margin:14px 0 16px; } #deckThumbs button { width:38px; height:52px; padding:0; border:none; background:none; cursor:pointer; transition:transform .12s; position:relative; } #deckThumbs svg { width:100%; height:100%; display:block; }
+  #deckThumbs .locked svg { filter:grayscale(.9) brightness(.4); } #deckThumbs .on { transform:translateY(-5px) scale(1.12); } #deckThumbs .on::before { content:''; position:absolute; inset:-3px; border:2.5px solid var(--gold); border-radius:8px; } #deckThumbs .won::after { content:''; position:absolute; right:-3px; bottom:-3px; width:12px; height:12px; border-radius:50%; background:var(--gold); border:2px solid #4a3000; }
+  #deckBtns { display:flex; gap:14px; justify-content:center; align-items:center; } #deckBtns .mini { padding:12px 24px; font-size:16px; } #deckBtns .tbtn.blue { font-size:26px; padding:11px 54px 13px; } #deckPlay:disabled { filter:grayscale(.9) brightness(.7); cursor:not-allowed; }
+  #endDeck:not(:empty) { display:flex; gap:16px; align-items:center; justify-content:center; text-align:left; margin:0 auto 18px; padding:12px 20px; width:fit-content; max-width:100%; border-radius:14px; background:#081e25; border:3px solid var(--gold); } #endDeck svg { height:104px; flex:none; } #endDeck small { display:block; color:var(--gold); } #endDeck b { display:block; font-size:22px; } #endDeck em { font-style:normal; color:var(--muted); font-size:14px; }
+
+  /* ===== Las tres ciegas y las etiquetas ===== */
+  #blindOverlay .panel { width:min(880px,95vw); }
+  #blindselect { align-items:stretch; gap:14px; margin-bottom:12px; }
+  .blindopt { flex:1 1 0; width:auto; min-width:0; max-width:270px; display:flex; flex-direction:column; align-items:center; padding:0 12px 14px; transition:opacity .2s; }
+  .blindopt .bstate { align-self:stretch; margin:0 -12px 10px; padding:6px; border-radius:11px 11px 0 0; background:#12323c; color:#a9c7c2; font-size:14px; letter-spacing:1px; text-transform:uppercase; }
+  .blindopt.now { border-color:var(--gold); box-shadow:inset 0 0 0 2px #7a5f1c, 0 0 22px rgba(255,200,70,.28); } .blindopt.now .bstate { background:linear-gradient(180deg,#ffd75a,#d99a1e); color:#3c2a00; }
+  .blindopt.next { opacity:.8; } .blindopt.past { opacity:.45; filter:grayscale(.6); }
+  .blindopt .bicon svg { width:86px; height:86px; } .blindopt .bd { min-height:32px; } .blindopt .play { margin-top:auto; } .blindopt .bd { margin-bottom:10px; }
+  .bskip { align-self:stretch; margin-top:14px; padding-top:9px; border-top:2px dashed #1d4a56; } .bskip small { color:var(--muted); font-size:12px; }
+  .blindopt.next .bskip { margin-top:auto; }
+  .btag { display:flex; gap:9px; align-items:center; text-align:left; margin-top:5px; min-height:66px; } .btag b { display:block; font-size:14px; color:#ffe08a; } .btag em { display:block; font-style:normal; font-size:12px; line-height:1.25; color:#cfe3df; }
+  .blindopt .skip { margin-top:8px; background:linear-gradient(180deg,#ff6a5a,#c8322c); color:#fff; box-shadow:0 4px 0 #7d1f1f; }
+  .tagico { flex:0 0 46px; width:46px; height:51px; cursor:help; } .tagico svg { width:100%; height:100%; display:block; filter:drop-shadow(0 3px 2px rgba(0,0,0,.4)); }
+  #blindTags { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  #tagrow { position:absolute; right:18px; bottom:224px; z-index:3; display:flex; flex-direction:column-reverse; gap:4px; align-items:center; }
+  #tagrow .tagico + .tagico { margin-bottom:-14px; }
+  .sitem .ptag.free { background:linear-gradient(180deg,#8ff0a0,#3fb85c); border-color:#1d6a39; color:#0c3a1c; }
+  .shop-voucher:has(.sitem:nth-child(2)) { flex-basis:236px; } .shop-voucher .shelf-row { flex-wrap:nowrap; }
+  #shopitems:has(.sitem:nth-child(6)) { gap:8px; }
+  @media (max-width:700px){ #deckPick { grid-template-columns:36px 1fr 36px; } #deckInfo { grid-column:1/-1; grid-row:2; min-height:0; text-align:center; } .blindopt { padding-inline:7px; } .blindopt .bn { font-size:15px; } .blindopt .bt { font-size:20px; } .btag { flex-direction:column; text-align:center; } .btag em { overflow-wrap:anywhere; } }
+  @media (max-width:860px){ #tagrow { bottom:auto; top:180px; right:6px; } }
+  @media (max-height:720px){ #blindOverlay .panel { padding:14px 18px; } .blindopt .bicon svg { width:62px; height:62px; } .blindopt .bstate { margin-bottom:6px; padding:4px; } .blindopt .bt { margin:3px 0; } .blindopt button { padding:8px; } .bskip { margin-top:9px; padding-top:6px; } #deckView { height:180px; } #deckInfo { min-height:0; } .dkarrow { height:90px; } #deckOverlay .panel { padding:14px 20px; } #deckOverlay .sub, #blindOverlay .sub { margin-bottom:8px; } #deckThumbs { margin:10px 0; } }
 </style>
 </head>
 <body class="title">
@@ -587,11 +623,11 @@
     <section id="center">
       <div id="jokerbar">
         <div class="jb-group">
-          <div class="jb-label">Jokers <span id="jokerCount">0</span>/5</div>
+          <div class="jb-label">Jokers <span id="jokerCount">0</span>/<span id="jokerMax">5</span></div>
           <div class="jokerslots" id="jokerSlots"></div>
         </div>
         <div class="jb-group cons">
-          <div class="jb-label">Consumo <span id="consCount">0</span>/2</div>
+          <div class="jb-label">Consumo <span id="consCount">0</span>/<span id="consMax">2</span></div>
           <div class="jokerslots" id="consSlots"></div>
         </div>
       </div>
@@ -610,6 +646,7 @@
         </div>
         <button class="act discard" id="discardBtn">Descartar</button>
       </div>
+      <div id="tagrow"></div>
       <div id="deckpile" title="Mazo restante">
         <div class="deckstack" id="deckStack"></div>
         <div class="deckcount"><b id="deckRemain">52</b>/<span id="deckTotal">52</span></div>
@@ -629,6 +666,7 @@
     <h2>Elige tu ciega</h2>
     <div class="sub">Ante <span id="boAnte">1</span></div>
     <div id="blindselect"></div>
+    <div id="blindTags"></div>
   </div>
 </div>
 
@@ -688,6 +726,7 @@
   <div class="panel center">
     <h2 id="endTitle"></h2>
     <div class="sub" id="endSub"></div>
+    <div id="endDeck"></div>
     <button class="bigbtn" id="restartBtn">Jugar de nuevo</button>
     <div style="margin-top:16px;"><button class="mini" id="endMenuBtn" style="padding:10px 22px;">Menú principal</button></div>
   </div>
@@ -708,6 +747,22 @@
   <button class="mini" id="newRunBtn">Nueva partida</button>
   <button id="profileBtn"><span class="avatar" data-avatar></span><span><small>Perfil</small><b id="pfBtnName"></b><em id="pfBtnPct"></em></span></button>
   <div class="credit">Arte, música y sonido propios. Fuente «m6x11» de Daniel Linssen.</div>
+</div>
+
+<!-- Elegir mazo -->
+<div class="overlay" id="deckOverlay">
+  <div class="panel center" style="width:min(760px,94vw);">
+    <h2>Elige tu mazo</h2>
+    <div class="sub" id="deckWarn"></div>
+    <div id="deckPick">
+      <button class="dkarrow" id="deckPrev" title="Anterior"><svg viewBox="0 0 24 40"><path d="M18 6L6 20L18 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div id="deckView"></div>
+      <div id="deckInfo"></div>
+      <button class="dkarrow" id="deckNext" title="Siguiente"><svg viewBox="0 0 24 40"><path d="M6 6L18 20L6 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div id="deckThumbs"></div>
+    <div id="deckBtns"><button class="mini" id="deckBack">Volver</button><button class="tbtn blue" id="deckPlay">Jugar</button></div>
+  </div>
 </div>
 
 <!-- Perfil -->
@@ -748,7 +803,7 @@
 <div class="overlay" id="helpOverlay">
   <div class="panel center" style="width:min(540px,94vw);">
     <h2 style="font-size:24px;">Cómo jugar</h2>
-    <ul id="helpList"><li>Selecciona hasta 5 cartas y juega una mano de póker.</li><li>La puntuación es Fichas × Multiplicador.</li><li>Los Jokers cambian la puntuación. Cómpralos en la tienda entre ciegas.</li><li>Supera el objetivo de la ciega antes de quedarte sin manos.</li><li>Hay un jefe con reglas propias en cada Ante. Supera el Ante 8 para ganar.</li><li>Teclas: Enter juega, Espacio descarta, M silencia.</li></ul>
+    <ul id="helpList"><li>Selecciona hasta 5 cartas, una a una o arrastrando, y juega una mano de póker.</li><li>La puntuación es Fichas × Multiplicador.</li><li>Los Jokers cambian la puntuación. Cómpralos en la tienda entre ciegas.</li><li>Supera el objetivo de la ciega antes de quedarte sin manos.</li><li>Hay un jefe con reglas propias en cada Ante. Supera el Ante 8 para ganar.</li><li>Teclas: Enter juega, Espacio descarta, M silencia.</li></ul>
     <button class="mini" id="helpClose" style="padding:10px 24px;">Cerrar</button>
   </div>
 </div>
@@ -772,16 +827,17 @@ function savePrefs(){ try { localStorage.setItem('jokero.prefs', JSON.stringify(
    manos) no cambian: solo se traduce al mostrar. */
 const EN = {
   // interfaz
-  'Jugar':'Play','JUGAR':'PLAY','CONTINUAR':'CONTINUE','OPCIONES':'OPTIONS','COLECCIÓN':'COLLECTION','Nueva partida':'New run','¿Seguro? Perderás la partida actual':'Sure? You will lose the current run','Perfil':'Profile','Opciones':'Options','Colección':'Collection','Cerrar':'Close','Idioma':'Language','Cómo jugar':'How to play','Menú principal':'Main menu',
+  'Jugar':'Play','JUGAR':'PLAY','CONTINUAR':'CONTINUE','OPCIONES':'OPTIONS','COLECCIÓN':'COLLECTION','Nueva partida':'New run','Perfil':'Profile','Opciones':'Options','Colección':'Collection','Cerrar':'Close','Idioma':'Language','Cómo jugar':'How to play','Menú principal':'Main menu',
   'Música':'Music','Efectos':'Effects','Velocidad':'Speed','Normal':'Normal','Rápida':'Fast','Turbo':'Turbo','Silenciar (M)':'Mute (M)',
   'Ciega Pequeña':'Small Blind','Ciega Grande':'Big Blind','Ciega Jefe':'Boss Blind','Puntúa':'Score','Puntuación de la ronda':'Round score','Manos':'Hands','Descartes':'Discards','Dinero':'Money','Ante':'Ante','Ronda':'Round','Manos de póker':'Poker hands','Jokers':'Jokers','Consumo':'Items','Jugar mano':'Play hand','Selecciona cartas':'Select cards','Valor':'Rank','Palo':'Suit','Descartar':'Discard','Mazo restante':'Cards left in deck',
+  'Elige tu mazo':'Choose your deck','Volver':'Back','Anterior':'Previous','Mazo bloqueado':'Deck locked','Victorias: {n}':'Wins: {n}','Aún sin ganar':'Not won yet','Mazo desbloqueado':'Deck unlocked','Si empiezas, perderás la partida que tienes en curso.':'Starting now will lose your run in progress.','Gana una partida con un mazo para abrir el siguiente.':'Win a run with a deck to open the next one.','Gana una partida con {m} para desbloquearlo.':'Win a run with the {m} to unlock it.','Mazo Rojo':'Red Deck','+1 descarte en cada ronda.':'+1 discard every round.','Mazo Azul':'Blue Deck','+1 mano en cada ronda.':'+1 hand every round.','Mazo Amarillo':'Yellow Deck','Empiezas con $10 más.':'Start with an extra $10.','Mazo Verde':'Green Deck','Al final de cada ronda: $2 por cada mano y $1 por cada descarte sin usar. No ganas interés.':'At the end of each round: $2 per unused hand and $1 per unused discard. You earn no interest.','Mazo Negro':'Black Deck','+1 hueco de Joker. −1 mano en cada ronda.':'+1 Joker slot. −1 hand every round.','Mazo del Mago':'Conjurer Deck','+1 hueco de consumible. Empiezas con 2 cartas de El Mago.':'+1 item slot. Start with 2 copies of The Conjurer.','Mazo Nebulosa':'Nebula Deck','Los Sobres Celestiales traen siempre el planeta de tu mano más jugada. −1 hueco de consumible.':'Celestial Packs always hold the planet for your most played hand. −1 item slot.','Mazo Fantasma':'Ghost Deck','En la tienda siempre hay un Sobre Espectral. Empiezas con Arrebol.':'The shop always has a Spectral Pack. Start with Afterglow.','Mazo Abandonado':'Abandoned Deck','No tiene figuras: ni J, ni Q, ni K.':'It has no face cards: no J, Q or K.','Mazo Ajedrezado':'Chequered Deck','26 Picas y 26 Corazones, sin otros palos.':'26 Spades and 26 Hearts, no other suits.','Mazo del Zodiaco':'Zodiac Deck','Empiezas con el vale Mercader. La tienda trae siempre un tarot y un planeta.':'Start with the Merchant voucher. The shop always offers a tarot and a planet.','Mazo Pintado':'Painted Deck','+2 al tamaño de mano. −1 hueco de Joker.':'+2 hand size. −1 Joker slot.','Mazo Gemelo':'Twin Deck','Al vencer a cada jefe ganas una etiqueta Calcomanía.':'Beating each boss earns you a Decal tag.','Mazo de Plasma':'Plasma Deck','Al puntuar, Fichas y Mult se igualan. Las ciegas piden el doble.':'When scoring, Chips and Mult are evened out. Blinds ask for double.','Mazo Caótico':'Chaos Deck','El valor y el palo de cada carta son al azar.':'Every card has a random rank and suit.','Equilibrio':'Balanced','Te toca':'Up now','Próxima':'Upcoming','Superada':'Beaten','Saltada':'Skipped','Si la saltas':'If you skip it','Saltar ciega':'Skip blind','Etiqueta: {n}':'Tag: {n}','Gratis':'Free','Manos restantes (×$2)':'Hands left (×$2)','Descartes restantes (×$1)':'Discards left (×$1)','Talento Oculto':'Hidden Talent','La próxima tienda trae gratis un Joker poco común.':'The next shop has a free uncommon Joker.','Joya Rara':'Rare Gem','La próxima tienda trae gratis un Joker raro.':'The next shop has a free rare Joker.','Barniz':'Varnish','Un Joker de la próxima tienda será Foil y gratis.':'One Joker in the next shop will be Foil and free.','Reflejos':'Shimmer','Un Joker de la próxima tienda será Holográfico y gratis.':'One Joker in the next shop will be Holo and free.','Arcoíris':'Rainbow','Un Joker de la próxima tienda será Policromático y gratis.':'One Joker in the next shop will be Prismatic and free.','Saco Escondido':'Hidden Sack','Ganas $25 al vencer al próximo jefe.':'Earn $25 when you beat the next boss.','Vale Extra':'Extra Voucher','La próxima tienda trae un vale más.':'The next shop has one more voucher.','Relevo':'Substitution','Cambia al jefe de este ante por otro.':'Swaps this ante’s boss for another.','Lluvia de Estrellas':'Star Shower','Abres gratis un Sobre Celestial grande: eliges 2 de 5.':'Open a free large Celestial Pack: pick 2 of 5.','Mascarada':'Masquerade','Abres gratis un Sobre de Jokers grande: eliges 2 de 4.':'Open a free large Joker Pack: pick 2 of 4.','Sesión de Espiritismo':'Séance','Abres gratis un Sobre Espectral: eliges 1 de 3.':'Open a free Spectral Pack: pick 1 of 3.','Jornal':'Day’s Wages','Ganas $1 por cada mano jugada en la partida (ahora ${n}).':'Earn $1 per hand played this run (now ${n}).','Chatarrero':'Scrap Dealer','Ganas $1 por cada descarte sin usar en la partida (ahora ${n}).':'Earn $1 per unused discard this run (now ${n}).','Todo Gratis':'On the House','Las cartas y los sobres de la próxima tienda son gratis.':'Cards and packs in the next shop are free.','Calcomanía':'Decal','Copia la próxima etiqueta que ganes.':'Copies the next tag you earn.','Malabares':'Juggling Act','+3 al tamaño de mano en la próxima ronda.':'+3 hand size next round.','Dado de la Suerte':'Lucky Die','Los rerolls de la próxima tienda empiezan en $0.':'Rerolls in the next shop start at $0.','Refuerzos':'Backup','Ganas hasta 2 Jokers comunes, si tienes hueco.':'Gain up to 2 common Jokers, if you have room.','Atajo':'Shortcut','Ganas $5 por cada ciega saltada en la partida (ahora ${n}).':'Earn $5 per blind skipped this run (now ${n}).','Órbita':'Orbit','Sube 3 niveles la mano {h}.':'Levels up {h} 3 times.','Doblón':'Doubloon','Duplica tu dinero (hasta $40 más).':'Doubles your money (up to $40 more).',
   'Elige tu ciega':'Choose your blind','¡Ciega superada!':'Blind beaten!','Ir a la tienda →':'To the shop →','Siguiente':'Next','ronda':'round','Reroll':'Reroll','Sube de nivel con los planetas':'Level them up with planets','Saltar':'Skip','Jugar de nuevo':'Play again','Sobre':'Pack',
-  'Objetivo estándar.':'Standard target.','Objetivo ×1.5.':'Target ×1.5.','Recompensa: ${n}':'Reward: ${n}','Saltar (+$2)':'Skip (+$2)','Vender por ${n}':'Sell for ${n}','Vender':'Sell','Click para usar · vender por $1':'Click to use · sell for $1',
+  'Objetivo estándar.':'Standard target.','Objetivo ×1.5.':'Target ×1.5.','Recompensa: ${n}':'Reward: ${n}','Vender por ${n}':'Sell for ${n}','Vender':'Sell','Click para usar · vender por $1':'Click to use · sell for $1',
   '1 carta':'1 card','{n} cartas':'{n} cards','Nv.{n}':'Lv.{n}','¡Otra vez!':'Again!','Anulada':'Disabled','Anulada por el jefe: no da fichas base.':'Disabled by the boss: gives no base chips.','Sobres':'Packs','+{n} Mult':'+{n} Mult',
   '{b} · puntuación {a} / {t}':'{b} · score {a} / {t}','Ciega superada':'Blind beaten','Manos restantes (×$1)':'Hands left (×$1)','Interés':'Interest','Cartas de Oro':'Gold cards','Total':'Total',
   'Derrota':'Defeat','¡VICTORIA!':'VICTORY!','Te quedaste sin manos en {b} (Ante {n}). Puntuación: {a} / {t}.':'You ran out of hands at {b} (Ante {n}). Score: {a} / {t}.','Superaste el Ante 8. ¡Eres leyenda del póker! Dinero final: ${n}.':'You beat Ante 8. You are a poker legend! Final money: ${n}.',
   'Comprar':'Buy','Abrir':'Open','Elegir':'Pick','Elige {a} de {b}':'Pick {a} of {b}','Elige {a}':'Pick {a}','Abre el sobre y elige {a} de {b}.':'Open the pack and pick {a} of {b}.','Vale':'Voucher','Mejora permanente':'Permanent upgrade','Ya tienes todos los vales':'You own every voucher','{n} activado':'{n} activated',
-  'Máximo 5 cartas':'5 cards maximum','Sin dinero suficiente':'Not enough money','Máx. 5 Jokers':'5 Jokers maximum','Máx. 2 consumibles':'2 items maximum','Selecciona cartas en tu mano primero':'Select cards in your hand first','Ciega saltada (+$2)':'Blind skipped (+$2)','Termina la mano primero':'Finish the hand first',
+  'Máximo 5 cartas':'5 cards maximum','Sin dinero suficiente':'Not enough money','Máx. {n} Jokers':'{n} Jokers maximum','Máx. {n} consumibles':'{n} items maximum','Selecciona cartas en tu mano primero':'Select cards in your hand first','Termina la mano primero':'Finish the hand first',
   '{h} subió a Nv.{n}':'{h} is now Lv.{n}','As Policromático añadido al mazo':'Prismatic Ace added to your deck','{n} carta(s) mejorada(s)':'{n} card(s) enhanced','{n} carta(s) con edición {e}':'{n} card(s) now {e}','{n} carta(s) con {e}':'{n} card(s) with {e}','{n} carta(s) +1 de valor':'{n} card(s) +1 rank','{n} carta(s) cambiada(s) de palo':'{n} card(s) changed suit','Carta duplicada en el mazo':'Card copied into your deck','Carta destruida del mazo':'Card destroyed',
   '{a} de {b}':'{a} of {b}','Mejora: {e}':'Enhancement: {e}','oro':'gold','acero':'steel','cristal':'glass','Corazones':'Hearts','Diamantes':'Diamonds','Tréboles':'Clubs','Picas':'Spades',
   'común':'common','poco común':'uncommon','raro':'rare','planeta':'planet','Mercurio':'Mercury','Urano':'Uranus','Venus':'Venus','Saturno':'Saturn','Júpiter':'Jupiter','Tierra':'Earth','Marte':'Mars','Planeta X':'Planet X','Neptuno':'Neptune','Plutón':'Pluto','Sol':'Sun','tarot':'tarot','espectral':'spectral',
@@ -808,7 +864,7 @@ const EN = {
   'Primera corona':'First Crown','Gana una partida.':'Win a run.','A mitad de camino':'Halfway There','Llega al Ante 4.':'Reach Ante 4.','Cinco cifras':'Five Figures','Puntúa 10.000 o más con una sola mano.':'Score 10,000 or more with a single hand.','Fuegos artificiales':'Fireworks','Puntúa 100.000 o más con una sola mano.':'Score 100,000 or more with a single hand.','De una sentada':'In One Go','Supera una ciega con la primera mano.':'Beat a blind with your first hand.','Sin mirar atrás':'No Looking Back','Supera una Ciega Jefe sin descartar.':'Beat a Boss Blind without discarding.','Todo en orden':'All in Order','Juega una Escalera de Color o una Escalera Real.':'Play a Straight Flush or a Royal Flush.','Uno de más':'One Too Many','Juega un Repóker.':'Play a Five of a Kind.','Bolsillos llenos':'Full Pockets','Reúne $50.':'Hold $50.','Mano maestra':'Master Hand','Sube una mano de póker al nivel 5.':'Raise a poker hand to level 5.','Compañía completa':'Full Company','Ten 5 Jokers a la vez.':'Hold 5 Jokers at once.','Cliente habitual':'Regular Customer','Compra 3 vales en una misma partida.':'Buy 3 vouchers in a single run.',
   'Tu nombre':'Your name','Jugador':'Player','Progreso':'Progress','Jokers con pegatina':'Stickered Jokers','Victorias':'Wins','Partidas':'Runs','Mejor mano':'Best hand','Ante más alto':'Highest ante','El progreso es la media de colección, retos y pegatinas.':'Progress is the average of collection, challenges and stickers.',
   // ayuda
-  'Selecciona hasta 5 cartas y juega una mano de póker.':'Select up to 5 cards and play a poker hand.','La puntuación es Fichas × Multiplicador.':'Your score is Chips × Multiplier.','Los Jokers cambian la puntuación. Cómpralos en la tienda entre ciegas.':'Jokers change your score. Buy them in the shop between blinds.','Supera el objetivo de la ciega antes de quedarte sin manos.':'Beat the blind’s target before you run out of hands.','Hay un jefe con reglas propias en cada Ante. Supera el Ante 8 para ganar.':'Every Ante has a boss with its own rules. Beat Ante 8 to win.','Teclas: Enter juega, Espacio descarta, M silencia.':'Keys: Enter plays, Space discards, M mutes.',
+  'Selecciona hasta 5 cartas, una a una o arrastrando, y juega una mano de póker.':'Select up to 5 cards, one by one or by dragging, and play a poker hand.','La puntuación es Fichas × Multiplicador.':'Your score is Chips × Multiplier.','Los Jokers cambian la puntuación. Cómpralos en la tienda entre ciegas.':'Jokers change your score. Buy them in the shop between blinds.','Supera el objetivo de la ciega antes de quedarte sin manos.':'Beat the blind’s target before you run out of hands.','Hay un jefe con reglas propias en cada Ante. Supera el Ante 8 para ganar.':'Every Ante has a boss with its own rules. Beat Ante 8 to win.','Teclas: Enter juega, Espacio descarta, M silencia.':'Keys: Enter plays, Space discards, M mutes.',
   'Un roguelike de póker':'A poker roguelike','Arte, música y sonido propios. Fuente «m6x11» de Daniel Linssen.':'Original art, music and sound. “m6x11” font by Daniel Linssen.','Racha en curso':'Run in progress',
 };
 for(const [es,en] of [['Pareja','Pair'],['Doble Pareja','Two Pair'],['Trío','Three of a Kind'],['Escalera','Straight'],['Color','Flush'],['Full','Full House'],['Póker','Four of a Kind'],['Repóker','Five of a Kind'],['Escalera de Color','Straight Flush'],['Carta Alta','High Card'],['Escalera Real','Royal Flush']]){
@@ -1276,10 +1332,10 @@ const JOKER_POOL = [
 ];
 
 /* ---------------- Arte propio (SVG) para cada Joker ---------------- */
-/* ---------------- Ilustraciones de Jokers, consumibles, sobres, vales y ciegas ----------------
+/* ---------------- Ilustraciones de Jokers, consumibles, sobres, vales, ciegas, mazos y etiquetas ----------------
    Dibujos propios a sangre (80×100): fondo con escena, contorno de tinta y volumen.
    Los degradados se crean una vez en el SVG oculto del <body> y se comparten. */
-const { JOKER_ART, CONS_ART, MISC_ART } = (() => {
+const { JOKER_ART, CONS_ART, MISC_ART, BACK_ART, TAG_ART, deckSvg } = (() => {
   const INK='#1b1322', defs=[], seen={};
   const G=(a,b,t='v')=>{ const k=a+b+t; if(!seen[k]){ const id=seen[k]='jg'+defs.length, s=`<stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/>`;
     defs.push(t==='r'?`<radialGradient id="${id}" cx=".5" cy=".42" r=".68">${s}</radialGradient>`:`<linearGradient id="${id}" x1="0" y1="0" x2="${t==='d'?1:0}" y2="${t==='h'?0:1}">${s}</linearGradient>`); } return `url(#${seen[k]})`; };
@@ -1808,8 +1864,60 @@ const { JOKER_ART, CONS_ART, MISC_ART } = (() => {
     +eye(33,43,3.8,.6,.8)+eye(47,43,3.8,-.6,.8)+scowl(40,39,5)+p('M38 45L35.6 52H44.4L42 45Z','#7f94b4',1.4)+l('M32 60Q40 54.6 48 60',INK,2.6)+'</g>'),
   };
 
+  /* ----- Reversos de los 15 mazos (68×94): marco crema, trama y emblema ----- */
+  defs.push('<clipPath id="jBk"><rect x="5.5" y="5.5" width="57" height="83" rx="4.5"/></clipPath>');
+  const CR='#f6ecd2', twice=c=>c+`<g transform="rotate(180 34 47)">${c}</g>`, line=(d,w=1.4,a=.8)=>l(d,CR,w,a);
+  const back=(c,cd,inside)=>({ c, dark:cd, art:`<rect width="68" height="94" rx="8" fill="${CR}"/><rect x="3" y="3" width="62" height="88" rx="6" fill="${G(c,cd,'d')}"/><g clip-path="url(#jBk)">${inside}</g><rect x="5.5" y="5.5" width="57" height="83" rx="4.5" fill="none" stroke="${CR}" stroke-width="1.5" opacity=".85"/><rect x="1" y="1" width="66" height="92" rx="7.4" fill="none" stroke="${INK}" stroke-width="2"/>` });
+  const medal=(c,r=17)=>d(34,47,r+3,CR)+d(34,47,r+1,INK)+d(34,47,r,c);
+  const BACKS={
+  rojo: back('#d8323c','#96141f', q([...Array(11)].flatMap((_,r)=>[...Array(6)].map((_,k)=>{ const x=k*12+(r%2?6:0)+2, y=r*9+2; return `M${x} ${y-6}L${x+4} ${y}L${x} ${y+6}L${x-4} ${y}Z`; })).join(''),'#fff',.11)+medal('#b01c28')+p('M34 33L45 47L34 61L23 47Z',CR,1.8)+q('M34 40L39.6 47L34 54L28.4 47Z','#b01c28')+twice(line('M12 14Q22 12 26 22M56 14Q46 12 42 22')+d(34,19,2.6,CR))),
+  azul: back('#3a86dc','#143a86', [...Array(12)].map((_,i)=>line(`M${i%2?-4:-10} ${8+i*7.4}q6 -6 12 0t12 0t12 0t12 0t12 0t12 0`,1.5,.32)).join('')+medal('#1c54a8')+p('M34 32Q45 45 45 51A11 11 0 0 1 23 51Q23 45 34 32Z',G('#d8f4ff','#6ab8f0'),1.8)+q('M28 50Q28 56 33 58Q26 58 26 51Z','#fff',.9)+twice(line('M34 25V12M28 18Q28 24 34 24Q40 24 40 18M31 14H37',1.8))),
+  amarillo: back('#ffcf4a','#d98a16', rays(34,47,18,'#fff',.28)+[...Array(12)].map((_,i)=>`<g transform="rotate(${i*30} 34 47)">${p('M31 28L34 18L37 28Z','#fff3b8',1.3)}</g>`).join('')+o(34,47,16,'#ffbe2e',2)+`<circle cx="34" cy="47" r="11.6" fill="none" stroke="#a8690f" stroke-width="1.4"/>`+txt(34.4,55,22,'#8a4a08','$')+twice(coin(13,14,4.4)+coin(55,14,4.4))),
+  verde: back('#3faa5c','#125a34', twice([[14,16,-30],[54,16,30],[34,14,0],[12,34,-60],[56,34,60]].map(([x,y,r])=>at(x,y,1,r,q('M0 8Q-7 0 0 -9Q7 0 0 8Z','#bff0a8',.5)+l('M0 8V-6','#0f4a2a',1,.6))).join(''))+medal('#176a3c')+[0,90,180,270].map(r=>at(34,46,.62,r,p('M0 -1C-15 -7 -16 -22 -7 -22Q-2 -22 0 -17Q2 -22 7 -22C16 -22 15 -7 0 -1Z','#7fe08a',2.2))).join('')+l('M35 49Q36 56 41 59',INK,2.6)),
+  negro: back('#3a3f52','#10121c', dots('14,16 52,12,1.4 20,30 56,34,1.3 11,60,1.4 24,78 50,82,1.4 58,64 40,20','#fff',.85)+twice(line('M10 26L26 10M10 34L34 10',1,.35))+medal('#1a1d2c')+p('M39 33A15 15 0 1 0 47 55A13 13 0 0 1 39 33Z',G('#fff6d0','#e0b85a'),1.8)+spark(44,43,6,'#fff')),
+  mago: back('#8a56dc','#3a1a86', twice(spark(15,17,7,'#ffe27a')+spark(53,16,4.6,'#fff')+spark(29,20,3,'#fff')+line('M10 30Q34 20 58 30',1.2,.5))+medal('#4a249c',18)+p('M20 58Q34 50 49 58Q42 64 34 64Q26 64 20 58Z','#2a1660',1.8)+p('M25 56L30 34Q40 28 45 36Q39 36 40 42L44 56Q34 51 25 56Z','#5a7af0',1.8)+p('M24 55Q34 49.6 44.6 55L45 59Q34 54 23 59Z','#ffc83a',1.4)+spark(34,45,5,'#ffe27a')),
+  nebulosa: back('#5a4ac0','#141246', `<ellipse cx="34" cy="47" rx="36" ry="17" fill="#ff8ad8" opacity=".3" transform="rotate(-38 34 47)"/><ellipse cx="34" cy="47" rx="26" ry="10" fill="#8ae8ff" opacity=".4" transform="rotate(-38 34 47)"/>`+twice(l('M34 47Q46 34 54 44Q60 60 40 70Q16 76 9 52','#ffc8f0',3,.75)+l('M34 47Q43 38 49 46Q52 57 38 62','#c8f4ff',2,.9))+d(34,47,8,'#fff',.4)+d(34,47,4.6,'#fffbe0')+dots('13,13,1.4 28,18 54,12 58,28,1.4 12,34 11,78 28,84,1.3 48,80 57,72,1.4','#fff')+spark(48,20,5)+spark(18,72,5)),
+  fantasma: back('#7fc8c8','#2a5a72', twice(line('M8 20Q16 14 22 20T36 20M12 12Q18 8 24 12',1.5,.45))+dots('54,18,1.4 14,32,1.2 56,66,1.4 12,70,1.2','#fff')+p('M18 68V42Q18 25 34 25Q50 25 50 42V68L45 62L39.6 69L34 62.6L28.4 69L23 62Z',G('#ffffff','#b8dcec'),2)+e(28,42,3.6,5,INK,0)+e(40,42,3.6,5,INK,0)+d(29.2,40,1.2,'#8ff0ff')+d(41.2,40,1.2,'#8ff0ff')+e(34,52,3.4,4.4,INK,0)+d(23.6,49,2.4,'#ff9ac0',.7)+d(44.4,49,2.4,'#ff9ac0',.7)),
+  abandonado: back('#a08a6a','#5a4430', twice(line('M4 4L30 30M4 18Q14 16 18 4M4 30Q20 26 28 4M4 42Q28 36 40 4M4 4L14 38M4 4L40 12',1.1,.55))+medal('#6a5038',18)+`<g transform="rotate(-14 34 47)">${p('M21 57L19 38L27 45L31 34L34.4 43L31 48L36 52L33 57Z',G('#ffe08a','#b8801e'),1.8)}</g><g transform="translate(3 3) rotate(12 34 47)">${p('M36 57L38.6 51.6L34.6 47L37.6 41L38 34L42 45L49 38L47 57Z',G('#ffe08a','#b8801e'),1.8)}</g>`+d(27,60,1.3,'#ffe08a')+d(42,63,1.6,'#ffe08a')),
+  ajedrez: back('#c8303a','#a01c28', q([...Array(11)].flatMap((_,r)=>[...Array(7)].map((_,k)=>(r+k)%2?`M${2.5+k*9} ${.5+r*9}h9v9h-9Z`:'')).join(''),'#1a2458')+medal(CR,18)+q('M34 29A18 18 0 0 1 34 65Z','#1a2458')+at(25.6,47,.86,0,p(heart,'#d3222e',1.7))+at(42.6,47,.82,0,p(spade,CR,1.7))),
+  zodiaco: back('#2f6a8a','#0f2444', dots('12,12 56,14 10,46 58,48 13,82 55,80','#fff')+`<circle cx="34" cy="47" r="25" fill="none" stroke="${CR}" stroke-width="1.6"/><circle cx="34" cy="47" r="18" fill="#12305a" stroke="${CR}" stroke-width="1.6"/>`+[...Array(12)].map((_,i)=>`<g transform="rotate(${i*30} 34 47)">${line('M34 22V29',1.4,.9)}${`<g transform="rotate(15 34 47)">${d(34,25.4,1.6,i%2?'#ffd75a':'#8fe0ff')}</g>`}</g>`).join('')+l('M24 52L29 42L37 45L43 38M37 45L41 55','#8fe0ff',1.3)+dots('24,52,2 29,42,2.4 37,45,2 43,38,2.6 41,55,2.2','#fff6c8')+twice(p('M34 7L37.6 13L34 19L30.4 13Z','#ffd75a',1.2))),
+  pintado: back('#f4ead6','#d8c4a0', [['M8 10Q20 2 28 12Q36 22 24 30Q10 36 6 24Q2 16 8 10Z','#ef3d45'],['M46 8Q60 8 62 22Q62 36 50 34Q38 34 38 22Q38 10 46 8Z','#3a9ae8'],['M10 62Q22 54 28 66Q34 80 20 86Q6 88 5 76Q4 66 10 62Z','#3fae5c'],['M44 60Q58 56 64 68Q66 84 52 86Q38 86 38 74Q38 64 44 60Z','#8a45d6'],['M24 36Q38 28 46 40Q52 54 38 60Q22 62 18 50Q18 40 24 36Z','#ffb02e']].map(([t,c])=>p(t,c,1.7)).join('')+dots('34,8,2.2 32,28,1.8 8,46,2.4 60,46,2.6 34,74,2.4 14,40,1.6 54,52,1.6','#ef3d45')+at(35,50,1,38,b(-2.4,2,4.8,28,'#a8683a',2,1.6)+b(-4,-4,8,7,'#dfe7ee',1,1.6)+p('M-4 -4Q-7 -12 0 -21Q7 -12 4 -4Z','#8a45d6',1.6))),
+  gemelo: back('#e0703a','#8a2a4a', q('M-4 98L72 -4V98Z','#2a5a9c',.85)+line('M-4 98L72 -4',2,.9)+twice(at(27,29,1,-14,p('M-13 -12Q0 -17 13 -12V1Q11 14 0 17Q-11 14 -13 1Z','#fff6e4',1.9)+q('M-9 -3Q-5.6 -7 -2 -3Q-5.6 0 -9 -3ZM2 -3Q5.6 -7 9 -3Q5.6 0 2 -3Z',INK)+q('M-7 5Q0 9.6 7 5Q5 12 0 12Q-5 12 -7 5Z','#c0303a')))),
+  plasma: back('#d8405a','#3a1a6a', q('M-4 -4H72L-4 98Z','#2a6ae0',.85)+twice(l('M8 14L18 20L14 26L26 32M50 10L46 20L54 24L46 32','#e6f6ff',1.8,.8))+medal('#2a1454',18)+`<path d="M34 30A17 17 0 0 0 34 64Q26 56 34 47T34 30Z" fill="#3a9aff"/><path d="M34 30A17 17 0 0 1 34 64Q26 56 34 47T34 30Z" fill="#ff5060"/>`+p('M38 31L26 49H33L29 63L43 44H35.6Z','#fff3a8',1.8)),
+  caotico: back('#4a8a8a','#6a2a5a', [[13,15,20,'#ff6a6a',heart],[52,14,-25,CR,spade],[14,42,-12,'#ffb03a',diam],[56,40,40,'#8fe08a',club],[13,72,28,CR,club],[53,76,-18,'#ff6a6a',heart],[34,82,8,'#8fd0ff',spade],[33,12,160,'#ffb03a',diam]].map(([x,y,r,c,s])=>at(x,y,.66,r,p(s,c,2))).join('')+at(34,47,1,-12,b(-14,-14,28,28,'#fffaf0',6,2.2)+txt(.6,9,27,'#8a2a6a','?'))+d(24,63,2,'#ffe27a')+d(46,31,2,'#ffe27a')),
+  };
+  // mazo apilado: dos cartas debajo y el reverso encima
+  const deckSvg=id=>{ const k=BACKS[id]||BACKS.rojo; return `<svg viewBox="0 0 86 112" preserveAspectRatio="xMidYMid meet">`+[14,11,8,5].map(n=>`<rect x="${n+1}" y="${n+1}" width="66" height="92" rx="7.4" fill="${n%2?'#d9ccab':'#f6ecd2'}" stroke="${INK}" stroke-width="1.8"/>`).join('')+`<g transform="translate(3 3)">${k.art}</g></svg>`; };
+
+  /* ----- Etiquetas por saltar ciega: marbete con cordel y dibujo ----- */
+  const label=(c,cd,ico)=>`<svg viewBox="0 0 56 62">${l('M28 11Q20 1 28 1Q36 1 28 11','#e8d8a8',2)}${p('M17 5H39L52 18V54Q52 59 47 59H9Q4 59 4 54V18Z',G(c,cd),2.4)}<path d="M18 8.4H38L48.6 19V53.6Q48.6 55.6 46.6 55.6H9.4Q7.4 55.6 7.4 53.6V19Z" fill="none" stroke="#fff" stroke-width="1.2" opacity=".45"/>${d(28,11.4,3.6,INK)}${d(28,11.4,1.8,'#e8d8a8')}<g transform="translate(28 36.5)">${ico}</g></svg>`;
+  const jcard=(f,hat,mark='')=>b(-11,-14.5,22,30,f,2.6,1.9)+p('M-7 3Q-9 -7 -3 -4L0 -10L3 -4Q9 -7 7 3Z',hat,1.5)+d(-7,3,1.7,'#ffd75a')+d(7,3,1.7,'#ffd75a')+d(0,-10,1.7,'#ffd75a')+b(-6,4,12,5,'#ffe3c4',2,1.3)+mark;
+  const TAGS_ART={
+  verde: label('#8fe0a0','#2f8a52', jcard('#fff8ea','#2f9a5a',spark(11,-12,6,'#fff3a8'))),
+  rara: label('#ff9a8a','#b8283a', jcard('#fff8ea','#d3222e',spark(11,-12,7,'#fff3a8')+spark(-12,10,4.6,'#fff'))),
+  foil: label('#8ac4ff','#2a5ab8', jcard(G('#e4f2ff','#6aa8f0','d'),'#2a5ab8',q('M-11 6L11 -12V-6L-11 12Z','#fff',.6))),
+  holo: label('#ffb0e0','#b83a86', jcard(G('#ffd0ec','#8af0f0','d'),'#b83a86',l('M-9 -8H9M-9 0H9M-9 12H9','#fff',1.3,.7))),
+  poly: label('#d0b0ff','#6a3ab8', ['#ff6b6b','#ffb84d','#7fe08a','#5fc0f0'].map((c,i)=>q(`M${-11+i*5.5} -14.5h5.5v30h-5.5Z`,c)).join('')+`<g opacity=".999">${jcard('none','#6a3ab8')}</g>`),
+  hucha: label('#ffd98a','#c07a1e', p('M-8 -8Q-16 0 -14 9Q-12 16 0 16Q12 16 14 9Q16 0 8 -8Z','#c98a4a',2)+p('M-7 -15Q0 -11 7 -15L6 -8H-6Z','#c98a4a',1.8)+l('M-7 -8H7','#ef3d45',2.6)+txt(.4,10,14,'#fff6c8','$25',2.6)),
+  vale: label('#b0e8d8','#2f8a7a', at(0,1,1,-10,p('M-16 -9H16V-3Q12 0 16 3V10H-16V3Q-12 0 -16 -3Z','#ffd75a',2)+l('M-7 -6V7',INK,1.4,.6)+txt(4.6,5.4,14,'#8a4a08','+1'))),
+  jefe: label('#c0a0b8','#6a2a4a', o(0,0,10.5,'#ef3d45',2)+l('M-7 -4L-2 -1.6M7 -4L2 -1.6',INK,2)+d(-3.8,1.2,1.7,'#fff')+d(3.8,1.2,1.7,'#fff')+l('M-3.4 6Q0 3.6 3.4 6',INK,1.8)+l('M-14 5A15 15 0 0 1 -5 -14M14 -5A15 15 0 0 1 5 14','#fff',2.4)+q('M-7 -18L0 -14.6L-5.6 -9.6ZM7 18L0 14.6L5.6 9.6Z','#fff')),
+  meteoro: label('#8aa8ff','#28348a', `<g transform="translate(-26 -23.5) scale(.65)">${ring(34,9,-18,'#ffe9b0',6,'back')}${o(40,39,20,'#e8703a',2.6)}${ring(34,9,-18,'#ffe9b0',6)}</g>`+spark(12,-11,5)+spark(-12,12,5)),
+  fiesta: label('#ffc06a','#b8501e', p('M0 -4Q-6 -16 -14 -9Q-16 -2 -12 2ZM0 -4Q6 -16 14 -9Q16 -2 12 2Z','#8a45d6',1.8)+o(-14,1,2.4,'#ffd75a',1.3)+o(14,1,2.4,'#ffd75a',1.3)+p('M-9 -2H9V5Q8 14 0 16Q-8 14 -9 5Z','#fff8ea',1.9)+d(-3.8,4,1.6,INK)+d(3.8,4,1.6,INK)+p('M-5 8Q0 11 5 8Q3 13 0 13Q-3 13 -5 8Z','#d3222e',1.1)),
+  ouija: label('#a8f0e0','#2a7a78', p('M-10 14V-3Q-10 -14 0 -14Q10 -14 10 -3V14L6 10L3 14.6L0 10.6L-3 14.6L-6 10Z','#fff',1.9)+e(-3.8,-3,2,3,INK,0)+e(3.8,-3,2,3,INK,0)+e(0,3.6,1.8,2.2,INK,0)),
+  jornal: label('#a0ccff','#2a62b8', [[-9,-18],[0,0],[9,18]].map(([x,r])=>at(x,1-Math.abs(x)*-.2,1,r,b(-6,-12,12,19,'#fff8ea',1.6,1.6))).join('')+coin(0,9,7.4)+txt(.3,13,11,'#8a4a08','$')),
+  chatarra: label('#c8d0c0','#5a6a5a', p('M-10 -6H10L8 15H-8Z','#8a9aa8',2)+b(-12,-10,24,5,'#b8c6d2',1.6,1.8)+l('M-4 -10V-13H4V-10',INK,2)+l('M-4 -2L-3.4 11M4 -2L3.4 11','#4a5a6a',1.6)+at(0,5,1,0,coin(0,0,6)+txt(.3,3.6,10,'#8a4a08','$'))),
+  cupon: label('#ffb0b8','#c83a5a', p([...Array(20)].map((_,i)=>{ const a=i*Math.PI/10, r=i%2?12.5:16.5; return (i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1); }).join('')+'Z','#ffe27a',2)+txt(.4,5.6,17,'#b8283a','$0')),
+  doble: label('#ffe08a','#b8861e', at(-5,-3,1,-10,b(-9,-11,18,22,'#fff8ea',2.4,1.8))+at(5,3,1,8,b(-9,-11,18,22,'#ffb84a',2.4,1.8)+txt(.4,5,14,'#fff','×2',2.4))),
+  malabar: label('#c0f090','#4a8a2a', l('M-13 8Q0 -24 13 8','#fff',1.6,.7)+o(-12,6,5.4,'#ef3d45',1.8)+o(0,-10,5.4,'#3a9ae8',1.8)+o(12,6,5.4,'#ffc83a',1.8)+txt(.4,14,13,'#fff','+3',2.4)),
+  dado: label('#d0c0ff','#5a4ab0', at(0,1,1,-14,b(-12,-12,24,24,'#fffaf0',5,2.1)+dots('-6,-6,2.4 6,-6,2.4 0,0,2.4 -6,6,2.4 6,6,2.4','#b8283a'))),
+  refuerzo: label('#a8e0f0','#2a7a9c', at(-6,-1,.82,-14,jcard('#fff8ea','#3a86dc'))+at(6,1,.82,12,jcard('#fff8ea','#ef8a2e'))+txt(.4,16,13,'#fff','+2',2.6)),
+  atajo: label('#ffd0a0','#c8622a', p('M-15 -11L-3 0L-15 11V4L-10 0L-15 -4ZM-3 -11L9 0L-3 11V4L2 0L-3 -4Z','#fff8ea',1.8)+coin(11,9,5.6)),
+  orbital: label('#b8a8ff','#4a3a9c', `<ellipse rx="16" ry="6.4" cy="3" fill="none" stroke="#ffe9b0" stroke-width="2.4" transform="rotate(-20)"/>`+o(0,3,8.6,'#5ab8e8',1.9)+p('M0 -18L7 -10H3V-3H-3V-10H-7Z','#7fe08a',1.7)),
+  doblon: label('#fff0a0','#c8961e', coin(-5,5,8.6)+coin(5,-4,9.6)+txt(5.4,.4,12,'#8a4a08','$')+txt(-6,15,12,'#fff','×2',2.6)),
+  };
+
   const host=document.getElementById('inkH'); if(host) host.parentNode.insertAdjacentHTML('beforeend',defs.join(''));
-  return { JOKER_ART:A, CONS_ART:B, MISC_ART:C };
+  return { JOKER_ART:A, CONS_ART:B, MISC_ART:C, BACK_ART:BACKS, TAG_ART:TAGS_ART, deckSvg };
 })();
 /* ---------------- Arte propio (SVG): consumibles, sobres, vales, ciegas y marcas ---------------- */
 const ICON_ART = (() => {
@@ -1945,8 +2053,7 @@ const VOUCHER_POOL = [
 
 /* ---------------- Estado del juego ---------------- */
 let S;
-function newGame(){
-  S = {
+const newRun = () => ({
     ante:1, round:1,
     money:4,
     handsBase:4, discardsBase:3,
@@ -1965,17 +2072,25 @@ function newGame(){
     rerollDiscount:0, interestCap:5, shopSlots:3,
     weakSuit:null,
     phase:'ciega', cash:null, pack:null,
+    deckId:'rojo', jokerMax:5, consMax:2, roundHand:0,
+    tags:[], plan:null, lastBoss:null, // etiquetas guardadas y lo que trae el ante
+    skips:0, handsPlayed:0, unusedDiscards:0, played:{},
     busy:false,
-  };
+  });
+function newGame(deckId='rojo'){
+  S = newRun();
+  const deck=findById(DECKS,deckId); S.deckId=deckId;
   for(const h of HAND_ORDER) S.handLevels[h]=1;
-  S.deck = freshDeck();
+  S.deck = deck.cards ? deck.cards() : freshDeck();
+  if(deck.apply) deck.apply(S);
+  S.hands=S.handsBase; S.discards=S.discardsBase;
 }
 
 /* Objetivos por ante y ciega (crecimiento tipo roguelike) */
 const ANTE_BASE = [0,300,800,2000,5000,11000,20000,35000,50000];
 function targetFor(ante, blindType){
   const base = ANTE_BASE[Math.min(ante, ANTE_BASE.length-1)] || (ANTE_BASE[ANTE_BASE.length-1]*Math.pow(1.6,ante-8));
-  const mult = blindType==='small'?1 : blindType==='big'?1.5 : 2;
+  const mult = (blindType==='small'?1 : blindType==='big'?1.5 : 2)*(S.deckId==='plasma'?2:1);
   return Math.round(base*mult);
 }
 
@@ -2175,9 +2290,10 @@ function render(){
   if(tok._ic!==ic){ tok._ic=ic; tok.className='tok-'+S.blindType; const c=$('blindCoin'); c.innerHTML = MISC_ART[ic] || ''; c.animate([{transform:'perspective(300px) rotateY(720deg) scale(.7)'},{transform:'perspective(300px) rotateY(0deg) scale(1)'}],{duration:ms(620),easing:'cubic-bezier(.2,.8,.3,1)'}); }
   $('roundscore').textContent = num(Math.floor(S.roundScore)); fitScore(); setGoal();
   $('jokerCount').textContent = S.jokers.length;
-  $('consCount').textContent = S.consumables.length;
+  $('consCount').textContent = S.consumables.length; $('jokerMax').textContent=S.jokerMax; $('consMax').textContent=S.consMax;
+  renderTags();
   // mazo
-  const ds=$('deckStack'); if(ds && !ds.firstChild) ds.innerHTML = deckStackSvg();
+  const ds=$('deckStack'); if(ds._id!==S.deckId){ ds._id=S.deckId; ds.innerHTML=deckSvg(S.deckId); document.body.style.setProperty('--bk',BACK_ART[S.deckId].c); }
   const remain = (S.drawPile!=null) ? S.drawPile.length : (S.deck?S.deck.length:0);
   const total = S.deck ? S.deck.length : 0;
   if($('deckRemain')) $('deckRemain').textContent = remain;
@@ -2194,22 +2310,6 @@ function render(){
 /* pinta dibujada en SVG (hereda color via currentColor) */
 function suitSvg(suit){ return `<svg class="sv" viewBox="0 0 100 100"><path d="${SUIT_PATH[suit.id]}"/></svg>`; }
 /* reverso de carta (mazo apilado) dibujado en SVG */
-function deckStackSvg(){
-  const card = (x,y,top)=>{
-    let s = `<rect x="${x}" y="${y}" width="68" height="94" rx="9" fill="${top?'#b7222e':'#8a1a22'}" stroke="${top?'#f3ead3':'#6f141b'}" stroke-width="${top?3:2}"/>`;
-    if(top){
-      s += `<rect x="${x+6}" y="${y+6}" width="56" height="82" rx="6" fill="none" stroke="#f3ead3" stroke-width="1.5" opacity=".8"/>`;
-      const cx=x+34, cy=y+47;
-      s += `<circle cx="${cx}" cy="${cy}" r="15" fill="none" stroke="#f3ead3" stroke-width="2" opacity=".85"/>`;
-      s += `<path d="M${cx} ${cy-11} L${cx+11} ${cy} L${cx} ${cy+11} L${cx-11} ${cy} Z" fill="#f3ead3"/>`;
-      s += `<path d="M${cx} ${cy-6} L${cx+6} ${cy} L${cx} ${cy+6} L${cx-6} ${cy} Z" fill="#b7222e"/>`;
-      for(const [dx,dy] of [[0,-30],[0,30],[-24,0],[24,0]]) s += `<circle cx="${cx+dx}" cy="${cy+dy}" r="2.4" fill="#f3ead3" opacity=".8"/>`;
-    }
-    return s;
-  };
-  return `<svg viewBox="0 0 86 112" preserveAspectRatio="xMidYMid meet">`
-    + card(12,12,false) + card(8,8,false) + card(4,4,true) + `</svg>`;
-}
 /* Figuras (J, Q, K): media figura dibujada y girada 180°, como en una baraja impresa.
    Cada palo tiene sus telas; el contorno oscuro y las sombras le dan aspecto de grabado. */
 const CLOTH = {
@@ -2366,7 +2466,7 @@ function renderHand(){
     if(!el){ el=cardEl(c,'hand'); el._sig=sig; handEls.set(c.uid,el); fresh.push(el); }
     else if(el._sig!==sig){ el._sig=sig; FX.morph(el,changed++,()=>{ paintCard(el,c); el.classList.toggle('nulled', isNulled(c)); }); }
     // abanico: rotación + arco vertical (bordes más abajo)
-    const off = n>1 ? (i-mid) : 0;
+    const off = (i-mid)*Math.min(1,7/Math.max(1,n-1)); // el abanico no se abre más con manos de 9 o más
     el.style.setProperty('--rot', (off*2.2).toFixed(2)+'deg');
     el.style.setProperty('--dy', (Math.pow(Math.abs(off),1.35)*2.6).toFixed(1)+'px');
     el.style.setProperty('--delay', (i*0.14).toFixed(2)+'s'); // balanceo desfasado (ola)
@@ -2375,6 +2475,8 @@ function renderHand(){
     els.push(el);
   });
   placeChildren(h,els);
+  // manos grandes o ventanas estrechas: las cartas se solapan más en vez de saltar de línea
+  if(n>1) h.style.setProperty('--ov', Math.min(-9,(h.clientWidth-($('deckpile').offsetWidth?170:16)-n*els[0].offsetWidth)/(n-1)).toFixed(1)+'px');
   els.forEach(el=>{ if(!fresh.includes(el)) FX.settle(el); });
   fresh.forEach((el,i)=>FX.deal(el,i));
 }
@@ -2493,7 +2595,7 @@ function sortHand(mode){
   renderHand();
 }
 function drawUpTo(){
-  while(S.hand.length < S.handSize && S.drawPile.length>0){
+  while(S.hand.length < S.handSize+S.roundHand && S.drawPile.length>0){
     S.hand.push(S.drawPile.pop());
   }
   sortHand(S._sortMode||'rank');
@@ -2503,7 +2605,7 @@ function drawUpTo(){
 function startRound(){
   S.roundScore=0;
   S.hands=S.handsBase; S.discards=S.discardsBase;
-  S.handTypesThisRound=[]; S.usedDiscards=0;
+  S.handTypesThisRound=[]; S.usedDiscards=0; S.roundHand=0; useTags('ronda');
   S.selected.clear();
   // boss effects que modifican manos/descartes
   if(S.bossEffect==='menos_mano') S.hands=Math.max(1,S.handsBase-1);
@@ -2588,10 +2690,12 @@ async function playHand(){
     if(j.onHand) j.onHand({...ctxBase, joker:j});
     if(j.edition && EDITIONS[j.edition]) EDITIONS[j.edition].apply({...ctxBase, joker:j});
   });
+  // Mazo de Plasma: las dos cajas se reparten a partes iguales
+  if(S.deckId==='plasma'){ chips=mult=Math.floor((chips+mult)/2); note('plasma',0); }
   const gained = Math.floor(chips*mult), before = S.roundScore;
   S.roundScore += gained;
   S.handTypesThisRound.push(ev.type);
-  S.hands--;
+  S.hands--; S.handsPlayed++; S.played[ev.type]=(S.played[ev.type]||0)+1;
   if(runActive){ PROFILE.hands++; if(gained>PROFILE.best) PROFILE.best=gained; saveProfile(); saveRun(); }
 
   // --- reproducción ---
@@ -2612,6 +2716,7 @@ async function playHand(){
     else if(st.k==='xmult'){ FX.label(at,'×'+fmtNum(st.n),'xmult',below); setBox('multBox',st.mult,1.6); Sound.xmult(i); FX.shake(4); if(at){ const c=FX.center(at); FX.burst(c.x,c.y,{n:14,cols:['#ff5f5f','#ffcf4a','#fff'],spd:230}); } }
     else if(st.k==='money'){ FX.label(at,'+$'+st.n,'money',below); Sound.coin(0,i%6); if(at){ const c=FX.center(at); FX.burst(c.x,c.y,{n:9,kind:'coin',cols:['#ffcf4a','#ffe9a0'],spd:200}); } }
     else if(st.k==='again'){ FX.label(at,T('¡Otra vez!'),'again',below); Sound.select(); }
+    else if(st.k==='plasma'){ setBox('chipBox',st.chips,1.6); setBox('multBox',st.mult,1.6); FX.label($('calcrow'),T('Equilibrio'),'xmult',true); Sound.xmult(i); FX.shake(5); }
     else { FX.label(at,T('Anulada'),'nul',below); Sound.dull(); }
     // cuanto más se pasa del objetivo, más alto el fuego
     const heat=(before+st.chips*st.mult)/S.target;
@@ -2689,22 +2794,27 @@ function winRound(){
   S.busy=true; Sound.win(); FX.confetti();
   // recompensa: base por tipo de ciega + $1 por mano restante + interés + jokers
   const blindReward = S.blindType==='small'?3 : S.blindType==='big'?4 : 5;
-  const handsReward = S.hands; // $1 por mano no usada
+  const green = S.deckId==='verde', handsReward = S.hands*(green?2:1), discReward = green?S.discards:0; // $1 por mano no usada
+  S.unusedDiscards+=S.discards;
   let interestCap = S.interestCap || 5;
   for(const j of S.jokers) if(j.passiveInterestCap) interestCap=Math.max(interestCap,j.passiveInterestCap);
-  const interest = Math.min(interestCap, Math.floor(S.money/5));
+  const interest = green ? 0 : Math.min(interestCap, Math.floor(S.money/5));
   // cartas de oro
   let goldReward=0;
   for(const c of S.hand) if(c.enh==='oro'){ goldReward+=3; FX.label(handEls.get(c.uid),'+$3','money'); }
 
   const moneyBefore=S.money;
-  S.money += blindReward + handsReward + interest + goldReward;
+  let tagReward=0; const boss=S.blindType==='boss';
+  if(boss) S.tags=S.tags.filter(t=>t.id!=='hucha' || !(tagReward+=25));
+  S.money += blindReward + handsReward + discReward + interest + goldReward + tagReward;
   for(const j of S.jokers) if(j.onBlindWin) j.onBlindWin(S);
 
-  const jokerReward = S.money-moneyBefore-blindReward-handsReward-interest-goldReward;
-  const rows=[['Ciega superada',blindReward],['Manos restantes (×$1)',handsReward],['Interés',interest]];
+  const jokerReward = S.money-moneyBefore-blindReward-handsReward-discReward-interest-goldReward-tagReward;
+  const rows=[['Ciega superada',blindReward],[green?'Manos restantes (×$2)':'Manos restantes (×$1)',handsReward], green?['Descartes restantes (×$1)',discReward]:['Interés',interest]];
   if(goldReward) rows.push(['Cartas de Oro',goldReward]);
   if(jokerReward) rows.push(['Jokers',jokerReward]);
+  if(tagReward) rows.push(['Saco Escondido',tagReward]);
+  if(boss && S.deckId==='gemelo') gainTag({id:'doble'});
   S.phase='premio'; S.cash={rows,moneyBefore,total:S.money};
   // la mano vuelve al mazo y, tras la fanfarria, sale el recuento
   setTimeout(()=>{ FX.exit='deck'; S.hand=[]; S.drawPile=S.deck.slice(); renderHand(); Sound.sort(); }, ms(350));
@@ -2720,6 +2830,7 @@ function showCashout(){
   show('winOverlay'); Sound.muffle(true); rows.forEach((_,i)=>Sound.coin(ms(340+i*170)/1000,i)); Sound.coin(ms(340+rows.length*170)/1000,rows.length+2);
 }
 function loseGame(){
+  $('endDeck').innerHTML='';
   runActive=false; clearRun();
   Sound.lose(); FX.shake(9); ambient('menu',true);
   $('endTitle').textContent=T('Derrota');
@@ -2731,15 +2842,16 @@ function loseGame(){
 /* ---------------- Tienda ---------------- */
 function openShop(){
   hide('winOverlay');
-  S.shop.rerollCost=5; // el coste de reroll se reinicia cada tienda
+  S.shop.rerollCost=5; S.shop.dice=false; // el coste de reroll se reinicia cada tienda
   ambient('tienda');
-  rollShop();
+  rollShop(true);
   S.phase='tienda'; S.cash=null; saveRun();
   show('shopOverlay');
 }
 function ownedJokerIds(){ return new Set(S.jokers.map(j=>j.id)); }
 const CONS_ALL = () => CONSUMABLE_POOL.concat(SPECTRAL_POOL);
-function rollShop(){
+/* fresh: tienda nueva; si no, es un reroll y solo cambian las cartas */
+function rollShop(fresh){
   const owned=ownedJokerIds();
   const avail = JOKER_POOL.filter(j=>!owned.has(j.id));
   shuffle(avail);
@@ -2755,29 +2867,33 @@ function rollShop(){
     items.push({type:'joker', data:j, price, edition});
   }
   // un consumible (tarot/planeta/espectral)
-  const pool=CONS_ALL();
-  const cons = pool[Math.floor(Math.random()*pool.length)];
-  items.push({type:'consumable', data:cons, price:cons.price});
+  const pick = pool => { const c=pool[Math.floor(Math.random()*pool.length)]; items.push({type:'consumable', data:c, price:c.price}); };
+  if(S.deckId==='zodiaco') for(const k of ['tarot','planeta']) pick(CONSUMABLE_POOL.filter(c=>c.kind===k)); else pick(CONS_ALL());
   S.shop.items=items;
+  useTags('items');
+  if(fresh){ rollShelves(); useTags('tienda'); }
+  renderShop();
+  [...document.querySelectorAll(fresh?'#shopOverlay .sitem':'#shopitems .sitem')].forEach((el,i)=>{ FX.drop(el,140+i*75); Sound.drop(ms(300+i*75)/1000); });
+}
+/* sobres y vale: se quedan hasta la próxima tienda */
+function rollShelves(){
   // sobres (incluye espectral ocasional)
   const packs=[
     {type:'pack', id:'pk_joker', kind:'joker', name:'Sobre de Jokers', price:4, count:3, pick:1},
     {type:'pack', id:'pk_celestial', kind:'celestial', name:'Sobre Celestial', price:4, count:3, pick:1},
   ];
-  if(Math.random()<0.5) packs.push({type:'pack', id:'pk_espectral', kind:'espectral', name:'Sobre Espectral', price:5, count:3, pick:1});
+  if(S.deckId==='fantasma' || Math.random()<0.5) packs.push({type:'pack', id:'pk_espectral', kind:'espectral', name:'Sobre Espectral', price:5, count:3, pick:1});
   S.shop.packs=packs;
   // un vale no comprado (si quedan)
   const ownedV=new Set(S.vouchersOwned);
   const vAvail=VOUCHER_POOL.filter(v=>!ownedV.has(v.id)); shuffle(vAvail);
   S.shop.vouchers = vAvail.length ? [vAvail[0]] : [];
-  renderShop();
-  [...document.querySelectorAll('#shopOverlay .sitem')].forEach((el,i)=>{ FX.drop(el,140+i*75); Sound.drop(ms(300+i*75)/1000); });
 }
 /* crea una tarjeta de tienda: etiqueta de precio encima + carta clicable */
 function shopItemCard({art, name, tag, price, cls, edMark, affordable, hint, onBuy, tip}){
   const el=document.createElement('div');
   el.className='sitem '+(cls||'')+(affordable?'':' disabled');
-  el.innerHTML=`${price!=null?`<div class="ptag">$${price}</div>`:''}
+  el.innerHTML=`${price!=null?`<div class="ptag${price?'':' free'}">${price?'$'+price:T('Gratis')}</div>`:''}
     <div class="scard">
       ${edMark?`<div class="sedbadge">${edMark}</div>`:''}
       <div class="jframe sbig">${art}</div>
@@ -2835,7 +2951,7 @@ function renderShop(){
   $('rerollBtn').disabled = S.money<rc;
   FX.money(S.money);
 }
-function rerollPrice(){ return Math.max(1, S.shop.rerollCost - (S.rerollDiscount||0)); }
+function rerollPrice(){ return Math.max(S.shop.dice?0:1, S.shop.rerollCost - (S.rerollDiscount||0)); }
 function buyVoucher(i){
   const v=S.shop.vouchers[i]; if(!v) return;
   if(S.money<v.price){ deny(T('Sin dinero suficiente')); return; }
@@ -2848,13 +2964,13 @@ function buyShopItem(i){
   const it=S.shop.items[i]; if(!it) return;
   if(S.money<it.price){ deny(T('Sin dinero suficiente')); return; }
   if(it.type==='joker'){
-    if(S.jokers.length>=5){ deny(T('Máx. 5 Jokers')); return; }
+    if(S.jokers.length>=S.jokerMax){ deny(T('Máx. {n} Jokers',{n:S.jokerMax})); return; }
     S.money-=it.price;
     const jk=instantiateJoker(it.data);
     if(it.edition) jk.edition=it.edition;
     S.jokers.push(jk);
   } else {
-    if(S.consumables.length>=2){ deny(T('Máx. 2 consumibles')); return; }
+    if(S.consumables.length>=S.consMax){ deny(T('Máx. {n} consumibles',{n:S.consMax})); return; }
     S.money-=it.price;
     S.consumables.push({...it.data});
   }
@@ -2891,18 +3007,18 @@ function openPack(p,saved){
     const owned=ownedJokerIds();
     const avail=JOKER_POOL.filter(j=>!owned.has(j.id)); shuffle(avail);
     opts=avail.slice(0,p.count).map(d=>({type:'joker',data:d}));
-    $('packTitle').textContent=T('Sobre de Jokers');
   } else if(p.kind==='espectral'){
     const sp=SPECTRAL_POOL.slice(); shuffle(sp);
     opts=sp.slice(0,p.count).map(d=>({type:'consumable',data:d}));
-    $('packTitle').textContent=T('Sobre Espectral');
   } else {
     const planets=CONSUMABLE_POOL.filter(c=>c.kind==='planeta'); shuffle(planets);
+    if(S.deckId==='nebulosa'){ const top=Object.entries(S.played).sort((a,b)=>b[1]-a[1])[0]; if(top) planets.sort((a,b)=>(b.hand===top[0])-(a.hand===top[0])); }
     opts=planets.slice(0,p.count).map(d=>({type:'consumable',data:d}));
-    $('packTitle').textContent=T('Sobre Celestial');
   }
   if(saved) opts=saved; // sobre ya abierto en una partida guardada
-  S.phase='sobre'; S.pack={p,opts}; saveRun();
+  if(p.kind==='celestial') shuffle(opts);
+  $('packTitle').textContent=T(p.name);
+  S.phase='sobre'; S.pack={p:{...p},opts:opts.slice()}; saveRun();
   $('packSub').textContent=T('Elige {a}',{a:p.pick});
   packState={pick:p.pick, picked:0};
   const box=$('packItems'); box.innerHTML='';
@@ -2915,14 +3031,14 @@ function openPack(p,saved){
       onBuy:()=>{
         if(packState.picked>=packState.pick) return;
         if(o.type==='joker'){
-          if(S.jokers.length>=5){ deny(T('Máx. 5 Jokers')); return; }
+          if(S.jokers.length>=S.jokerMax){ deny(T('Máx. {n} Jokers',{n:S.jokerMax})); return; }
           S.jokers.push(Object.assign({},d));
         } else {
-          if(S.consumables.length>=2){ deny(T('Máx. 2 consumibles')); return; }
+          if(S.consumables.length>=S.consMax){ deny(T('Máx. {n} consumibles',{n:S.consMax})); return; }
           S.consumables.push({...d});
         }
         Sound.magic();
-        packState.picked++;
+        packState.picked++; S.pack.p.pick--; S.pack.opts=S.pack.opts.filter(x=>x!==o); $('packSub').textContent=T('Elige {a}',{a:packState.pick-packState.picked});
         el.remove();
         if(packState.picked>=packState.pick) closePack();
         render();
@@ -2946,7 +3062,7 @@ function packReveal(p,box){
     el.animate([{translate:dx+'px 0px',scale:'.2',rotate:'0deg',opacity:0},{translate:dx*.5+'px -40px',scale:'.9',rotate:(i-1)*9+'deg',opacity:1,offset:.5},{translate:'0px 0px',scale:'1',rotate:'0deg',opacity:1}],{duration:ms(430),delay:ms(700+i*100),easing:'cubic-bezier(.2,1.1,.4,1)',fill:'backwards'}); Sound.card(ms(760+i*100)/1000); });
   setTimeout(()=>{ box.style.pointerEvents=''; }, ms(1000));
 }
-function closePack(){ S.phase='tienda'; S.pack=null; hide('packOverlay'); show('shopOverlay'); renderShop(); render(); }
+function closePack(){ const from=S.pack&&S.pack.p.from; S.phase='tienda'; S.pack=null; hide('packOverlay'); if(from==='ciega'){ showBlindSelect(); return; } show('shopOverlay'); renderShop(); render(); }
 $('packSkip')?.addEventListener('click', closePack);
 
 /* ---------------- Consumibles: uso ---------------- */
@@ -2998,7 +3114,7 @@ function useConsumable(i){
       toast(msg); done();
       S.selected.clear();
       // si la mano quedó corta (destruir) y estamos en ronda, repón
-      if(!S.busy && S.hand.length < S.handSize && S.drawPile && S.drawPile.length) drawUpTo();
+      if(!S.busy && S.hand.length < S.handSize+S.roundHand && S.drawPile && S.drawPile.length) drawUpTo();
       render(); slotExit='sell'; return;
     }
   }
@@ -3047,43 +3163,47 @@ const BOSS_EFFECTS = [
   {id:'bajas_debiles', name:'El Abismo', desc:'Las cartas del 2 al 8 no dan fichas base.'},
   {id:'objetivo_alto', name:'La Cumbre', desc:'Objetivo ×1.5 adicional.', targetMult:1.5},
 ];
+/* lo que trae el ante: el jefe y la etiqueta de cada ciega que se puede saltar */
+function planAnte(){
+  if(!S.plan || S.plan.ante!==S.ante){ const small=rollTag(); S.plan={ante:S.ante, small, big:rollTag(small.id), skipped:{}}; }
+  if(!S._pendingBoss) S._pendingBoss=rollBoss(S.lastBoss);
+}
+function blindInfo(type){
+  if(type==='small') return {type,name:'Ciega Pequeña',reward:3,desc:'Objetivo estándar.',icon:'b_small',target:targetFor(S.ante,type)};
+  if(type==='big') return {type,name:'Ciega Grande',reward:4,desc:'Objetivo ×1.5.',icon:'b_big',target:targetFor(S.ante,type)};
+  const b=findById(BOSS_EFFECTS,S._pendingBoss);
+  return {type,name:'Ciega Jefe',boss:b.name,reward:5,desc:b.desc,icon:b.id,target:Math.round(targetFor(S.ante,type)*(b.targetMult||1))};
+}
+/* las tres ciegas del ante: la que toca se juega o se salta; las demás se ven */
 function showBlindSelect(){
-  // Determina qué ciega toca. Secuencia: pequeña -> grande -> jefe por ante.
+  S.phase='ciega'; planAnte();
+  if(useTags('sobre')){ hide('blindOverlay'); render(); return; } // al cerrar el sobre se vuelve aquí
   $('boAnte').textContent=S.ante;
-  const box=$('blindselect'); box.innerHTML='';
-  const bt=S.blindType; // la próxima a jugar
-  let opt;
-  if(bt==='small') opt={type:'small',name:'Ciega Pequeña',reward:3,desc:'Objetivo estándar.',icon:'b_small',canSkip:true};
-  else if(bt==='big') opt={type:'big',name:'Ciega Grande',reward:4,desc:'Objetivo ×1.5.',icon:'b_big',canSkip:true};
-  else {
-    const eff=BOSS_EFFECTS.find(b=>b.id===S._pendingBoss) || BOSS_EFFECTS[Math.floor(Math.random()*BOSS_EFFECTS.length)];
-    S._pendingBoss=eff.id;
-    S._pendingTargetMult=eff.targetMult||1;
-    opt={type:'boss',name:'Ciega Jefe',boss:eff.name,reward:5,desc:eff.desc,icon:eff.id,canSkip:false};
-  }
-  let target=targetFor(S.ante, opt.type);
-  if(opt.type==='boss') target=Math.round(target*(S._pendingTargetMult||1));
-  const el=document.createElement('div');
-  el.className='blindopt'+(opt.type==='boss'?' boss':'');
-  el.innerHTML=`<div class="bicon">${MISC_ART[opt.icon]}</div>
-    <div class="bn">${T(opt.name)}${opt.boss?': '+T(opt.boss):''}</div>
-    <div class="bt">${num(target)}</div>
-    <div class="br">${T('Recompensa: ${n}',{n:opt.reward})}</div>
-    <div class="bd">${T(opt.desc)}</div>
-    <button>${T('Jugar')}</button>
-    ${opt.canSkip?`<button class="skip">${T('Saltar (+$2)')}</button>`:''}`;
-  el.querySelector('button').addEventListener('click',()=>beginBlind(opt,target));
-  const sk=el.querySelector('.skip');
-  if(sk) sk.addEventListener('click',()=>skipBlind());
-  box.appendChild(el);
-  S.phase='ciega'; saveRun();
+  const box=$('blindselect'), order=['small','big','boss'], now=order.indexOf(S.blindType); box.innerHTML='';
+  order.forEach((type,i)=>{
+    const opt=blindInfo(type), tag=type!=='boss' && S.plan[type], el=document.createElement('div');
+    el.className=`blindopt ${type} ${i<now?'past':i===now?'now':'next'}`;
+    el.innerHTML=`<div class="bstate">${T(i<now?(S.plan.skipped[type]?'Saltada':'Superada'):i===now?'Te toca':'Próxima')}</div>
+      <div class="bicon">${MISC_ART[opt.icon]}</div>
+      <div class="bn">${T(opt.boss||opt.name)}</div>
+      <div class="bt">${num(opt.target)}</div>
+      <div class="br">${T('Recompensa: ${n}',{n:opt.reward})}</div>
+      <div class="bd">${T(opt.desc)}</div>
+      ${i===now?`<button class="play">${T('Jugar')}</button>`:''}
+      ${tag&&i>=now?`<div class="bskip"><small>${T('Si la saltas')}</small><div class="btag"><span><b>${T(tagDef(tag).name)}</b><em>${tagText(tag)}</em></span></div>${i===now?`<button class="skip">${T('Saltar ciega')}</button>`:''}</div>`:''}`;
+    if(tag&&i>=now) el.querySelector('.btag').prepend(tagEl(tag));
+    if(i===now){ el.querySelector('.play').addEventListener('click',()=>beginBlind(opt,opt.target)); el.querySelector('.skip')?.addEventListener('click',skipBlind); }
+    box.appendChild(el);
+  });
+  render();
   ambient('ronda',true);
   show('blindOverlay'); Sound.chipspin();
 }
 function beginBlind(opt,target){
   S.blindType=opt.type; S.blindName=opt.name; S.target=target;
   S.bossEffect = opt.type==='boss' ? S._pendingBoss : null;
-  S._pendingBoss=null; S.phase='ronda';
+  if(S.bossEffect){ S.lastBoss=S.bossEffect; S._pendingBoss=null; }
+  S.phase='ronda';
   S.weakSuit = null;
   if(S.bossEffect==='palo_debil'){
     const s=SUITS[Math.floor(Math.random()*SUITS.length)];
@@ -3096,18 +3216,17 @@ function beginBlind(opt,target){
   if(opt.type==='boss'){ Sound.boss(); FX.shake(8); BG.pulse=1.4; FX.banner(blindLabel().replace(T('Ciega Jefe')+': ',''),T(opt.desc)); }
   startRound();
 }
+/* saltar: sin dinero ni tienda, pero ganas la etiqueta de esa ciega */
 function skipBlind(){
-  // saltar da una pequeña ventaja: $2 (simplificado) y pasa a la siguiente ciega
-  S.money+=2; toast(T('Ciega saltada (+$2)')); Sound.coin(); render();
-  advanceBlindType(true);
-  hide('blindOverlay');
-  showBlindSelect();
+  hideTip(); const type=S.blindType, tag=S.plan[type]; S.skips++; S.plan.skipped[type]=1;
+  advanceBlindType(true); gainTag(tag);
+  useTags('ya'); showBlindSelect();
 }
 function advanceBlindType(skipped){
   if(S.blindType==='small') S.blindType='big';
   else if(S.blindType==='big') S.blindType='boss';
   else { S.blindType='small'; S.ante++; }
-  S.round++;
+  if(!skipped) S.round++;
 }
 
 /* Aplicar efecto de jefe sobre fichas base de cartas (se consulta al puntuar) */
@@ -3130,7 +3249,8 @@ function toast(msg){
 }
 
 /* ---------------- Perfil: colección, retos y pegatinas ---------------- */
-const PROFILE = Object.assign({ name:'', wins:0, runs:0, hands:0, best:0, ante:1, seen:{}, goals:{}, stickers:{} }, (() => { try { return JSON.parse(localStorage.getItem('jokero.perfil')) || {}; } catch(e){ return {}; } })());
+const PROFILE = Object.assign({ name:'', wins:0, runs:0, hands:0, best:0, ante:1, seen:{}, goals:{}, stickers:{}, deck:'rojo', deckWins:null }, (() => { try { return JSON.parse(localStorage.getItem('jokero.perfil')) || {}; } catch(e){ return {}; } })());
+if(!PROFILE.deckWins) PROFILE.deckWins = PROFILE.wins ? {rojo:PROFILE.wins} : {}; // victorias de antes de que hubiera mazos
 function saveProfile(){ try { localStorage.setItem('jokero.perfil', JSON.stringify(PROFILE)); } catch(e){} }
 const GOALS = [
   {id:'g_gana', name:'Primera corona', desc:'Gana una partida.'},
@@ -3190,17 +3310,125 @@ function openCollection(i=colTab){ colTab=i; const cats=COLLECTION(), tabs=$('co
     el.addEventListener('mouseleave',hideTip); el.style.animationDelay=Math.min(k*14,420)+'ms'; grid.appendChild(el); });
   grid.scrollTop=0; if(!$('colOverlay').classList.contains('show')) show('colOverlay'); }
 
+/* ---------------- Mazos ----------------
+   Se desbloquean en orden: ganar una partida con uno abre el siguiente. */
+const DECKS = [
+  {id:'rojo', name:'Mazo Rojo', desc:'+1 descarte en cada ronda.', apply:s=>{ s.discardsBase++; }},
+  {id:'azul', name:'Mazo Azul', desc:'+1 mano en cada ronda.', apply:s=>{ s.handsBase++; }},
+  {id:'amarillo', name:'Mazo Amarillo', desc:'Empiezas con $10 más.', apply:s=>{ s.money+=10; }},
+  {id:'verde', name:'Mazo Verde', desc:'Al final de cada ronda: $2 por cada mano y $1 por cada descarte sin usar. No ganas interés.'},
+  {id:'negro', name:'Mazo Negro', desc:'+1 hueco de Joker. −1 mano en cada ronda.', apply:s=>{ s.jokerMax++; s.handsBase--; }},
+  {id:'mago', name:'Mazo del Mago', desc:'+1 hueco de consumible. Empiezas con 2 cartas de El Mago.', apply:s=>{ s.consMax++; for(let i=0;i<2;i++) s.consumables.push({...findById(CONS_ALL(),'tr_mago')}); }},
+  {id:'nebulosa', name:'Mazo Nebulosa', desc:'Los Sobres Celestiales traen siempre el planeta de tu mano más jugada. −1 hueco de consumible.', apply:s=>{ s.consMax--; }},
+  {id:'fantasma', name:'Mazo Fantasma', desc:'En la tienda siempre hay un Sobre Espectral. Empiezas con Arrebol.', apply:s=>{ s.consumables.push({...findById(CONS_ALL(),'sp_aura')}); }},
+  {id:'abandonado', name:'Mazo Abandonado', desc:'No tiene figuras: ni J, ni Q, ni K.', cards:()=>freshDeck().filter(c=>c.rank.id<11||c.rank.id>13)},
+  {id:'ajedrez', name:'Mazo Ajedrezado', desc:'26 Picas y 26 Corazones, sin otros palos.', cards:()=>freshDeck().map(c=>{ c.suit=findById(SUITS,{D:'H',C:'S'}[c.suit.id]||c.suit.id); return c; })},
+  {id:'zodiaco', name:'Mazo del Zodiaco', desc:'Empiezas con el vale Mercader. La tienda trae siempre un tarot y un planeta.', apply:s=>{ const v=findById(VOUCHER_POOL,'v_mercader'); v.apply(s); s.vouchersOwned.push(v.id); }},
+  {id:'pintado', name:'Mazo Pintado', desc:'+2 al tamaño de mano. −1 hueco de Joker.', apply:s=>{ s.handSize+=2; s.jokerMax--; }},
+  {id:'gemelo', name:'Mazo Gemelo', desc:'Al vencer a cada jefe ganas una etiqueta Calcomanía.'},
+  {id:'plasma', name:'Mazo de Plasma', desc:'Al puntuar, Fichas y Mult se igualan. Las ciegas piden el doble.'},
+  {id:'caotico', name:'Mazo Caótico', desc:'El valor y el palo de cada carta son al azar.', cards:()=>Array.from({length:52},()=>makeCard(RANKS[Math.floor(Math.random()*RANKS.length)],SUITS[Math.floor(Math.random()*SUITS.length)]))},
+];
+const deckOpen = i => i===0 || !!PROFILE.deckWins[DECKS[i-1].id];
+let deckIx=0;
+function openDecks(){
+  deckIx=Math.max(0,DECKS.findIndex(d=>d.id===PROFILE.deck)); if(!deckOpen(deckIx)) deckIx=0;
+  drawDecks(0); show('deckOverlay');
+}
+function drawDecks(dir){
+  const d=DECKS[deckIx], open=deckOpen(deckIx), wins=PROFILE.deckWins[d.id]||0;
+  $('deckWarn').textContent = runActive ? T('Si empiezas, perderás la partida que tienes en curso.') : T('Gana una partida con un mazo para abrir el siguiente.');
+  const v=$('deckView'); v.className=open?'':'locked'; v.innerHTML=deckSvg(d.id)+(open?'':`<i>${ICON_ART.u_candado}</i>`);
+  if(dir) v.animate([{translate:dir*70+'px 0',rotate:dir*9+'deg',opacity:0},{translate:'0 0',rotate:'0deg',opacity:1}],{duration:ms(300),easing:FX.SPRING});
+  $('deckInfo').innerHTML=`<b>${T(d.name)}</b><p>${T(d.desc)}</p><small class="${open?(wins?'won':''):'no'}">${open?(wins?T('Victorias: {n}',{n:wins}):T('Aún sin ganar')):T('Gana una partida con {m} para desbloquearlo.',{m:T(DECKS[deckIx-1].name)})}</small>`;
+  $('deckPlay').disabled=!open;
+  const th=$('deckThumbs'); th.innerHTML='';
+  DECKS.forEach((k,i)=>{ const b=document.createElement('button'); b.className=(i===deckIx?'on ':'')+(deckOpen(i)?'':'locked ')+(PROFILE.deckWins[k.id]?'won':''); b.setAttribute('aria-label',T(k.name)); b.innerHTML=`<svg viewBox="0 0 68 94">${BACK_ART[k.id].art}</svg>`; b.addEventListener('click',()=>pickDeck(i)); th.appendChild(b); });
+}
+function pickDeck(i){ const n=(i+DECKS.length)%DECKS.length, dir=Math.sign(i-deckIx); if(n===deckIx) return; deckIx=n; Sound.select(); drawDecks(dir); }
+function playDeck(){ if(!deckOpen(deckIx)){ deny(T('Mazo bloqueado'),$('deckView')); return; } PROFILE.deck=DECKS[deckIx].id; startRun(PROFILE.deck); }
+
+/* ---------------- Etiquetas ----------------
+   Premio por saltarse una ciega. `when` dice cuándo se gasta; si use() devuelve false,
+   todavía no sirve y se queda guardada. */
+const shopJoker = (fit,make) => { const items=S.shop.items, i=items.findIndex(it=>it && it.type==='joker' && !it.tagged && fit(it)); if(i<0) return false; const it=make(items[i]); if(!it) return false; items[i]={...it,price:0,tagged:true}; };
+const rarityTag = r => () => shopJoker(it=>!it.edition,()=>{ const own=ownedJokerIds(); S.shop.items.forEach(it=>it&&it.type==='joker'&&own.add(it.data.id)); const l=JOKER_POOL.filter(j=>j.rarity===r&&!own.has(j.id)); return l.length && {type:'joker',data:l[Math.floor(Math.random()*l.length)],edition:null}; });
+const editionTag = e => () => shopJoker(it=>!it.edition,it=>({...it,edition:e}));
+const tagPack = (id,kind,name,count,pick) => () => { openPack({type:'pack',id,kind,name,price:0,count,pick,from:'ciega'}); };
+const earn = n => { S.money+=n; if(n) Sound.coin(); };
+const TAGS = [
+  {id:'verde', name:'Talento Oculto', desc:'La próxima tienda trae gratis un Joker poco común.', when:'items', use:rarityTag('poco común')},
+  {id:'rara', name:'Joya Rara', desc:'La próxima tienda trae gratis un Joker raro.', when:'items', use:rarityTag('raro')},
+  {id:'foil', name:'Barniz', desc:'Un Joker de la próxima tienda será Foil y gratis.', when:'items', use:editionTag('foil')},
+  {id:'holo', name:'Reflejos', desc:'Un Joker de la próxima tienda será Holográfico y gratis.', when:'items', use:editionTag('holo')},
+  {id:'poly', name:'Arcoíris', desc:'Un Joker de la próxima tienda será Policromático y gratis.', when:'items', use:editionTag('poly')},
+  {id:'hucha', name:'Saco Escondido', desc:'Ganas $25 al vencer al próximo jefe.', when:'jefe'},
+  {id:'vale', name:'Vale Extra', desc:'La próxima tienda trae un vale más.', when:'tienda', use:()=>{ const have=new Set([...S.vouchersOwned,...S.shop.vouchers.map(v=>v&&v.id)]), v=VOUCHER_POOL.filter(x=>!have.has(x.id)); if(v.length) S.shop.vouchers.push(shuffle(v)[0]); }},
+  {id:'jefe', name:'Relevo', desc:'Cambia al jefe de este ante por otro.', when:'ya', use:()=>{ S._pendingBoss=rollBoss(S._pendingBoss); }},
+  {id:'meteoro', name:'Lluvia de Estrellas', desc:'Abres gratis un Sobre Celestial grande: eliges 2 de 5.', min:2, when:'sobre', use:tagPack('pk_celestial','celestial','Sobre Celestial',5,2)},
+  {id:'fiesta', name:'Mascarada', desc:'Abres gratis un Sobre de Jokers grande: eliges 2 de 4.', min:2, when:'sobre', use:tagPack('pk_joker','joker','Sobre de Jokers',4,2)},
+  {id:'ouija', name:'Sesión de Espiritismo', desc:'Abres gratis un Sobre Espectral: eliges 1 de 3.', min:2, when:'sobre', use:tagPack('pk_espectral','espectral','Sobre Espectral',3,1)},
+  {id:'jornal', name:'Jornal', desc:'Ganas $1 por cada mano jugada en la partida (ahora ${n}).', n:()=>S.handsPlayed, min:2, when:'ya', use:()=>earn(S.handsPlayed)},
+  {id:'chatarra', name:'Chatarrero', desc:'Ganas $1 por cada descarte sin usar en la partida (ahora ${n}).', n:()=>S.unusedDiscards, min:2, when:'ya', use:()=>earn(S.unusedDiscards)},
+  {id:'cupon', name:'Todo Gratis', desc:'Las cartas y los sobres de la próxima tienda son gratis.', when:'tienda', use:()=>{ [...S.shop.items,...S.shop.packs].forEach(x=>{ if(x) x.price=0; }); }},
+  {id:'doble', name:'Calcomanía', desc:'Copia la próxima etiqueta que ganes.', when:'copia'},
+  {id:'malabar', name:'Malabares', desc:'+3 al tamaño de mano en la próxima ronda.', when:'ronda', use:()=>{ S.roundHand+=3; }},
+  {id:'dado', name:'Dado de la Suerte', desc:'Los rerolls de la próxima tienda empiezan en $0.', when:'tienda', use:()=>{ S.shop.dice=true; S.shop.rerollCost=0; }},
+  {id:'refuerzo', name:'Refuerzos', desc:'Ganas hasta 2 Jokers comunes, si tienes hueco.', min:2, when:'ya', use:()=>{ const own=ownedJokerIds(); shuffle(JOKER_POOL.filter(j=>j.rarity==='común'&&!own.has(j.id))).slice(0,Math.max(0,Math.min(2,S.jokerMax-S.jokers.length))).forEach(j=>S.jokers.push({...j})); }},
+  {id:'atajo', name:'Atajo', desc:'Ganas $5 por cada ciega saltada en la partida (ahora ${n}).', n:()=>5*(S.skips+(S.phase==='ciega'?1:0)), when:'ya', use:()=>earn(5*S.skips)},
+  {id:'orbital', name:'Órbita', desc:'Sube 3 niveles la mano {h}.', min:2, when:'ya', use:t=>{ S.handLevels[t.hand]+=3; Sound.level(); }},
+  {id:'doblon', name:'Doblón', desc:'Duplica tu dinero (hasta $40 más).', when:'ya', use:()=>earn(Math.max(0,Math.min(40,S.money)))},
+];
+const tagDef = t => findById(TAGS,t.id);
+const tagText = t => { const d=tagDef(t); return T(d.desc,{n:d.n?d.n():0,h:t.hand?T(t.hand):''}); };
+function rollTag(not){ const l=TAGS.filter(t=>(t.min||1)<=S.ante && t.id!==not), t={id:l[Math.floor(Math.random()*l.length)].id}; if(t.id==='orbital'){ const h=HAND_ORDER.filter(x=>x!=='Repóker'&&x!=='Escalera Real'); t.hand=h[Math.floor(Math.random()*h.length)]; } return t; }
+function rollBoss(not){ const l=BOSS_EFFECTS.filter(b=>b.id!==not); return l[Math.floor(Math.random()*l.length)].id; }
+/* gana una etiqueta; las Calcomanías guardadas la copian */
+function gainTag(t){
+  let n=1; if(t.id!=='doble'){ n+=S.tags.filter(x=>x.id==='doble').length; S.tags=S.tags.filter(x=>x.id!=='doble'); }
+  for(let i=0;i<n;i++) S.tags.push({...t});
+  toast(T('Etiqueta: {n}',{n:T(tagDef(t).name)})+(n>1?' ×'+n:'')); Sound.magic();
+}
+/* gasta las etiquetas de un momento; un sobre detiene la cola hasta que se cierra */
+function useTags(when){
+  for(const t of S.tags.slice()){ const d=tagDef(t); if(d.when!==when) continue;
+    const i=S.tags.indexOf(t); S.tags.splice(i,1);
+    if(d.use && d.use(t)===false){ S.tags.splice(i,0,t); continue; }
+    if(when==='sobre') return true; }
+  return false;
+}
+function tagEl(t){ const el=document.createElement('div'); el.className='tagico'; el.innerHTML=TAG_ART[t.id]; el.addEventListener('mousemove',e=>showTip(e,T(tagDef(t).name),tagText(t),'')); el.addEventListener('mouseleave',hideTip); return el; }
+function renderTags(){ for(const id of ['tagrow','blindTags']){ const box=$(id), sig=S.tags.map(t=>t.id).join()+PREFS.lang; if(box._sig===sig) continue; const had=box.children.length; box._sig=sig; box.replaceChildren(...S.tags.map(tagEl)); [...box.children].slice(had).forEach(e=>FX.pop(e)); } }
+
+/* ---------------- Selección arrastrando ----------------
+   Con el botón pulsado se marcan las cartas por las que pasa el ratón, hasta 5. */
+(function dragSelect(){
+  let d=null;
+  const cardAt=(x,y)=>{ const el=document.elementFromPoint(x,y), c=el&&el.closest('#handcards .card'); return c && S.hand.some(k=>k.uid===+c.dataset.uid) ? +c.dataset.uid : null; };
+  const add=uid=>{ if(uid==null || S.selected.has(uid) || S.busy) return;
+    if(S.selected.size>=5) return;
+    S.selected.add(uid); Sound.select(); renderHand(); updateSelInfo(); };
+  $('center').addEventListener('pointerdown',e=>{ if(e.button || S.busy || e.target.closest('button,.joker,.tagico')) return; d={x:e.clientX,y:e.clientY,from:cardAt(e.clientX,e.clientY),on:false}; });
+  addEventListener('pointermove',e=>{ if(!d) return; if(!(e.buttons&1)){ d=null; return; }
+    // recorre el trazo a pasos cortos: con el ratón rápido no se salta ninguna carta
+    const dx=e.clientX-d.x, dy=e.clientY-d.y, n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/14));
+    for(let i=1;i<=n;i++){ const u=cardAt(d.x+dx*i/n,d.y+dy*i/n); if(u==null) continue; if(!d.on && u!==d.from){ d.on=true; hideTip(); add(d.from); } if(d.on) add(u); }
+    d.x=e.clientX; d.y=e.clientY; });
+  const end=()=>{ if(d&&d.on){ const stop=ev=>{ ev.stopPropagation(); }; addEventListener('click',stop,{capture:true,once:true}); setTimeout(()=>removeEventListener('click',stop,true),0); } d=null; };
+  addEventListener('pointerup',end); addEventListener('pointercancel',()=>{ d=null; });
+})();
+
 /* ---------------- Portada ---------------- */
 function refreshTitle(){ $('startLabel').textContent=T(runActive?'CONTINUAR':'JUGAR'); $('newRunBtn').style.display=runActive?'':'none'; $('pfBtnName').textContent=PROFILE.name||T('Jugador'); $('pfBtnPct').textContent=T('Progreso')+' '+pc(profileStats().total);
   $('menuBtn').style.display=$('startOverlay').classList.contains('show')?'none':''; }
 function goTitle(){ if(S.busy){ deny(T('Termina la mano primero')); return; } hide('setOverlay'); hide('endOverlay'); document.body.classList.add('title'); show('startOverlay'); ambient('menu'); refreshTitle(); titleIn(); }
 function leaveTitle(){ hide('startOverlay'); document.body.classList.remove('title'); setTimeout(refreshTitle,0); }
-function startRun(){ resumePending=false; leaveTitle(); FX.exit='deck'; slotExit='fade'; FX.resetMoney(); newGame(); S._sortMode='rank'; runActive=true; PROFILE.runs++; saveProfile(); render(); slotExit='sell'; showBlindSelect(); }
+function startRun(deckId){ resumePending=false; hide('deckOverlay'); hide('endOverlay'); leaveTitle(); FX.exit='deck'; slotExit='fade'; FX.resetMoney(); newGame(deckId); S._sortMode='rank'; runActive=true; PROFILE.runs++; saveProfile(); render(); slotExit='sell'; showBlindSelect(); }
 function titleIn(){ document.querySelectorAll('#title span').forEach((s,i)=>s.animate([{translate:'0 -70vh',rotate:(i%2?25:-25)+'deg'},{translate:'0 14px',rotate:'0deg',offset:.6},{translate:'0 -6px',offset:.8},{translate:'0 0'}],{duration:ms(760),delay:ms(90+i*75),easing:'cubic-bezier(.3,.6,.4,1)',fill:'backwards'}));
   document.querySelectorAll('#titleMenu button, #profileBtn').forEach((b,i)=>b.animate([{translate:'0 160px',opacity:0},{translate:'0 0',opacity:1}],{duration:ms(420),delay:ms(620+i*80),easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'}));
   document.querySelectorAll('#titleCards > *').forEach((c,i)=>c.animate([{translate:'0 60vh',rotate:'0deg',opacity:0},{translate:'0 0',opacity:1}],{duration:ms(700),delay:ms(380+i*70),easing:'cubic-bezier(.2,1.1,.4,1)',fill:'backwards'})); }
 function buildTitle(){ const box=$('titleCards'); const C=(r,s)=>{ const el=cardEl(makeCard(RANKS.find(x=>x.id===r),SUITS.find(x=>x.id===s)),'portada'); return el; }, J=id=>plainCard(JOKER_POOL.find(j=>j.id===id));
-  [J('arlequin'),C(12,'H'),J('comodin'),C(13,'S'),C(11,'D'),J('cuervo')].forEach((el,i)=>{ const o=i-2.5; el.style.setProperty('--a',(o*9)+'deg'); el.style.setProperty('--x',`calc(var(--t)*${o*.41})`); el.style.setProperty('--y',`calc(var(--t)*${Math.pow(Math.abs(o),1.8)*.064})`); el.style.setProperty('--d',(-i*.9)+'s'); box.appendChild(el); });
+  [J('arlequin'),C(12,'H'),J('comodin'),C(13,'S'),C(11,'D'),J('cuervo')].forEach((el,i)=>{ const o=i-2.5; el.style.setProperty('--a',(o*9)+'deg'); el.style.setProperty('--x',`calc(var(--t)*${o*.41})`); el.style.setProperty('--y',`calc(var(--t)*${Math.pow(Math.abs(o),1.8)*.064})`); el.style.setProperty('--d',(-i*.9)+'s'); const w=document.createElement('div'); w.className='tc'; for(const v of ['--a','--x','--y','--d']){ w.style.setProperty(v,el.style.getPropertyValue(v)); el.style.removeProperty(v); } w.appendChild(el); box.appendChild(w); });
   const fit=()=>{ const f=parseFloat(getComputedStyle($('logo')).fontSize); box.style.setProperty('--t',f+'px'); box.style.setProperty('--s',(f/190).toFixed(3)); }; fit(); addEventListener('resize',fit); }
 
 /* ---------------- Partida guardada ----------------
@@ -3230,7 +3458,7 @@ function loadRun(){
     const {cards:saved, v, ...rest}=d;
     const cards=new Map(saved.map(c=>[c.uid,{...c, rank:findById(RANKS,c.rank), suit:findById(SUITS,c.suit)}]));
     const list=l=>l.map(u=>{ if(!cards.has(u)) throw new Error('carta perdida'); return cards.get(u); });
-    const s={...rest, selected:new Set(), deck:list(d.deck), hand:list(d.hand), drawPile:list(d.drawPile), discardPile:list(d.discardPile),
+    const s={...newRun(), ...rest, selected:new Set(), deck:list(d.deck), hand:list(d.hand), drawPile:list(d.drawPile), discardPile:list(d.discardPile),
       jokers:d.jokers.map(j=>({...findById(JOKER_POOL,j.id),...j})), consumables:d.consumables.map(c=>({...findById(CONS_ALL(),c.id),...c})),
       shop:{...d.shop, items:d.shop.items.map(unoffer), vouchers:d.shop.vouchers.map(x=>x&&findById(VOUCHER_POOL,x))}, pack:d.pack && {p:d.pack.p, opts:d.pack.opts.map(unoffer)} };
     CARD_UID=Math.max(CARD_UID,...cards.keys()); S=s; runActive=resumePending=true; return true;
@@ -3251,11 +3479,10 @@ function resumeRun(){
 }
 
 /* ---------------- Botones ---------------- */
-$('startBtn').addEventListener('click',()=>{ if(!runActive){ startRun(); return; } leaveTitle(); if(resumePending) resumeRun(); else ambient(roundScene(),false); });
-// empezar de cero pierde la partida guardada: pide un segundo clic
-$('newRunBtn').addEventListener('click',e=>{ const b=e.currentTarget, say=t=>{ b.firstChild.nodeValue=T(t); }; if(b._sure){ clearTimeout(b._sure); b._sure=0; say('Nueva partida'); startRun(); return; }
-  say('¿Seguro? Perderás la partida actual'); b._sure=setTimeout(()=>{ b._sure=0; say('Nueva partida'); },3000); });
-$('restartBtn').addEventListener('click',()=>{ hide('endOverlay'); startRun(); });
+$('startBtn').addEventListener('click',()=>{ if(!runActive){ openDecks(); return; } leaveTitle(); if(resumePending) resumeRun(); else ambient(roundScene(),false); });
+$('newRunBtn').addEventListener('click',openDecks); // avisa de que se pierde la partida en curso
+$('restartBtn').addEventListener('click',openDecks);
+$('deckPlay').addEventListener('click',playDeck); $('deckPrev').addEventListener('click',()=>pickDeck(deckIx-1)); $('deckNext').addEventListener('click',()=>pickDeck(deckIx+1));
 $('endMenuBtn').addEventListener('click',goTitle);
 $('optBtn').addEventListener('click',()=>{ syncSettings(); show('setOverlay'); });
 $('colBtn').addEventListener('click',()=>openCollection());
@@ -3263,7 +3490,7 @@ $('profileBtn').addEventListener('click',openProfile);
 $('menuBtn').addEventListener('click',goTitle);
 $('helpBtn').addEventListener('click',()=>show('helpOverlay'));
 $('pfName').addEventListener('input',e=>{ PROFILE.name=e.target.value.trim(); saveProfile(); refreshTitle(); });
-const CLOSABLE=[['pfClose','profileOverlay'],['colClose','colOverlay'],['helpClose','helpOverlay'],['setCloseBtn','setOverlay'],['handsCloseBtn','handsOverlay']];
+const CLOSABLE=[['deckBack','deckOverlay'],['pfClose','profileOverlay'],['colClose','colOverlay'],['helpClose','helpOverlay'],['setCloseBtn','setOverlay'],['handsCloseBtn','handsOverlay']];
 for(const [b,o] of CLOSABLE){ $(b).addEventListener('click',()=>{ hideTip(); hide(o); }); $(o).addEventListener('click',e=>{ if(e.target.id===o){ hideTip(); hide(o); } }); }
 document.querySelectorAll('#langBtns button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 document.querySelectorAll('[data-avatar]').forEach(a=>{ a.innerHTML=JOKER_ART.comodin; });
@@ -3296,11 +3523,13 @@ $('setBtn').addEventListener('click',()=>{ syncSettings(); refreshTitle(); show(
 $('infoBtn').addEventListener('click',()=>{ renderHandLevels(); show('handsOverlay'); });
 function winGame(){
   // la victoria pone la pegatina a los Jokers con los que terminas
-  if(runActive){ PROFILE.wins++; S.jokers.forEach(j=>PROFILE.stickers[j.id]=1); saveProfile(); goal('g_gana'); }
+  const ix=DECKS.findIndex(d=>d.id===S.deckId), next=DECKS[ix+1], opens=runActive && next && !deckOpen(ix+1);
+  if(runActive){ PROFILE.deckWins[S.deckId]=(PROFILE.deckWins[S.deckId]||0)+1; if(opens) PROFILE.deck=next.id; PROFILE.wins++; S.jokers.forEach(j=>PROFILE.stickers[j.id]=1); saveProfile(); goal('g_gana'); }
   runActive=false; clearRun();
   $('endTitle').textContent=T('¡VICTORIA!');
   $('endTitle').style.color='var(--win)';
   $('endSub').textContent=T('Superaste el Ante 8. ¡Eres leyenda del póker! Dinero final: ${n}.',{n:S.money});
+  $('endDeck').innerHTML = opens ? deckSvg(next.id)+`<span><small>${T('Mazo desbloqueado')}</small><b>${T(next.name)}</b><em>${T(next.desc)}</em></span>` : '';
   Sound.victory(); FX.confetti(130); setTimeout(()=>FX.confetti(100),900); ambient('menu');
   show('endOverlay');
 }
@@ -3309,7 +3538,8 @@ function winGame(){
 document.addEventListener('keydown',e=>{
   if(e.target.matches && e.target.matches('input[type=text]')){ if(e.key==='Enter'||e.key==='Escape') e.target.blur(); return; }
   if(e.key==='m'||e.key==='M'){ $('muteBtn').click(); return; }
-  if(e.key==='Escape'){ hideTip(); for(const o of ['helpOverlay','setOverlay','handsOverlay','colOverlay','profileOverlay']) if($(o).classList.contains('show')){ hide(o); break; } return; }
+  if($('deckOverlay').classList.contains('show') && ['ArrowLeft','ArrowRight','Enter'].includes(e.key)){ e.preventDefault(); if(e.key==='Enter') playDeck(); else pickDeck(deckIx+(e.key==='ArrowLeft'?-1:1)); return; }
+  if(e.key==='Escape'){ hideTip(); for(const o of ['deckOverlay','helpOverlay','setOverlay','handsOverlay','colOverlay','profileOverlay']) if($(o).classList.contains('show')){ hide(o); break; } return; }
   if(document.querySelector('.overlay.show')) return; // con una ventana abierta no se juega
   if(e.key==='Enter'){ if(!$('playBtn').disabled) playHand(); }
   if(e.key===' '){ if(!$('discardBtn').disabled){ e.preventDefault(); discard(); } }
