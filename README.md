@@ -31,6 +31,11 @@ No necesitas instalar nada. Es un único archivo:
   hasta que juegas esa mano por primera vez en la partida.
 - **Ordenar la mano**: pulsa una carta, vuelve a pulsarla y arrástrala. *Valor* y *Palo* la ordenan solas.
 
+### Llevar el progreso a otro ordenador
+En la portada, abajo a la izquierda, **Guardar / Cargar** crea un código con todo tu progreso (y, si quieres, la
+partida a medias). Pégalo en otro ordenador para seguir donde estabas. No hay servidor ni cuentas: el código
+contiene los datos, así que hay que crear uno nuevo cada vez que avances.
+
 ### Mazos
 Hay **15 mazos**, cada uno con su ventaja (o su reto). Se desbloquean en orden: ganar una partida
 con uno abre el siguiente.

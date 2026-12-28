@@ -522,6 +522,18 @@
   #startOverlay .credit { position:absolute; left:18px; bottom:14px; z-index:3; opacity:.75; color:#dff2ec; text-align:left; }
   @media (max-width:900px){ #startOverlay .credit { display:none; } #profileBtn { right:50%; transform:translateX(50%); } #profileBtn:hover { transform:translateX(50%); } .tbtn { padding:12px 16px 14px; font-size:18px; } .tbtn.blue { padding-inline:28px; font-size:24px; } }
 
+  /* ===== Guardar y cargar con código ===== */
+  #saveBtn { position:absolute; left:22px; bottom:22px; z-index:4; display:flex; align-items:center; gap:11px; padding:9px 18px 11px 12px; border-radius:16px; cursor:pointer; text-align:left; color:#fff; font-family:var(--pix); background:linear-gradient(180deg,#2f9aa8,#17616f); border:none; box-shadow:inset 0 2px 0 rgba(255,255,255,.3), 0 5px 0 #0b3640, 0 12px 16px rgba(0,0,0,.4); }
+  #saveBtn:hover { transform:translateY(-2px); } #saveBtn i { width:44px; height:44px; flex:none; } #saveBtn svg { width:100%; height:100%; display:block; } #saveBtn small { display:block; font-size:12px; opacity:.85; } #saveBtn b { display:block; font-size:18px; line-height:1.2; white-space:nowrap; }
+  #startOverlay #saveBtn ~ .credit { left:270px; max-width:210px; }
+  #saveOverlay .panel { width:min(820px,95vw); } #svGrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:14px; text-align:left; }
+  #svGrid section { display:flex; flex-direction:column; gap:9px; padding:14px 16px 16px; border-radius:14px; background:rgba(4,20,26,.6); box-shadow:inset 0 0 0 2px #15424d; min-width:0; } #svGrid h3 { margin:0; font-size:22px; color:var(--gold); } #svGrid label { font-size:14px; color:#a9c7c2; }
+  #svRunRow { display:flex; gap:8px; align-items:center; cursor:pointer; } #svRunRow input { width:19px; height:19px; flex:none; margin:0; accent-color:#e2741e; }
+  #svName, #svGrid textarea { width:100%; padding:9px 12px; color:#fff; background:#07181e; border:3px solid var(--line); border-radius:11px; box-shadow:inset 0 0 0 2px #15424d; outline:none; font:700 22px var(--pix); } #svGrid textarea { font:13px/1.35 ui-monospace,Consolas,monospace; height:92px; resize:none; word-break:break-all; color:var(--gold); user-select:text; -webkit-user-select:text; } #svName:focus, #svGrid textarea:focus { box-shadow:inset 0 0 0 2px var(--gold); }
+  #svGrid .tbtn { font-size:20px; padding:11px 16px 13px; } #svDone { display:flex; flex-direction:column; gap:9px; } #svGrid .mini { padding:9px 14px; font-size:15px; }
+  #svGrid p { margin:0; font-size:14px; line-height:1.35; color:#bfe3da; } #svGrid p:empty { display:none; } #svGrid p.bad { color:#ff9a8a; } #svAsk { font-size:14px; } #svAsk small { display:block; color:#a9c7c2; font-size:12px; } #svAsk b { display:block; margin-bottom:8px; font-size:15px; line-height:1.3; overflow-wrap:anywhere; } #svAsk > div { display:flex; gap:10px; } #svAsk .mini { flex:1; } #svYes { background:linear-gradient(180deg,#66d98a,#26974f) !important; }
+  @media (max-width:900px){ #saveBtn { left:14px; } #saveBtn span { display:none; } #saveBtn { padding:9px 11px 11px; } } @media (max-width:640px){ #svGrid { grid-template-columns:1fr; } } @media (max-height:720px){ #saveOverlay .panel { padding:14px 20px; } #saveOverlay .sub, #saveOverlay .pfnote { margin-bottom:9px; } #svGrid { margin-bottom:9px; } #svGrid section { gap:7px; padding:11px 14px 12px; } #svGrid textarea { height:76px; } }
+
   /* ===== Perfil y colección ===== */
   input[type=text] { -webkit-user-select:text; user-select:text; }
   .pfhead { display:flex; align-items:center; gap:16px; margin-bottom:16px; text-align:left; } .pfhead .avatar { flex-basis:84px; width:84px; height:84px; } .pfhead label { flex:1; font-size:13px; color:#a9c7c2; }
@@ -614,7 +626,7 @@
   #runbar button { width:58px; height:56px; padding:4px 0 3px; border:3px solid var(--line); border-radius:12px; background:linear-gradient(180deg,#1c4a56,#0e2c35); box-shadow:inset 0 0 0 2px #2a6a78, 0 4px 0 #04141a; color:#e8f4f0; font:700 12px var(--pix); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
   #runbar button:hover { filter:brightness(1.25); } #runbar button:active { transform:translateY(3px); } #runbar svg { width:27px; height:27px; }
   #jokerbar { padding-right:74px; padding-left:20px; flex-wrap:nowrap; } .jokerslots { gap:0; } .jokerslots .joker + .joker { margin-left:var(--jg,6px); } .jokerslots .joker:hover { z-index:25; } #deckpile { cursor:pointer; } #deckpile:hover .deckstack { filter:brightness(1.12) drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
-  #startOverlay, #endOverlay, #deckOverlay, #profileOverlay, #colOverlay, #setOverlay, #helpOverlay, #handsOverlay, #dvOverlay, #menuOverlay { z-index:60; }
+  #startOverlay, #endOverlay, #deckOverlay, #profileOverlay, #saveOverlay, #colOverlay, #setOverlay, #helpOverlay, #handsOverlay, #dvOverlay, #menuOverlay { z-index:60; }
   .tbtn.red { --c1:#ff6a5a; --c2:#c8322c; --e:#7d1f1f; }
   #menuList, #quitAsk { flex-direction:column; gap:11px; margin-top:14px; } #menuList:not([style*=none]), #quitAsk:not([style*=none]) { display:flex; } #menuOverlay .tbtn { font-size:20px; padding:12px 16px 14px; } #menuOverlay .tbtn.blue { font-size:26px; } #menuOverlay .mini { padding:11px; font-size:15px; } #menuList small { color:var(--muted); font-size:13px; margin:-3px 0 5px; } #quitAsk p { font-size:18px; line-height:1.4; margin:4px 0 8px; }
   /* ===== Ver el mazo ===== */
@@ -826,6 +838,7 @@
   </div>
   <button class="mini" id="newRunBtn">Nueva partida</button>
   <button id="profileBtn"><span class="avatar" data-avatar></span><span><small>Perfil</small><b id="pfBtnName"></b><em id="pfBtnPct"></em></span></button>
+  <button id="saveBtn" aria-label="Guardar / Cargar"><i aria-hidden="true"></i><span><small>Tu progreso</small><b>Guardar / Cargar</b></span></button>
   <div class="credit">Arte, música y sonido propios. Fuente «m6x11» de Daniel Linssen.</div>
 </div>
 
@@ -898,6 +911,32 @@
 </div>
 
 <!-- Colección -->
+<div class="overlay" id="saveOverlay">
+  <div class="panel center">
+    <h2>Tu progreso en un código</h2>
+    <div class="sub">Sin cuentas ni contraseñas: crea tu código aquí y cárgalo en cualquier otro ordenador.</div>
+    <div id="svGrid">
+      <section>
+        <h3>Guardar</h3>
+        <label for="svName">Tu nombre</label><input type="text" id="svName" maxlength="14" autocomplete="off" spellcheck="false">
+        <label id="svRunRow"><input type="checkbox" id="svRun" checked><span>Incluir la partida a medias (código más largo)</span></label>
+        <button class="tbtn orange" id="svMake">Crear código</button>
+        <div id="svDone" style="display:none"><textarea id="svOut" readonly spellcheck="false" aria-label="Código"></textarea><button class="mini" id="svCopy">Copiar código</button></div>
+        <p id="svNote" role="status"></p>
+      </section>
+      <section>
+        <h3>Cargar</h3>
+        <label for="svIn">Pega aquí tu código</label><textarea id="svIn" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <button class="tbtn green" id="svLoad">Cargar código</button>
+        <div id="svAsk" style="display:none"><small>En el código</small><b id="svNew"></b><small>Se sustituye lo de este ordenador</small><b id="svOld"></b><div><button class="mini" id="svYes">Sí, cargar</button><button class="mini" id="svNo">No</button></div></div>
+        <p id="svMsg" role="status"></p><button class="mini" id="svUndo" style="display:none">Deshacer</button>
+      </section>
+    </div>
+    <div class="pfnote">El código guarda cómo vas ahora mismo. Si sigues jugando, crea uno nuevo antes de cambiar de ordenador.</div>
+    <button class="mini" id="svClose" style="padding:10px 24px;">Cerrar</button>
+  </div>
+</div>
+
 <div class="overlay" id="colOverlay">
   <div class="panel center" style="width:min(900px,95vw);">
     <h2 style="font-size:26px;">Colección</h2>
@@ -994,7 +1033,9 @@ const EN = {
   'Planta Golosa':'Greedy Plant','Al empezar cada ciega se come un consumible tuyo al azar y gana ×0.4 Mult.':'At the start of each blind it eats one of your consumables at random and gains ×0.4 Mult.',
   'Fotocopiadora':'Photocopier','Al vencer a un jefe, añade a tu mazo una copia de una carta al azar de tu mano.':'When you beat a boss, adds a copy of a random card in your hand to your deck.',
   'Bombo de Bingo':'Bingo Cage','Cada carta puntuada del número cantado da ×1.5 Mult. En cada ciega sale otro, de entre los de tu mazo.':'Each scored card of the called number gives ×1.5 Mult. A new one is drawn every blind, from those in your deck.',
-    // ampliación: modo infinito, fichas, semillas, 150 Jokers
+    // guardar y cargar con código
+  'Tu progreso':'Your progress','Guardar / Cargar':'Save / Load','Tu progreso en un código':'Your progress in a code','Sin cuentas ni contraseñas: crea tu código aquí y cárgalo en cualquier otro ordenador.':'No accounts or passwords: create your code here and load it on any other computer.','Guardar':'Save','Incluir la partida a medias (código más largo)':'Include the run in progress (longer code)','Crear código':'Create code','Copiar código':'Copy code','Cargar':'Load','Pega aquí tu código':'Paste your code here','Cargar código':'Load code','En el código':'In the code','Se sustituye lo de este ordenador':'This computer’s progress gets replaced','Sí, cargar':'Yes, load','Deshacer':'Undo','El código guarda cómo vas ahora mismo. Si sigues jugando, crea uno nuevo antes de cambiar de ordenador.':'The code saves how you are doing right now. If you keep playing, create a new one before switching computers.','Eso no parece un código de Fool\'s Ante.':'That does not look like a Fool’s Ante code.','El código está incompleto o tiene alguna letra cambiada. Cópialo entero otra vez.':'The code is incomplete or has a wrong character. Copy it all again.','Este navegador no puede leer el código. Prueba con uno más actual.':'This browser cannot read the code. Try a newer one.','El código no es válido.':'The code is not valid.','{p} de progreso':'{p} progress','partida en el Ante {n}':'run at Ante {n}','sin partida a medias':'no run in progress','Escribe antes tu nombre.':'Type your name first.','{n} letras. Guárdalo entero: en un correo, una nota o un mensaje para ti.':'{n} characters. Keep all of it: in an email, a note or a message to yourself.','¡Copiado! Pégalo donde no lo pierdas.':'Copied! Paste it somewhere safe.','Está seleccionado: cópialo con Ctrl+C.':'It is selected: copy it with Ctrl+C.','¡Hola, {n}! Tu progreso ya está aquí.':'Hi, {n}! Your progress is here.','Progreso cargado, pero la partida a medias no se ha podido recuperar.':'Progress loaded, but the run in progress could not be recovered.','Hecho: vuelve a estar lo que tenías antes.':'Done: what you had before is back.',
+  // ampliación: modo infinito, fichas, semillas, 150 Jokers
   'Para ordenar la mano a tu gusto, pulsa una carta, vuelve a pulsarla y arrástrala.':'To sort your hand your way, click a card, press it again and drag it.','Tras el Ante 8 puedes seguir en el modo infinito. Cada victoria abre la siguiente ficha de dificultad de ese mazo.':'After Ante 8 you can go on in endless mode. Each win opens the next difficulty chip for that deck.',
   "Eterno: no se vende ni se destruye":"Eternal: can't be sold or destroyed","Caduco: le quedan {n} rondas":"Perishable: {n} rounds left","Caducado: ya no hace nada":"Expired: does nothing now","De alquiler: pagas $3 cada ronda":"Rental: you pay $3 every round","Faltan {n}":"{n} to go","Ahora todas son {s}":"They are all {s} now",
   "{n} se queda":"{n} stays","Todas las manos suben 1 nivel":"All hands go up 1 level","¡{n} se une a ti!":"{n} joins you!","Veces jugada":"Times played","¡Mano secreta descubierta: {h}!":"Secret hand discovered: {h}!","¡Las cartas han vuelto!":"Your cards are back!",
@@ -3478,6 +3519,7 @@ const ICON_ART = (() => {
     m_eterno: svg(`<circle cx="32" cy="32" r="29" fill="#5a2fa8"/><circle cx="32" cy="32" r="23" fill="#8a5ae0"/><path d="M32 32C24 20 12 22 12 32S24 44 32 32S52 22 52 32S40 44 32 32Z" fill="none" stroke="#fff" stroke-width="6"/>`),
     m_caduco: svg(`<circle cx="32" cy="32" r="29" fill="#2a7ab0"/><circle cx="32" cy="32" r="23" fill="#5ab8e8"/><path d="M20 14H44V19Q44 27 35 32Q44 37 44 45V50H20V45Q20 37 29 32Q20 27 20 19Z" fill="#fff"/><path d="M25 21H39Q37 26 32 29Q27 26 25 21ZM24 47Q27 39 32 38Q37 39 40 47Z" fill="#e8a02a"/>`),
     m_alquiler: svg(`<circle cx="32" cy="32" r="29" fill="#a8541a"/><circle cx="32" cy="32" r="23" fill="#ffb84a"/><path d="M14 30L30 15H46V31L31 47Z" fill="#fff" stroke="#a8541a" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="22" r="3.500" fill="#a8541a"/><path d="M34 27Q28 24 26 28Q25 31 29 33Q33 35 31 38Q28 41 23 37M31 22L24 41" fill="none" stroke="#a8541a" stroke-width="2.600"/>`),
+    u_guardar: svg(`<path d="M8 8H46L56 18V56H8Z" fill="#2f86d6" stroke="#0f3f74" stroke-width="4" stroke-linejoin="round"/><path d="M19 9H43V25H19Z" fill="#e9f1f4"/><path d="M34 12H40V22H34Z" fill="#0f3f74"/><rect x="16" y="34" width="32" height="21" rx="2" fill="#fff3d2"/><path d="M21 41H43M21 48H36" stroke="#e08a2c" stroke-width="3.500" stroke-linecap="round"/>`),
     u_candado: svg(`<path d="M20 30V20Q20 7 32 7Q44 7 44 20V30" fill="none" stroke="#b9c6cf" stroke-width="6"/><rect x="12" y="28" width="40" height="30" rx="5" fill="#e0a83a"/><circle cx="32" cy="40" r="4.5" fill="#4a2f0c"/><path d="M30 41H34L36 51H28Z" fill="#4a2f0c"/>`),
     u_moneda: svg(`<circle cx="32" cy="35" r="27" fill="#a86c10"/><circle cx="32" cy="31" r="27" fill="#ffcb45"/><circle cx="32" cy="31" r="20" fill="none" stroke="#c98a1c" stroke-width="3"/>${suit('D',32,31,24,'#c98a1c')}`),
     u_sonido: svg(`<path d="M8 24H20L34 12V52L20 40H8Z" fill="#f2f7f4"/><path d="M42 22Q50 32 42 42M49 15Q62 32 49 49" stroke="#f2f7f4" stroke-width="5" fill="none" stroke-linecap="round"/>`),
@@ -4623,7 +4665,7 @@ function copySeed(b){
 }
 function seedTag(){ const b=document.createElement('button'); b.className='seedtag'; b.title=T('Copiar la semilla'); b.innerHTML=`<small>${T('Semilla')}</small><b>${S.seed}</b><em>${T('Copiar')}</em>`; b.addEventListener('click',()=>copySeed(b)); return b; }
 /* ventanas que se abren por encima de la partida */
-function closeWindows(){ hideTip(); quitAsk(false); ['menuOverlay','dvOverlay','handsOverlay','setOverlay','helpOverlay','deckOverlay','colOverlay','profileOverlay'].forEach(hide); }
+function closeWindows(){ hideTip(); quitAsk(false); ['saveOverlay','menuOverlay','dvOverlay','handsOverlay','setOverlay','helpOverlay','deckOverlay','colOverlay','profileOverlay'].forEach(hide); }
 function endScreen(win){
   closeWindows();
   const st=S.stats, ch=chalNow(), top=topHand(), row=(l,v,c)=>`<div class="${c||''}"><span>${T(l)}</span><b>${v}</b></div>`;
@@ -5271,10 +5313,10 @@ function checkGoals(){ if(!runActive) return; S.jokers.forEach(j=>discover(j.id)
   const seen=l=>l.filter(x=>PROFILE.seen[x.id]).length; goal('g_jefes',seen(BOSS_EFFECTS)>=15); if(!PROFILE.goals.g_j70){ const n=seen(JOKER_POOL); goal('g_j35',n>=35); goal('g_j70',n>=JOKER_POOL.length); }
   goal('g_ante4',S.ante>=4); goal('g_50',S.money>=50); goal('g_cinco',S.jokers.length>=5); goal('g_vales',S.vouchersOwned.length>=3); goal('g_nivel5',Object.values(S.handLevels).some(l=>l>=5));
   if(S.ante>PROFILE.ante && !S.seeded){ PROFILE.ante=S.ante; saveProfile(); } }
-function profileStats(){
+function profileStats(P=PROFILE){
   const all=COLLECTION().flatMap(c=>c.items), pct=(a,b)=>b?a/b*100:0, n=(o,l)=>l.filter(x=>o[x.id]).length;
-  const col=n(PROFILE.seen,all), ret=n(PROFILE.goals,GOALS), st=n(PROFILE.stickers,JOKER_POOL);
-  const c=pct(col,all.length), r=pct(ret,GOALS.length), s=pct(st,JOKER_POOL.length), h=chWins(), d=pct(h,CHALLENGES.length);
+  const col=n(P.seen,all), ret=n(P.goals,GOALS), st=n(P.stickers,JOKER_POOL);
+  const c=pct(col,all.length), r=pct(ret,GOALS.length), s=pct(st,JOKER_POOL.length), h=n(P.chWins,CHALLENGES), d=pct(h,CHALLENGES.length);
   return { col, colT:all.length, ret, retT:GOALS.length, st, stT:JOKER_POOL.length, ch:h, chT:CHALLENGES.length, c, r, s, d, total:(c+r+s+d)/4 }; }
 const pc = v => (v>0&&v<1 ? '<1' : v>99&&v<100 ? '99' : Math.round(v))+'%';
 
@@ -5509,21 +5551,23 @@ const packDef = (o,def) => { const x={id:o.id}; for(const k in o) if(['number','
 const findById = (pool,id) => { const d=pool.find(x=>x.id===id); if(!d) throw new Error('desconocido: '+id); return d; };
 const offer = o => o && {...o, data:o.type==='card' ? {...o.data, rank:o.data.rank.id, suit:o.data.suit.id} : o.data.id};
 const unoffer = o => o && {...o, data:o.type==='card' ? {...o.data, uid:++CARD_UID, rank:findById(RANKS,o.data.rank), suit:findById(SUITS,o.data.suit)} : findById(o.type==='joker'?JOKER_POOL:CONS_ALL(),o.data)};
-function saveRun(){
-  if(!runActive) return;
-  try {
+/* la partida entera en datos sueltos, para guardarla o meterla en un código */
+function runData(){
     const cards=new Map(), ids=l=>(l||[]).map(c=>{ cards.set(c.uid,c); return c.uid; });
     const d={...S, v:1, busy:false, selected:[], deck:ids(S.deck), hand:ids(S.hand), drawPile:ids(S.drawPile), discardPile:ids(S.discardPile),
       jokers:S.jokers.map(j=>packDef(j,findById(JOKER_POOL,j.id))), consumables:S.consumables.map(c=>packDef(c,findById(CONS_ALL(),c.id))),
       shop:{...S.shop, items:S.shop.items.map(offer), vouchers:S.shop.vouchers.map(v=>v&&v.id)}, pack:S.pack && {p:S.pack.p, opts:S.pack.opts.map(offer)} };
     d.cards=[...cards.values()].map(c=>({...c, rank:c.rank.id, suit:c.suit.id}));
-    localStorage.setItem(RUN_KEY, JSON.stringify(d));
-  } catch(e){ console.warn('No se pudo guardar la partida', e); }
+    return d;
+}
+function saveRun(){
+  if(!runActive) return;
+  try { localStorage.setItem(RUN_KEY, JSON.stringify(runData())); } catch(e){ console.warn('No se pudo guardar la partida', e); }
 }
 function clearRun(){ resumePending=false; try { localStorage.setItem(RUN_KEY,'null'); } catch(e){} }
-function loadRun(){
+function loadRun(from){
   try {
-    const d=JSON.parse(localStorage.getItem(RUN_KEY)); if(!d || d.v!==1) return false;
+    const d=from||JSON.parse(localStorage.getItem(RUN_KEY)); if(!d || d.v!==1) return false;
     const {cards:saved, v, ...rest}=d;
     const cards=new Map(saved.map(c=>[c.uid,{...c, rank:findById(RANKS,c.rank), suit:findById(SUITS,c.suit)}]));
     const list=l=>l.map(u=>{ if(!cards.has(u)) throw new Error('carta perdida'); return cards.get(u); });
@@ -5549,6 +5593,76 @@ function resumeRun(){
   else if(S.hands<=0) outOfHands();
   else { if(S.needDraw || S.bossEffect!=='goteo' && S.hand.length<handMax()) redraw('mano'); render(); }
 }
+/* ---------------- Guardar y cargar con un código ----------------
+   Todo el progreso (y la partida a medias) viaja dentro del propio código: no hay servidor ni cuentas.
+   FA1- + A (tal cual) o B (comprimido) + datos + 5 letras de control para notar si falta un trozo.
+   SAVE_IDS fija la posición de cada cosa: lo nuevo se añade SIEMPRE al final, nunca se reordena. */
+const SAVE_IDS={
+  seen:'comodin tejado corazon hielo trebol lapida gemelos escalador avaro cara as bola cosecha espejo usurero recaudador cometa obelisco motor prisma reloj banquero impar par fibonacci moneda guante bufon cuco coleccio parasito arlequin rayo dado faro acerero cuervo mecenas reflejo anticuario naranja banda pregon funambulo cerdito vela algodon disco naipes pulpo barrendero paparazzi charco escapista eco titiritero silla gato cofre tragaperras plebeyo astronauta polizon cartero salvavidas madera camaleon guardia subasta lunanueva caracol semaforo cactus buzon calcetin gallina tostada ancla brujula yoyo burbuja trituradora caldero oveja robot tortuga cupon portero pila despertador damas maestra albanil abeja sabana grulla volcan planta fotocopiadora bingo buho domino tren sabueso paraguas calendario pezglobo espantapajaros cubo hormiga zorro barquito candelabro mapache tambor girasol pinguino metronomo paje maletin cerrajero zapatero boticaria relicario parado cromos ermitano bombero vidriera topo herradura mascaras zancos veleta marea ladrona ventrilocua notaria dragoncito orquesta bodas astronoma familia matrioska bumeran leg_alba leg_dragon leg_viajera leg_rey leg_bruja pl_pareja pl_doble pl_trio pl_escalera pl_color pl_full pl_poker pl_repoker pl_ecolor pl_alta pl_real pl_ceres pl_eris tr_oro tr_acero tr_cristal tr_mago tr_rojo tr_negro tr_azul tr_verde tr_clon tr_muerte tr_suerte tr_herencia tr_arcoiris tr_cantero tr_amuleto tr_cerilla tr_iman tr_pluma tr_imprenta tr_elefante tr_vidente tr_lechuza tr_dragon tr_balanza tr_ruleta tr_audicion sp_aura sp_foil sp_holo sp_rojo sp_dorado sp_azul sp_fantasma sp_eclipse sp_neg sp_violeta sp_corte sp_marea sp_coro sp_hoguera sp_ultimo sp_doble sp_bigbang sp_piedra v_lupa v_cafe v_cuerno v_tel v_banco v_mercader v_tijeras v_cera v_mochila v_caja v_lupa2 v_cafe2 v_cuerno2 v_tel2 v_banco2 v_mercader2 v_derribo v_pulidora v_baul v_fondo v_suelta v_marcada v_feria v_bola v_catalejo v_cohete v_trampilla v_tunel v_quejas v_linea v_mapa v_planetario menos_mano menos_descarte corazones_debiles figuras_debiles una_mano sin_descartes palo_debil bajas_debiles objetivo_alto picas_debiles treboles_debiles diamantes_debiles cinco_cartas mano_corta garfio peaje boca_abajo figuras_tapadas telon sin_repetir mitad baja_nivel goteo huella un_tipo ladron f_coloso f_marchita f_apagon f_grillete'.split(' '),
+  goals:'g_gana g_ante4 g_10k g_100k g_una g_nodesc g_ecolor g_repoker g_50 g_nivel5 g_cinco g_vales g_1m g_x10 g_ante8 g_final g_pelos g_unica g_alta g_sinjoker g_pobre g_100 g_real g_misma g_todas g_nivel10 g_siete g_neg g_ed3 g_raros g_vende g_reroll g_vale2 g_vales8 g_salta g_salta5 g_tarots g_planetas g_espectral g_mejoras g_gordo g_destruye g_brasa g_amuleto g_manos g_jefes g_j35 g_j70 g_mazos g_mazos15 g_ch1 g_ch5 g_ch10 g_ch20 g_f2 g_f5 g_f8 g_inf g_inf12 g_leg g_secreta g_cartas g_llaves'.split(' '),
+  decks:'rojo azul amarillo verde negro mago nebulosa fantasma abandonado ajedrez zodiaco pintado gemelo plasma caotico'.split(' '),
+  ch:'c_cuesta c_ciegas c_bolsillo c_corte c_inflacion c_rojo c_alquiler c_guarderia c_brasa c_atado c_destino c_cielo c_media c_cadena c_peaje c_encoge c_ruina c_jefes c_bala c_nada'.split(' '),
+};
+const b64 = a => { let s=''; for(let i=0;i<a.length;i+=8192) s+=String.fromCharCode(...a.subarray(i,i+8192)); return btoa(s).replace(/=+$/,'').replace(/\//g,'-'); };
+const unb64 = t => Uint8Array.from(atob(t.replace(/-/g,'/')),c=>c.charCodeAt(0));
+const saveSum = t => { let h=2166136261; for(let i=0;i<t.length;i++) h=Math.imul(h^t.charCodeAt(i),16777619); return (h>>>0).toString(36).padStart(7,'0').slice(-5); };
+const squeeze = async (bytes,tr) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(tr)).arrayBuffer());
+const trimZeros = l => { while(l.length && !l[l.length-1]) l.pop(); return l; };
+function saveBits(ids,o){ const b=[]; ids.forEach((k,i)=>{ b[i>>3]=(b[i>>3]||0)|(o[k]?1<<(i&7):0); }); return b64(Uint8Array.from(trimZeros(b))); }
+const saveNums = (ids,o) => trimZeros(ids.map(k=>o[k]||0));
+const saveMore = (ids,o) => Object.entries(o).filter(([k,v])=>v && !ids.includes(k)); // lo que aún no esté en la lista viaja con su nombre
+async function makeCode(withRun){
+  const P=PROFILE, I=SAVE_IDS;
+  const d=[P.name,P.wins,P.runs,P.hands,P.best,P.ante,P.deck,saveBits(I.seen,P.seen),saveBits(I.goals,P.goals),saveNums(I.seen,P.stickers).join(''),saveNums(I.decks,P.deckWins),saveNums(I.decks,P.deckStake),saveNums(I.ch,P.chWins),
+    [saveMore(I.seen,P.seen),saveMore(I.goals,P.goals),saveMore(I.seen,P.stickers),saveMore(I.decks,P.deckWins),saveMore(I.decks,P.deckStake),saveMore(I.ch,P.chWins)], withRun&&runActive?runData():0];
+  let bytes=new TextEncoder().encode(JSON.stringify(d)), body='A';
+  if(window.CompressionStream) try { bytes=await squeeze(bytes,new CompressionStream('deflate-raw')); body='B'; } catch(e){}
+  body+=b64(bytes); return 'FA1-'+body+saveSum(body);
+}
+/* lee un código y devuelve {P, run}; si no vale, lanza un error con el motivo */
+async function readCode(text){
+  const m=String(text).replace(/\s+/g,'').match(/FA1-([AB][A-Za-z0-9+-]{12,})/); if(!m) throw new Error('Eso no parece un código de Fool\'s Ante.');
+  const body=m[1].slice(0,-5); if(saveSum(body)!==m[1].slice(-5)) throw new Error('El código está incompleto o tiene alguna letra cambiada. Cópialo entero otra vez.');
+  let d; try { let b=unb64(body.slice(1)); if(body[0]==='B') b=await squeeze(b,new DecompressionStream('deflate-raw')); d=JSON.parse(new TextDecoder().decode(b)); } catch(e){ throw new Error('Este navegador no puede leer el código. Prueba con uno más actual.'); }
+  // un código puede venir de cualquiera: solo se aceptan números, nombres internos y textos sin HTML
+  const bad=v=>typeof v==='string' ? /[<>&"`]/.test(v) : v && typeof v==='object' ? Object.entries(v).some(([k,x])=>bad(k)||bad(x)) : false;
+  const I=SAVE_IDS, int=(v,max=1e9)=>Number.isFinite(v)&&v>0?Math.min(max,Math.floor(v)):0, arr=v=>Array.isArray(v)?v:[], more=arr(arr(d)[13]);
+  if(!Array.isArray(d) || bad(d)) throw new Error('El código no es válido.');
+  const merge=(o,i,max)=>{ for(const e of arr(more[i])) if(Array.isArray(e) && /^[a-z0-9_]{1,24}$/i.test(e[0]) && int(e[1],max)) o[e[0]]=int(e[1],max); return o; };
+  const bits=(ids,t,i)=>{ const b=unb64(String(t||'')), o={}; ids.forEach((k,n)=>{ if(b[n>>3]>>(n&7)&1) o[k]=1; }); return merge(o,i,1); };
+  const nums=(ids,l,i,max)=>{ const o={}; ids.forEach((k,n)=>{ const v=int(+l[n],max); if(v) o[k]=v; }); return merge(o,i,max); };
+  const P={ name:String(d[0]||'').slice(0,14), wins:int(d[1]), runs:int(d[2]), hands:int(d[3]), best:int(d[4],HUGE), ante:int(d[5])||1, deck:DECKS.some(k=>k.id===d[6])?d[6]:'rojo', seen:bits(I.seen,d[7],0), goals:bits(I.goals,d[8],1),
+    stickers:nums(I.seen,String(d[9]||''),2,STAKES.length), deckWins:nums(I.decks,arr(d[10]),3), deckStake:nums(I.decks,arr(d[11]),4,STAKES.length), chWins:nums(I.ch,arr(d[12]),5) };
+  return {P, run:d[14]&&d[14].v===1?d[14]:null};
+}
+/* pone el progreso leído en lugar del de este navegador; devuelve false si la partida a medias no se pudo recuperar */
+function applySave({P,run}){
+  runActive=false; clearRun(); FLAME.set(0); ['menuOverlay','dvOverlay','shopOverlay','packOverlay','blindOverlay','winOverlay','handsOverlay','endOverlay'].forEach(hide);
+  handEls.forEach(el=>el.remove()); handEls.clear(); jokerEls=new WeakMap(); for(const id of ['jokerSlots','consSlots']) $(id).innerHTML=''; updateSelInfo.last=null; FX.resetMoney();
+  for(const k in PROFILE) delete PROFILE[k]; Object.assign(PROFILE,P); saveProfile();
+  const ok=!run || loadRun(run); if(!runActive){ newGame(); S._sortMode='rank'; }
+  render(); refreshTitle(); return ok;
+}
+(function saveWindow(){
+  let ready=null, undo=null; const note=(id,t,bad)=>{ $(id).textContent=t||''; $(id).classList.toggle('bad',!!bad); };
+  const line=(P,run)=>[P.name||T('Jugador'),T('{p} de progreso',{p:pc(profileStats(P).total)}),T('Victorias')+': '+num(P.wins),run?T('partida en el Ante {n}',{n:num(+run.ante||1)}):T('sin partida a medias')].join(' · ');
+  const stale=()=>{ $('svDone').style.display='none'; note('svNote'); }, ask=on=>{ $('svAsk').style.display=on?'':'none'; $('svLoad').style.display=on?'none':''; if(!on) ready=null; };
+  $('saveBtn').querySelector('i').innerHTML=ICON_ART.u_guardar;
+  $('saveBtn').addEventListener('click',()=>{ $('svName').value=PROFILE.name; $('svIn').value=''; $('svRunRow').style.display=runActive?'':'none'; $('svUndo').style.display='none'; undo=null; stale(); ask(false); note('svMsg'); show('saveOverlay'); });
+  $('svName').addEventListener('input',stale); $('svRun').addEventListener('change',stale); $('svIn').addEventListener('input',()=>{ ask(false); note('svMsg'); });
+  $('svMake').addEventListener('click',async()=>{ const n=$('svName').value.trim().replace(/[<>&"`]/g,''); if(!n){ note('svNote',T('Escribe antes tu nombre.'),true); $('svName').focus(); Sound.error(); return; }
+    PROFILE.name=n; saveProfile(); refreshTitle(); const c=await makeCode($('svRun').checked); $('svOut').value=c; $('svDone').style.display=''; $('svOut').scrollTop=0; note('svNote',T('{n} letras. Guárdalo entero: en un correo, una nota o un mensaje para ti.',{n:num(c.length)})); Sound.magic(); });
+  $('svCopy').addEventListener('click',async()=>{ const o=$('svOut'); let ok=false; try { await navigator.clipboard.writeText(o.value); ok=true; } catch(e){ o.focus(); o.select(); try { ok=document.execCommand('copy'); } catch(e2){} }
+    note('svNote',ok?T('¡Copiado! Pégalo donde no lo pierdas.'):T('Está seleccionado: cópialo con Ctrl+C.')); if(ok) Sound.select(); else { o.focus(); o.select(); } });
+  $('svOut').addEventListener('focus',()=>$('svOut').select());
+  $('svLoad').addEventListener('click',async()=>{ $('svUndo').style.display='none'; try { ready=await readCode($('svIn').value); } catch(e){ note('svMsg',T(e.message),true); Sound.error(); return; }
+    note('svMsg'); $('svNew').textContent=line(ready.P,ready.run); $('svOld').textContent=line(PROFILE,runActive&&S); ask(true); Sound.select(); });
+  $('svNo').addEventListener('click',()=>ask(false));
+  $('svYes').addEventListener('click',async()=>{ const d=ready; if(!d) return; ready=null; undo=await makeCode(true); const ok=applySave(d); ask(false); $('svIn').value=''; stale(); $('svName').value=PROFILE.name; $('svRunRow').style.display=runActive?'':'none'; $('svUndo').style.display='';
+    note('svMsg',ok?T('¡Hola, {n}! Tu progreso ya está aquí.',{n:PROFILE.name||T('Jugador')}):T('Progreso cargado, pero la partida a medias no se ha podido recuperar.'),!ok); Sound.win(); });
+  $('svUndo').addEventListener('click',async()=>{ if(!undo) return; const c=undo; undo=null; applySave(await readCode(c)); $('svUndo').style.display='none'; $('svName').value=PROFILE.name; $('svRunRow').style.display=runActive?'':'none'; stale(); note('svMsg',T('Hecho: vuelve a estar lo que tenías antes.')); Sound.sort(); });
+})();
+
 /* ---------------- Ver el mazo ----------------
    En una ronda, las cartas que ya han salido se ven apagadas. */
 let dvAll=false;
@@ -5617,7 +5731,7 @@ $('profileBtn').addEventListener('click',openProfile);
 $('menuBtn').addEventListener('click',goTitle);
 $('helpBtn').addEventListener('click',()=>show('helpOverlay'));
 $('pfName').addEventListener('input',e=>{ PROFILE.name=e.target.value.trim(); saveProfile(); refreshTitle(); });
-const CLOSABLE=[['mCont','menuOverlay'],['dvClose','dvOverlay'],['deckBack','deckOverlay'],['pfClose','profileOverlay'],['colClose','colOverlay'],['helpClose','helpOverlay'],['setCloseBtn','setOverlay'],['handsCloseBtn','handsOverlay']];
+const CLOSABLE=[['mCont','menuOverlay'],['dvClose','dvOverlay'],['deckBack','deckOverlay'],['pfClose','profileOverlay'],['svClose','saveOverlay'],['colClose','colOverlay'],['helpClose','helpOverlay'],['setCloseBtn','setOverlay'],['handsCloseBtn','handsOverlay']];
 for(const [b,o] of CLOSABLE){ $(b).addEventListener('click',()=>{ hideTip(); hide(o); }); $(o).addEventListener('click',e=>{ if(e.target.id===o){ hideTip(); hide(o); } }); }
 document.querySelectorAll('#langBtns button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 document.querySelectorAll('[data-avatar]').forEach(a=>{ a.innerHTML=JOKER_ART.comodin; });
@@ -5650,10 +5764,10 @@ $('setBtn').addEventListener('click',()=>{ syncSettings(); refreshTitle(); show(
 $('infoBtn').addEventListener('click',()=>{ renderHandLevels(); show('handsOverlay'); });
 /* teclado */
 document.addEventListener('keydown',e=>{
-  if(e.target.matches && e.target.matches('input[type=text]')){ if(e.key==='Enter'||e.key==='Escape') e.target.blur(); return; }
+  if(e.target.matches && e.target.matches('input[type=text],textarea')){ if(e.key==='Enter'||e.key==='Escape') e.target.blur(); return; }
   if(e.key==='m'||e.key==='M'){ $('muteBtn').click(); return; }
   if($('deckOverlay').classList.contains('show') && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter'].includes(e.key)){ e.preventDefault(); const d=['ArrowLeft','ArrowUp'].includes(e.key)?-1:1; if(e.key==='Enter') playPick(); else if(pickTab==='desafios') pickChallenge(chIx+d); else pickDeck(deckIx+d); return; }
-  if(e.key==='Escape'){ hideTip(); for(const o of ['deckOverlay','helpOverlay','setOverlay','handsOverlay','colOverlay','profileOverlay','dvOverlay','menuOverlay']) if($(o).classList.contains('show')){ hide(o); return; } openMenu(); return; }
+  if(e.key==='Escape'){ hideTip(); for(const o of ['saveOverlay','deckOverlay','helpOverlay','setOverlay','handsOverlay','colOverlay','profileOverlay','dvOverlay','menuOverlay']) if($(o).classList.contains('show')){ hide(o); return; } openMenu(); return; }
   if((e.key==='d'||e.key==='D') && playing()){ if($('dvOverlay').classList.contains('show')) hide('dvOverlay'); else if(!['deckOverlay','setOverlay','endOverlay'].some(o=>$(o).classList.contains('show'))) openDeckView(); return; }
   if(document.querySelector('.overlay.show')) return; // con una ventana abierta no se juega
   if(e.key==='Enter'){ if(!$('playBtn').disabled) playHand(); }
