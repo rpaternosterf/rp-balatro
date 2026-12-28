@@ -1,4 +1,4 @@
-# 🃏 Jokeró
+# 🃏 Fool's Ante
 
 Un **roguelike de póker deckbuilding** original, inspirado en el género popularizado por *Balatro*.
 Mismas mecánicas que lo hacen adictivo (manos de póker, fichas × multiplicador, Jokers,
