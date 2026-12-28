@@ -2,7 +2,7 @@
 
 Un **roguelike de póker deckbuilding** original, inspirado en el género popularizado por *Balatro*.
 Mismas mecánicas que lo hacen adictivo (manos de póker, fichas × multiplicador, Jokers,
-ciegas, tienda, mejoras de cartas), pero con **arte, colores y sonidos 100 % originales**.
+ciegas, tienda, mejoras de cartas), pero con **arte y sonidos originales** (la fuente es de terceros, ver Créditos).
 
 > No contiene ni reproduce ningún asset de Balatro (sonidos, música, arte de cartas/Jokers,
 > fondos). Es un juego independiente para uso personal.
@@ -40,5 +40,9 @@ No necesitas instalar nada. Es un único archivo:
 - Mejoras de carta (Oro, Acero, Cristal).
 - **Vales** en la tienda: mejoras permanentes (+tamaño de mano, +manos, +descartes, interés…).
 - **9 efectos de ciega jefe** distintos.
+- Todos los iconos son dibujos SVG propios incluidos en el archivo (`JOKER_ART` e `ICON_ART`).
+
+## Créditos
+- Fuente de los textos: **m6x11**, de Daniel Linssen (<https://managore.itch.io/m6x11>).
 
 ¡Disfruta!

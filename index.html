@@ -134,6 +134,13 @@
   }
   .joker .jart { font-size:34px; text-align:center; filter:drop-shadow(0 2px 1px rgba(0,0,0,.55)); }
   .joker .jart svg { width:50px; height:50px; display:block; }
+  .k-planeta .jframe { background:radial-gradient(circle at 50% 35%, #34508f, #131a3c); }
+  .k-tarot .jframe { background:radial-gradient(circle at 50% 38%, #8a5674, #3a1f38); }
+  .k-espectral .jframe { background:radial-gradient(circle at 50% 38%, #3f7f86, #142f3c); }
+  .joker .edtag svg, .card .enh svg, .card .editbadge svg, .sitem .sedbadge svg { width:15px; height:15px; display:block; }
+  .uicon { display:inline-block; vertical-align:-4px; } .uicon svg { width:24px; height:24px; display:block; }
+  #muteBtn svg { width:20px; height:20px; display:block; }
+  .bicon svg { width:64px; height:64px; } #blindCoin svg { width:100%; height:100%; display:block; }
   .joker .jname { font-size:8.5px; font-weight:700; color:#3c2f13; line-height:1; text-align:center;
     padding:3px 2px 4px; min-height:18px; display:flex; align-items:center; justify-content:center; }
   .joker .jsell {
@@ -172,16 +179,16 @@
   .card.sel { transform:rotate(var(--rot,0deg)) translateY(calc(var(--dy,0px) - 26px)); animation:none; z-index:8; border-color:var(--gold); box-shadow:0 4px 0 #b89a3a, 0 14px 20px rgba(0,0,0,.5); }
   .card.sel:hover { transform:rotate(var(--rot,0deg)) translateY(calc(var(--dy,0px) - 32px)) !important; }
   .card .corner { position:absolute; display:flex; flex-direction:column; align-items:center; line-height:.82; font-weight:800; }
-  .card .corner.tl { top:5px; left:6px; }
-  .card .corner.br { bottom:5px; right:6px; transform:rotate(180deg); }
-  .card .corner .cr { font-size:16px; }
+  .card .corner.tl { top:5px; left:4px; }
+  .card .corner.br { bottom:5px; right:4px; transform:rotate(180deg); }
+  .card .corner .cr { font-size:16px; letter-spacing:-1.5px; }
   .card .corner .cs { width:11px; height:11px; margin-top:1px; }
   .card .sv { display:block; width:100%; height:100%; }
   .card .sv path { fill:currentColor; }
   .card .cface { position:absolute; top:14px; bottom:14px; left:15px; right:15px; }
-  .card .cpip { position:absolute; width:14px; height:14px; }
+  .card .cpip { position:absolute; width:12px; height:12px; }
   .card .bigpip { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:42px; height:42px; }
-  .card .cface.court { top:8px; bottom:8px; left:7px; right:7px;
+  .card .cface.court { top:9px; bottom:9px; left:18px; right:18px;
     border:2px solid rgba(0,0,0,.14); border-radius:7px; overflow:hidden;
     background:linear-gradient(160deg,#fbf6e9,#efe6cf); }
   .card .court-fig { display:block; width:100%; height:100%; }
@@ -255,10 +262,10 @@
   .panel h2 { margin:0 0 4px; font-size:28px; font-weight:700; }
   .panel .sub { color:var(--muted); margin-bottom:16px; }
 
-  /* ===== Tienda estilo Balatro (sobre la escena, no ventana negra) ===== */
-  #shopOverlay { background:rgba(4,12,16,.28); backdrop-filter:none; align-items:center; padding:12px; }
+  /* ===== Tienda (sobre la escena, sin tapar el panel izquierdo) ===== */
+  #shopOverlay { background:rgba(4,12,16,.28); backdrop-filter:none; align-items:center; padding:12px 12px 12px 272px; }
   .shoppanel {
-    width:min(900px,96vw); max-height:94vh; display:flex; flex-direction:column; gap:12px;
+    width:min(830px,100%); max-height:94vh; display:flex; flex-direction:column; gap:12px;
     background:linear-gradient(180deg,rgba(18,48,57,.97),rgba(10,32,41,.97)); border:3px solid var(--line);
     border-radius:20px; padding:16px; box-shadow:inset 0 0 0 2px #1d4a56, 0 20px 60px rgba(0,0,0,.6);
   }
@@ -296,21 +303,26 @@
   }
   .sitem .scard {
     width:88px; min-height:112px; border-radius:11px; padding:6px 4px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
-    background:linear-gradient(165deg,#28384a,#141f2b); border:3px solid var(--purple);
+    background:linear-gradient(180deg,#f6eed6,#e7dab8); border:3px solid var(--purple); color:#3c2f13; text-align:center;
     box-shadow:0 4px 0 rgba(0,0,0,.45), 0 7px 10px rgba(0,0,0,.35);
   }
   .sitem.pack .scard { border-color:var(--orange); }
   .sitem.voucher .scard { border-color:var(--gold); }
-  .sitem.planeta .scard { border-color:var(--blue); }
-  .sitem.espectral .scard { border-color:var(--purple); }
-  .sitem .sbig { font-size:34px; filter:drop-shadow(0 2px 1px rgba(0,0,0,.5)); margin-top:4px; }
-  .sitem .sbig svg { width:46px; height:46px; display:block; }
+  .sitem.k-planeta .scard { border-color:var(--blue); }
+  .sitem.k-tarot .scard { border-color:var(--gold); }
+  .sitem.k-espectral .scard { border-color:var(--purple); }
+  .sitem .sbig { width:100%; height:68px; border-radius:6px; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 50% 38%, #37607e, #16293c); box-shadow:inset 0 0 0 2px rgba(0,0,0,.22); }
+  .sitem.k-planeta .sbig { background:radial-gradient(circle at 50% 35%, #34508f, #131a3c); }
+  .sitem.k-tarot .sbig { background:radial-gradient(circle at 50% 38%, #8a5674, #3a1f38); }
+  .sitem.k-espectral .sbig { background:radial-gradient(circle at 50% 38%, #3f7f86, #142f3c); }
+  .sitem .sbig svg { width:54px; height:54px; display:block; filter:drop-shadow(0 2px 1px rgba(0,0,0,.5)); }
   .sitem .scard { position:relative; }
   .sitem .sedbadge { position:absolute; top:3px; right:5px; font-size:12px; z-index:2; }
   .sitem .sname { font-size:10px; font-weight:600; line-height:1.1; margin-top:4px; }
-  .sitem .stag { font-size:8px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-top:2px; }
-  .sitem.ed .stag { color:var(--purple); }
-  .sitem .shint { font-size:9px; color:var(--green); margin-top:4px; height:11px; opacity:0; }
+  .sitem .stag { font-size:9px; color:#7d6a42; text-transform:uppercase; letter-spacing:.5px; margin-top:2px; }
+  .sitem.ed .stag { color:#7440c4; }
+  .sitem .shint { font-size:10px; color:#1f7a45; margin-top:2px; height:11px; opacity:0; }
   .sitem:hover .shint { opacity:1; }
   .shop-emptyvoucher { color:var(--muted); font-size:12px; align-self:center; padding:40px 10px; text-align:center; }
 
@@ -344,7 +356,7 @@
   }
   .toast.show { opacity:1; }
   .credit { text-align:center; color:var(--muted); font-size:11px; padding:4px; }
-  @media (max-width:860px){ #left{ width:210px; flex-basis:210px; } #deckpile{ display:none; } }
+  @media (max-width:860px){ #left{ width:210px; flex-basis:210px; } #shopOverlay{ padding:12px; } #deckpile{ display:none; } }
 </style>
 </head>
 <body>
@@ -353,7 +365,7 @@
   <div id="main">
     <aside id="left">
       <div id="blindToken" class="tok-small">
-        <div class="bt-coin" id="blindCoin">◆</div>
+        <div class="bt-coin" id="blindCoin"></div>
         <div class="bt-info">
           <div id="blindname">Ciega Pequeña</div>
           <div class="bt-sub">Puntúa <b id="targetVal">300</b></div>
@@ -380,7 +392,7 @@
       </div>
       <div class="dashbtns">
         <button id="infoBtn" title="Manos de póker">Manos de póker</button>
-        <button id="muteBtn" title="Sonido">🔊</button>
+        <button id="muteBtn" title="Sonido"></button>
       </div>
     </aside>
 
@@ -447,7 +459,7 @@
       <div class="shop-left">
         <button class="shopnext" id="nextRoundBtn"><span>Siguiente</span><span>ronda</span></button>
         <button class="shopreroll" id="rerollBtn"><span>Reroll</span><span class="rr-cost">$<span id="rerollCost">5</span></span></button>
-        <div class="shop-coin">💰 <b>$<span id="shopMoney">0</span></b></div>
+        <div class="shop-coin"><span class="uicon" id="coinIcon"></span> <b>$<span id="shopMoney">0</span></b></div>
       </div>
       <div class="shop-shelf">
         <div class="shelf-row" id="shopitems"></div>
@@ -465,7 +477,7 @@
 <div class="overlay" id="handsOverlay">
   <div class="panel center" style="width:min(420px,92vw);">
     <h2 style="font-size:22px;">Manos de póker</h2>
-    <div class="sub">Sube de nivel con los planetas 🪐</div>
+    <div class="sub">Sube de nivel con los orbes</div>
     <div id="handLevels"></div>
     <button class="mini" id="handsCloseBtn" style="margin-top:14px; padding:10px 20px;">Cerrar</button>
   </div>
@@ -493,7 +505,7 @@
 <!-- Start -->
 <div class="overlay show" id="startOverlay">
   <div class="panel center">
-    <h2 style="font-size:34px;">🃏 JOKERÓ</h2>
+    <h2 style="font-size:34px;">JOKERÓ</h2>
     <div class="sub">Un roguelike de póker. Construye tu mazo, encadena Jokers y bate las ciegas.</div>
     <div style="text-align:left; max-width:460px; margin:0 auto 18px; color:var(--muted); font-size:13px; line-height:1.6;">
       • Selecciona hasta 5 cartas y <b style="color:var(--ink)">juega una mano de póker</b>.<br>
@@ -656,132 +668,132 @@ function evaluate(cards){
 /* Cada joker: {id,name,art,desc,price,rarity, hooks...}
    hooks reciben contexto {chips,mult,addChips,addMult,xMult, card, handType, state} */
 const JOKER_POOL = [
-  { id:'comodin',   name:'Comodín', art:'🤡', price:2, rarity:'común',
+  { id:'comodin',   name:'Comodín', price:2, rarity:'común',
     desc:'+4 de Multiplicador.', onHand:(ctx)=>ctx.addMult(4) },
-  { id:'tejado',    name:'Tejado de Lata', art:'🏠', price:4, rarity:'común',
+  { id:'tejado',    name:'Tejado de Lata', price:4, rarity:'común',
     desc:'+30 de Fichas.', onHand:(ctx)=>ctx.addChips(30) },
-  { id:'corazon',   name:'Corazón Ardiente', art:'🔥', price:5, rarity:'común',
+  { id:'corazon',   name:'Corazón Ardiente', price:5, rarity:'común',
     desc:'Cada carta de Corazones puntuada da +3 Mult.', onScored:(ctx)=>{ if(ctx.card.suit.id==='H') ctx.addMult(3); } },
-  { id:'hielo',     name:'Diamante Helado', art:'🧊', price:5, rarity:'común',
+  { id:'hielo',     name:'Diamante Helado', price:5, rarity:'común',
     desc:'Cada Diamante puntuado da +30 Fichas.', onScored:(ctx)=>{ if(ctx.card.suit.id==='D') ctx.addChips(30); } },
-  { id:'trebol',    name:'Trébol de Suerte', art:'🍀', price:5, rarity:'común',
+  { id:'trebol',    name:'Trébol de Suerte', price:5, rarity:'común',
     desc:'Cada Trébol puntuado da +3 Mult.', onScored:(ctx)=>{ if(ctx.card.suit.id==='C') ctx.addMult(3); } },
-  { id:'lapida',    name:'Lápida', art:'🪦', price:5, rarity:'común',
+  { id:'lapida',    name:'Lápida', price:5, rarity:'común',
     desc:'Cada Pica puntuada da +30 Fichas.', onScored:(ctx)=>{ if(ctx.card.suit.id==='S') ctx.addChips(30); } },
-  { id:'gemelos',   name:'Gemelos', art:'👯', price:5, rarity:'común',
+  { id:'gemelos',   name:'Gemelos', price:5, rarity:'común',
     desc:'Si la mano es Pareja o Doble Pareja, ×3 Mult.',
     onHand:(ctx)=>{ if(ctx.handType==='Pareja'||ctx.handType==='Doble Pareja') ctx.xMult(3); } },
-  { id:'escalador', name:'Escalador', art:'🧗', price:5, rarity:'común',
+  { id:'escalador', name:'Escalador', price:5, rarity:'común',
     desc:'Si la mano contiene una Escalera, +80 Fichas y +4 Mult.',
     onHand:(ctx)=>{ if(ctx.handType.includes('Escalera')){ ctx.addChips(80); ctx.addMult(4);} } },
-  { id:'avaro',     name:'Avaro', art:'🪙', price:6, rarity:'común',
+  { id:'avaro',     name:'Avaro', price:6, rarity:'común',
     desc:'+1 Mult por cada $5 que tengas (máx +20).',
     onHand:(ctx)=>{ ctx.addMult(Math.min(20, Math.floor(ctx.state.money/5))); } },
-  { id:'cara',      name:'Caras Serias', art:'🧐', price:6, rarity:'común',
+  { id:'cara',      name:'Caras Serias', price:6, rarity:'común',
     desc:'Cada figura (J,Q,K) puntuada da +20 Fichas.',
     onScored:(ctx)=>{ if([11,12,13].includes(ctx.card.rank.id)) ctx.addChips(20); } },
-  { id:'as',        name:'Culto del As', art:'🅰️', price:6, rarity:'poco común',
+  { id:'as',        name:'Culto del As', price:6, rarity:'poco común',
     desc:'Cada As puntuado da +20 Fichas y +4 Mult.',
     onScored:(ctx)=>{ if(ctx.card.rank.id===14){ ctx.addChips(20); ctx.addMult(4);} } },
-  { id:'bola',      name:'Bola de Nieve', art:'❄️', price:6, rarity:'poco común',
+  { id:'bola',      name:'Bola de Nieve', price:6, rarity:'poco común',
     desc:'Gana +1 Mult permanente cada vez que juegas una mano.',
     stackMult:0, onHand:(ctx)=>{ ctx.joker.stackMult=(ctx.joker.stackMult||0)+1; ctx.addMult(ctx.joker.stackMult); },
     dynDesc:(j)=>`Actualmente +${j.stackMult||0} Mult. Sube +1 por mano jugada.` },
-  { id:'cosecha',   name:'Cosecha', art:'🌾', price:6, rarity:'poco común',
+  { id:'cosecha',   name:'Cosecha', price:6, rarity:'poco común',
     desc:'Si juegas exactamente 5 cartas, +50 Fichas y ×1.5 Mult.',
     onHand:(ctx)=>{ if(ctx.playedCount===5){ ctx.addChips(50); ctx.xMult(1.5);} } },
-  { id:'espejo',    name:'Espejo', art:'🪞', price:7, rarity:'poco común',
+  { id:'espejo',    name:'Espejo', price:7, rarity:'poco común',
     desc:'×1 Mult +0.1 por cada carta en tu mano sin jugar al puntuar.',
     onHand:(ctx)=>{ ctx.xMult(1 + ctx.handRemaining*0.1); },
     dynDesc:()=>'×Mult según cartas que te quedan en mano.' },
-  { id:'usurero',   name:'Usurero', art:'💰', price:6, rarity:'poco común',
+  { id:'usurero',   name:'Usurero', price:6, rarity:'poco común',
     desc:'El interés al final de ronda llega hasta $10 (en vez de $5).',
     passiveInterestCap:10 },
-  { id:'recaudador',name:'Recaudador', art:'🧾', price:5, rarity:'común',
+  { id:'recaudador',name:'Recaudador', price:5, rarity:'común',
     desc:'Gana $4 extra al superar cada ciega.', onBlindWin:(st)=>{ st.money+=4; } },
-  { id:'cometa',    name:'Cometa', art:'☄️', price:8, rarity:'raro',
+  { id:'cometa',    name:'Cometa', price:8, rarity:'raro',
     desc:'×Mult igual a 1 + (nº de Jokers × 0.25).',
     onHand:(ctx)=>{ ctx.xMult(1 + ctx.state.jokers.length*0.25); } },
-  { id:'obelisco',  name:'Obelisco', art:'🗿', price:8, rarity:'raro',
+  { id:'obelisco',  name:'Obelisco', price:8, rarity:'raro',
     desc:'×Mult +0.2 por cada mano jugada esta ronda sin repetir el mismo tipo.',
     onHand:(ctx)=>{ const seen=ctx.state.handTypesThisRound||[]; const uniq=new Set(seen).size; ctx.xMult(1+uniq*0.2); },
     dynDesc:()=>'Premia variar los tipos de mano en la ronda.' },
-  { id:'motor',     name:'Motor V8', art:'🏎️', price:8, rarity:'raro',
+  { id:'motor',     name:'Motor V8', price:8, rarity:'raro',
     desc:'×2 Mult si la mano es Trío, Póker o Repóker.',
     onHand:(ctx)=>{ if(['Trío','Póker','Repóker'].includes(ctx.handType)) ctx.xMult(2); } },
-  { id:'prisma',    name:'Prisma', art:'🔷', price:9, rarity:'raro',
+  { id:'prisma',    name:'Prisma', price:9, rarity:'raro',
     desc:'×Mult +0.15 por cada palo distinto entre las cartas puntuadas.',
     onHand:(ctx)=>{ const suits=new Set(ctx.scoring.map(c=>c.suit.id)); ctx.xMult(1+suits.size*0.15); } },
-  { id:'reloj',     name:'Reloj de Arena', art:'⏳', price:7, rarity:'poco común',
+  { id:'reloj',     name:'Reloj de Arena', price:7, rarity:'poco común',
     desc:'+2 Mult por cada descarte que te quede sin usar al puntuar.',
     onHand:(ctx)=>{ ctx.addMult(ctx.state.discards*2); } },
-  { id:'banquero',  name:'Banquero', art:'🏦', price:7, rarity:'poco común',
+  { id:'banquero',  name:'Banquero', price:7, rarity:'poco común',
     desc:'×1.5 Mult si tienes $30 o más.',
     onHand:(ctx)=>{ if(ctx.state.money>=30) ctx.xMult(1.5); } },
 
   /* --- cartas puntuadas por valor --- */
-  { id:'impar',     name:'El Impar', art:'🎲', price:5, rarity:'común',
+  { id:'impar',     name:'El Impar', price:5, rarity:'común',
     desc:'Cada carta impar (A,3,5,7,9) puntuada da +25 Fichas.',
     onScored:(ctx)=>{ if([14,3,5,7,9].includes(ctx.card.rank.id)) ctx.addChips(25); } },
-  { id:'par',       name:'El Par', art:'🎯', price:5, rarity:'común',
+  { id:'par',       name:'El Par', price:5, rarity:'común',
     desc:'Cada carta par (2,4,6,8,10) puntuada da +4 Mult.',
     onScored:(ctx)=>{ if([2,4,6,8,10].includes(ctx.card.rank.id)) ctx.addMult(4); } },
-  { id:'fibonacci', name:'Fibonacci', art:'🐚', price:9, rarity:'raro',
+  { id:'fibonacci', name:'Fibonacci', price:9, rarity:'raro',
     desc:'Cada A, 2, 3, 5 u 8 puntuada da +6 Mult.',
     onScored:(ctx)=>{ if([14,2,3,5,8].includes(ctx.card.rank.id)) ctx.addMult(6); } },
-  { id:'moneda',    name:'Moneda de la Suerte', art:'🍀', price:6, rarity:'poco común',
+  { id:'moneda',    name:'Moneda de la Suerte', price:6, rarity:'poco común',
     desc:'Gana $1 cada vez que puntúas un As.',
     onScored:(ctx)=>{ if(ctx.card.rank.id===14) ctx.state.money+=1; } },
 
   /* --- efectos de mano --- */
-  { id:'guante',    name:'Guante de Boxeo', art:'🥊', price:5, rarity:'común',
+  { id:'guante',    name:'Guante de Boxeo', price:5, rarity:'común',
     desc:'+15 Fichas por cada carta jugada que NO puntúa.',
     onHand:(ctx)=>{ ctx.addChips((ctx.playedCount - ctx.scoring.length)*15); } },
-  { id:'bufon',     name:'Bufón', art:'🃏', price:4, rarity:'común',
+  { id:'bufon',     name:'Bufón', price:4, rarity:'común',
     desc:'+1 Mult por cada carta que retienes en la mano al puntuar.',
     onHand:(ctx)=>{ ctx.addMult(ctx.handRemaining); } },
-  { id:'cuco',      name:'Reloj de Cuco', art:'🐦', price:4, rarity:'común',
+  { id:'cuco',      name:'Reloj de Cuco', price:4, rarity:'común',
     desc:'+40 Fichas y +4 Mult en la primera mano de cada ronda.',
     onHand:(ctx)=>{ if(ctx.state.handTypesThisRound.length===0){ ctx.addChips(40); ctx.addMult(4);} } },
-  { id:'coleccio',  name:'El Coleccionista', art:'🗃️', price:7, rarity:'poco común',
+  { id:'coleccio',  name:'El Coleccionista', price:7, rarity:'poco común',
     desc:'+3 Mult por cada valor distinto entre las cartas puntuadas.',
     onHand:(ctx)=>{ const r=new Set(ctx.scoring.map(c=>c.rank.id)); ctx.addMult(r.size*3); } },
-  { id:'parasito',  name:'Parásito', art:'🦠', price:8, rarity:'raro',
+  { id:'parasito',  name:'Parásito', price:8, rarity:'raro',
     desc:'Si tu mano jugada es Carta Alta, +100 Fichas y +12 Mult.',
     onHand:(ctx)=>{ if(ctx.handType==='Carta Alta'){ ctx.addChips(100); ctx.addMult(12);} } },
-  { id:'arlequin',  name:'Arlequín', art:'🎭', price:7, rarity:'poco común',
+  { id:'arlequin',  name:'Arlequín', price:7, rarity:'poco común',
     desc:'×1.5 Mult si tienes 3 o más Jokers.',
     onHand:(ctx)=>{ if(ctx.state.jokers.length>=3) ctx.xMult(1.5); } },
-  { id:'rayo',      name:'Rayo', art:'⚡', price:8, rarity:'raro',
+  { id:'rayo',      name:'Rayo', price:8, rarity:'raro',
     desc:'×Mult +0.2 por cada mano que te quede esta ronda (incluida esta).',
     onHand:(ctx)=>{ ctx.xMult(1 + ctx.state.hands*0.2); } },
-  { id:'dado',      name:'Dado Cargado', art:'🎰', price:6, rarity:'poco común',
+  { id:'dado',      name:'Dado Cargado', price:6, rarity:'poco común',
     desc:'25% de probabilidad de +40 Mult al jugar una mano.',
     onHand:(ctx)=>{ if(Math.random()<0.25) ctx.addMult(40); } },
 
   /* --- cartas retenidas en mano --- */
-  { id:'faro',      name:'Faro', art:'🗼', price:6, rarity:'poco común',
+  { id:'faro',      name:'Faro', price:6, rarity:'poco común',
     desc:'Cada figura (J,Q,K) que retienes en la mano da +15 Fichas al puntuar.',
     onHeld:(ctx)=>{ if([11,12,13].includes(ctx.card.rank.id)) ctx.addChips(15); } },
-  { id:'acerero',   name:'Alma de Acero', art:'⚙️', price:7, rarity:'raro',
+  { id:'acerero',   name:'Alma de Acero', price:7, rarity:'raro',
     desc:'Cada carta de Acero que retienes en la mano da ×1.2 Mult.',
     onHeld:(ctx)=>{ if(ctx.card.enh==='acero') ctx.xMult(1.2); } },
 
   /* --- al descartar / al ganar --- */
-  { id:'cuervo',    name:'Cuervo Carroñero', art:'🐦‍⬛', price:6, rarity:'poco común',
+  { id:'cuervo',    name:'Cuervo Carroñero', price:6, rarity:'poco común',
     desc:'Gana +0.2 Mult permanente cada vez que descartas una carta.', xtra:0,
     onDiscard:(ctx)=>{ ctx.joker.xtra=(ctx.joker.xtra||0)+0.2; },
     onHand:(ctx)=>{ ctx.addMult(ctx.joker.xtra||0); },
     dynDesc:(j)=>`Actualmente +${(j.xtra||0).toFixed(1)} Mult.` },
-  { id:'mecenas',   name:'Mecenas', art:'🎩', price:6, rarity:'poco común',
+  { id:'mecenas',   name:'Mecenas', price:6, rarity:'poco común',
     desc:'Gana $6 extra al superar una Ciega Jefe.',
     onBlindWin:(st)=>{ if(st.blindType==='boss') st.money+=6; } },
 
   /* --- sinergia con ediciones y sellos --- */
-  { id:'reflejo',   name:'Reflejo', art:'🪩', price:7, rarity:'raro',
+  { id:'reflejo',   name:'Reflejo', price:7, rarity:'raro',
     desc:'×1.25 Mult por cada carta Policromática que puntúas.',
     onScored:(ctx)=>{ if(ctx.card.edition==='poly') ctx.xMult(1.25); } },
-  { id:'anticuario',name:'Anticuario', art:'🏺', price:6, rarity:'poco común',
+  { id:'anticuario',name:'Anticuario', price:6, rarity:'poco común',
     desc:'+40 Fichas por cada carta con sello que puntúas.',
     onScored:(ctx)=>{ if(ctx.card.seal) ctx.addChips(40); } },
 ];
@@ -829,71 +841,166 @@ const JOKER_ART = {
   reflejo:`<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="18" fill="#9fb8d9"/><g stroke="#5f7aa2" stroke-width="1.2"><path d="M14 34H50M32 16V52M19 21L45 47M45 21L19 47M20 28H44M20 40H44"/></g><g fill="#fff"><path d="M24 26l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g></svg>`,
   anticuario:`<svg viewBox="0 0 64 64"><path d="M26 14Q26 10 32 10Q38 10 38 14L36 18Q46 24 46 38Q46 52 32 52Q18 52 18 38Q18 24 28 18Z" fill="#c98a5a" stroke="#8a5a2b" stroke-width="2"/><path d="M24 30Q32 36 40 30" stroke="#8a5a2b" stroke-width="2" fill="none"/><path d="M22 40Q32 46 42 40" stroke="#8a5a2b" stroke-width="2" fill="none"/></svg>`,
 };
-function artFor(o){ return (o && JOKER_ART[o.id]) ? JOKER_ART[o.id] : (o ? (o.art||'') : ''); }
+/* ---------------- Arte propio (SVG): consumibles, sobres, vales, ciegas y marcas ---------------- */
+const ICON_ART = (() => {
+  const svg = s => `<svg viewBox="0 0 64 64">${s}</svg>`;
+  const suit = (id,x,y,size,fill) => `<path transform="translate(${x-size/2},${y-size/2}) scale(${size/100})" d="${SUIT_PATH[id]}" fill="${fill}"/>`;
+  const star = (x,y,r,fill) => `<path d="M${x} ${y-r}L${x+r*.26} ${y-r*.26}L${x+r} ${y}L${x+r*.26} ${y+r*.26}L${x} ${y+r}L${x-r*.26} ${y+r*.26}L${x-r} ${y}L${x-r*.26} ${y-r*.26}Z" fill="${fill}"/>`;
+  // --- Orbes: esfera con franjas + minicartas que dibujan la mano que mejoran ---
+  const CX=32, CY=23, R=16;
+  const band = (y1,y2,fill) => { const x1=Math.sqrt(R*R-y1*y1).toFixed(1), x2=Math.sqrt(R*R-y2*y2).toFixed(1);
+    return `<path transform="translate(${CX},${CY})" d="M-${x1} ${y1}H${x1}A${R} ${R} 0 0 1 ${x2} ${y2}H-${x2}A${R} ${R} 0 0 1 -${x1} ${y1}Z" fill="${fill}"/>`; };
+  const shade = `<path d="M${CX+3} ${CY-R+.3}A${R} ${R} 0 0 1 ${CX+3} ${CY+R-.3}A21 21 0 0 0 ${CX+3} ${CY-R+.3}Z" fill="#000" opacity=".25"/>`;
+  const minis = (cols,rise=0) => { const n=cols.length, w=8, g=2, x0=32-(n*w+(n-1)*g)/2;
+    return cols.map((c,i)=>`<rect x="${x0+i*(w+g)}" y="${47-(rise?(i-(n-1)/2)*rise:0)}" width="${w}" height="11" rx="2" fill="${c}" stroke="#101820" stroke-width="1.4"/>`).join(''); };
+  const orb = (base,bands,cards,extra='') => svg(`<circle cx="${CX}" cy="${CY}" r="${R}" fill="${base}"/>${bands}${shade}${extra}${cards}`);
+  const crater = (x,y,r,f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+  const A='#ffd25e', B='#ff7a6b', C='#6fd3ff', D='#8fe39a', E='#f4efe0';
+  // --- Pintores: brochazo del color del palo con su figura ---
+  const painter = (col,dark,id) => svg(`<path d="M8 42Q14 28 28 32Q40 35 52 26Q58 40 46 50Q30 60 14 54Q6 50 8 42Z" fill="${col}"/>${suit(id,29,44,17,'#fbf4e2')}<path d="M37 31L55 7L60 11L43 35Z" fill="#c98a4b"/><path d="M34 29L43 36L38 42Q31 42 27 45Q28 36 34 29Z" fill="${dark}"/><path d="M36 28L40 24L46 29L43 36Z" fill="#d6dde2"/>`);
+  // --- Lacres espectrales ---
+  const wax = (c,d,mark) => svg(`<path d="M20 34L12 60L22 54L30 60L32 38ZM44 34L52 60L42 54L34 60L32 38Z" fill="${d}"/><path d="M32 5Q39 3 43 9Q51 9 52 17Q59 22 55 29Q56 37 48 39Q43 46 35 43Q27 47 21 41Q12 40 12 31Q6 25 11 18Q12 9 21 9Q25 3 32 5Z" fill="${c}"/><circle cx="33" cy="25" r="14" fill="${d}"/><circle cx="33" cy="24" r="13" fill="${c}"/>${mark}`);
+  // --- Sobres: bolsa sellada con emblema ---
+  const pouch = (c,d,emb) => svg(`<path d="M14 12H50L53 56Q32 61 11 56Z" fill="${c}"/><path d="M14 12H50L51 24Q32 31 13 24Z" fill="${d}"/><path d="M14 12L17 6L21 11L25 6L29 11L33 6L37 11L41 6L45 11L48 6L50 12Z" fill="${d}"/><circle cx="32" cy="39" r="12" fill="#fbf4e2"/>${emb}`);
+  const ticket = inner => svg(`<path d="M6 12H58V26Q52 32 58 38V52H6V38Q12 32 6 26Z" fill="#f3d27a"/><path d="M10 16H54V24Q48 32 54 40V48H10V40Q16 32 10 24Z" fill="#7a3f5c"/>${inner}`);
+  const chip = (c,d,n) => svg(`<circle cx="32" cy="34" r="25" fill="${d}"/><circle cx="32" cy="31" r="25" fill="${c}"/><circle cx="32" cy="31" r="20" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 11.9"/><circle cx="32" cy="31" r="13" fill="${d}"/>${n}`);
+
+  return {
+    // Orbes
+    pl_alta:   orb('#8d94a8', crater(26,17,3.5,'#6d7489')+crater(36,28,4.5,'#6d7489')+crater(25,30,2.2,'#6d7489'), minis([E])),
+    pl_pareja: orb('#e58a5b', band(-7,-2,'#f7b98a')+band(4,8,'#b85c3a'), minis([A,A])),
+    pl_doble:  orb('#4fa89a', band(-10,-6,'#8fdccb')+band(-1,4,'#2f7a72')+band(8,11,'#8fdccb'), minis([A,A,C,C])),
+    pl_trio:   orb('#b65fa5', band(-4,1,'#e39ad2')+band(5,7,'#843c78'), minis([B,B,B])),
+    pl_escalera:orb('#5b86d6', `<path d="M17 28L22 28L22 23L28 23L28 18L34 18L34 13L41 13L43 12A16 16 0 0 1 32 39A16 16 0 0 1 17 28Z" fill="#3a5fae"/>`, minis([E,E,E,E,E],3)),
+    pl_color:  orb('#4c9a57', `<path d="M17 20Q24 13 30 19T46 17Q49 24 47 28Q40 33 33 27T17 27Z" fill="#a5dc82"/>`, minis([D,D,D,D,D])),
+    pl_full:   orb('#c9a24a', band(-9,-4,'#f0d389')+band(0,2,'#8f6d25')+band(5,9,'#f0d389'), minis([B,B,B,C,C]), `<ellipse cx="32" cy="23" rx="25" ry="5" fill="none" stroke="#e9dcb8" stroke-width="2.5" stroke-dasharray="46 27 60 0" transform="rotate(-14 32 23)"/>`),
+    pl_poker:  orb('#cf4a4a', crater(26,18,5,'#f08a72')+crater(38,28,3.5,'#f08a72')+band(9,12,'#8f2c35'), minis([A,A,A,A])),
+    pl_repoker:orb('#6a55c4', `<path d="M32 12L35.5 20L44 20.6L37.4 26L39.6 34.4L32 29.8L24.4 34.4L26.6 26L20 20.6L28.5 20Z" fill="#c9bbff"/>`, minis([C,C,C,C,C])),
+    pl_ecolor: orb('#2f9fb8', band(-8,-5,'#a6ecf2')+band(3,6,'#1d6c86'), minis([D,D,D,D,D],3), `<g fill="none" stroke="#bff5e0" stroke-width="2"><path d="M8 30Q10 6 34 4"/><path d="M56 16Q55 38 33 42"/></g>`),
+    pl_real:   orb('#ffb93a', band(-3,3,'#ffd98a'), minis([A,A,A,A,A],3), `<path d="M20 11L18 1L26 6L32 0L38 6L46 1L44 11Z" fill="#fff0b8" stroke="#c07a16" stroke-width="1.5"/><circle cx="32" cy="7" r="1.8" fill="#d8453f"/>`),
+    // Tarots: oficios
+    tr_oro: svg(`<path d="M26 6H38V10H36V24L52 50Q55 58 46 58H18Q9 58 12 50L28 24V10H26Z" fill="#cfe9ee"/><path d="M21 40H43L49 51Q51 55 46 55H18Q13 55 15 51Z" fill="#f6b92e"/><circle cx="27" cy="46" r="3" fill="#ffe9a0"/><circle cx="36" cy="50" r="2" fill="#ffe9a0"/><circle cx="33" cy="34" r="2.4" fill="#f6b92e"/><circle cx="31" cy="27" r="1.6" fill="#f6b92e"/>${star(51,16,7,'#ffe27a')}`),
+    tr_acero: svg(`<path d="M8 38H52L58 34V42Q50 48 42 48V52H48V58H18V52H24V48Q12 48 8 38Z" fill="#7d8b97"/><path d="M8 38H52L58 34V37L52 41H9Z" fill="#b9c6cf"/><path d="M20 30L42 14L45 18L23 34Z" fill="#b0713a"/><path d="M36 6L52 22L45 28L30 12Z" fill="#dfe7ec"/><path d="M8 26L14 30M6 34L12 34M12 18L17 25" stroke="#ffc34a" stroke-width="2.5" stroke-linecap="round"/>`),
+    tr_cristal: svg(`<path d="M18 22H46L56 34L32 60L8 34Z" fill="#66c9ea"/><path d="M18 22L24 34L32 22L40 34L46 22M8 34H56M24 34L32 60L40 34" fill="none" stroke="#dff8ff" stroke-width="2" stroke-linejoin="round"/><path d="M18 22L8 34H24Z" fill="#a4e6fa"/><path d="M27 4L31 20M37 4L33 20" stroke="#d9b46a" stroke-width="3.5" stroke-linecap="round"/>`),
+    tr_mago: svg(`<rect x="8" y="26" width="24" height="32" rx="4" fill="#fbf4e2" transform="rotate(-8 20 42)"/><path d="M20 32L29 42H24V51H16V42H11Z" fill="#7a57c9" transform="rotate(-8 20 42)"/><path d="M32 46L52 16" stroke="#3b2a55" stroke-width="5" stroke-linecap="round"/><path d="M49 20L52 16" stroke="#f4efe0" stroke-width="5" stroke-linecap="round"/>${star(53,12,9,'#ffd95e')}${star(36,14,5,'#d8c8ff')}${star(56,34,4,'#d8c8ff')}`),
+    tr_rojo:  painter('#d8453f','#8e2530','H'),
+    tr_negro: painter('#4a5263','#20242e','S'),
+    tr_azul:  painter('#e2574a','#a53527','D'),
+    tr_verde: painter('#3f4a52','#1c2329','C'),
+    tr_clon: svg(`<rect x="5" y="20" width="20" height="28" rx="3" fill="#fbf4e2"/>${suit('S',15,34,12,'#d8453f')}<rect x="39" y="20" width="20" height="28" rx="3" fill="#9d8cc9"/>${suit('S',49,34,12,'#2a2140')}<path d="M32 4Q43 14 43 32Q43 50 32 60Q21 50 21 32Q21 14 32 4Z" fill="#c7a04b"/><path d="M32 10Q39 18 39 32Q39 46 32 54Q25 46 25 32Q25 18 32 10Z" fill="#17121f"/><path d="M29 20Q27 28 29 36" stroke="#8b7bb5" stroke-width="2.5" fill="none" stroke-linecap="round"/>`),
+    tr_muerte: svg(`<path d="M10 28L26 25L31 54L15 57Z" fill="#fbf4e2"/><path d="M26 25L36 23L41 52L31 54L28 46L33 41L27 35Z" fill="#d9ceb4"/><path d="M50 60L40 8" stroke="#8a5a34" stroke-width="4" stroke-linecap="round"/><path d="M43 14Q24 2 6 20Q24 14 44 22Z" fill="#cfd9df"/><path d="M6 20Q24 14 44 22L43.6 19Q24 10 6 20Z" fill="#8896a1"/>`),
+    tr_suerte: svg(`<path d="M12 8H22V30Q22 44 32 44Q42 44 42 30V8H52V31Q52 55 32 55Q12 55 12 31Z" fill="#c9d3da"/><path d="M12 8H22V13H12ZM42 8H52V13H42Z" fill="#8896a1"/><g fill="#55616c"><circle cx="17" cy="20" r="2"/><circle cx="17" cy="31" r="2"/><circle cx="23" cy="43" r="2"/><circle cx="41" cy="43" r="2"/><circle cx="47" cy="31" r="2"/><circle cx="47" cy="20" r="2"/></g><circle cx="32" cy="24" r="9" fill="#f6b92e" stroke="#b67a14" stroke-width="2"/>${star(32,24,6,'#fff0b8')}`),
+    tr_herencia: svg(`<g fill="#f6b92e" stroke="#b67a14" stroke-width="1.5"><circle cx="20" cy="25" r="6"/><circle cx="32" cy="21" r="7"/><circle cx="44" cy="25" r="6"/></g><path d="M9 18Q10 5 22 5H42Q54 5 55 18L50 20Q50 11 42 11H22Q14 11 14 20Z" fill="#8a4f2a"/><rect x="8" y="28" width="48" height="29" rx="3" fill="#a8643a"/><path d="M8 34H56M18 28V57M46 28V57" stroke="#e0b45a" stroke-width="4"/><rect x="26" y="31" width="12" height="13" rx="2" fill="#e0b45a"/><circle cx="32" cy="36" r="2.4" fill="#4a2a14"/><rect x="31" y="36" width="2" height="5" fill="#4a2a14"/>`),
+    // Espectrales
+    sp_aura: svg([['#ff6b6b',0],['#ffb84d',45],['#f7ec6a',90],['#7fe08a',135],['#5fd0f0',180],['#6f8cff',225],['#b07bff',270],['#ff7fd0',315]].map(([c,a])=>`<path d="M32 32Q21 17 32 4Q43 17 32 32Z" fill="${c}" opacity=".9" transform="rotate(${a} 32 32)"/>`).join('')+`<circle cx="32" cy="32" r="8" fill="#fff7dc"/><circle cx="32" cy="32" r="3.5" fill="#3a2f55"/>`),
+    sp_foil: svg(`<rect x="13" y="6" width="38" height="52" rx="5" fill="#3f7fd6"/><path d="M13 44L51 14V26L13 56ZM13 26L33 6H43L13 34Z" fill="#8cc4ff"/>${star(32,32,17,'#ffffff')}${star(48,12,6,'#d5ebff')}`),
+    sp_holo: svg(`<circle cx="29" cy="24" r="16" fill="#ff5fae"/><circle cx="35" cy="24" r="16" fill="#4fe0e6" opacity=".7"/><g fill="none" stroke-width="4" stroke-linecap="round"><path d="M6 42Q14 36 22 42T38 42T56 42" stroke="#ffc2e4"/><path d="M10 50Q18 44 26 50T42 50T54 50" stroke="#a9f5f2"/><path d="M18 58Q25 53 32 58T46 58" stroke="#ffc2e4"/></g>`),
+    sp_rojo:   wax('#e0504c','#9c2733',`<g fill="none" stroke="#ffd9cf" stroke-width="3" stroke-linecap="round"><path d="M27 17Q20 24 27 31"/><path d="M39 17Q46 24 39 31"/></g><circle cx="33" cy="24" r="3.5" fill="#ffd9cf"/>`),
+    sp_dorado: wax('#f0b437','#a9711a',`<circle cx="33" cy="24" r="4.5" fill="#fff3c4"/><g stroke="#fff3c4" stroke-width="2.6" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M33 16.5V14" transform="rotate(${a} 33 24)"/>`).join('')}</g>`),
+    sp_azul:   wax('#4b9be0','#245a9c',`<g fill="none" stroke="#dcf1ff" stroke-width="3" stroke-linecap="round"><path d="M24 20Q28.5 15 33 20T42 20"/><path d="M24 28Q28.5 23 33 28T42 28"/></g>`),
+    sp_fantasma: svg(`<rect x="22" y="24" width="30" height="36" rx="4" fill="#6b5a94" transform="rotate(10 37 42)"/><path d="M12 50V26Q12 6 30 6Q48 6 48 26V50L42 45L36 52L30 45L24 52L18 45Z" fill="#eef3ff"/><ellipse cx="24" cy="24" rx="3.4" ry="5" fill="#2c2545"/><ellipse cx="37" cy="24" rx="3.4" ry="5" fill="#2c2545"/>${suit('S',30.5,37,9,'#8d7cc0')}`),
+    sp_eclipse: svg(`<g fill="#8fe6ff">${[0,60,120,180,240,300].map(a=>`<path d="M32 1L37 14L32 18L27 14Z" transform="rotate(${a} 32 32)"/>`).join('')}</g><circle cx="32" cy="32" r="18" fill="#ffe9a8"/><circle cx="33.5" cy="33" r="16" fill="#17142a"/><path d="M24 28L33 20L42 28L33 44Z" fill="none" stroke="#5f6fb0" stroke-width="2"/>`),
+    // Sobres
+    pk_joker: pouch('#8a5fd0','#5a3a96',`<path d="M24 40Q22 31 28 33Q32 27 36 33Q42 31 40 40Z" fill="#8a5fd0"/><rect x="24" y="41" width="16" height="4" rx="2" fill="#f6b92e"/>`),
+    pk_celestial: pouch('#3c78c9','#23508f',`<circle cx="32" cy="39" r="6" fill="#e58a5b"/><ellipse cx="32" cy="39" rx="10" ry="2.8" fill="none" stroke="#23508f" stroke-width="2" transform="rotate(-18 32 39)"/>`),
+    pk_espectral: pouch('#3f9c8f','#23665e',star(32,39,10,'#3f9c8f')),
+    // Vales
+    v_lupa: ticket(`<circle cx="30" cy="29" r="8" fill="#cdeef5" stroke="#f3d27a" stroke-width="3"/><path d="M36 35L43 43" stroke="#f3d27a" stroke-width="4.5" stroke-linecap="round"/>`),
+    v_cafe: ticket(`<path d="M22 27H40V38Q40 44 34 44H28Q22 44 22 38Z" fill="#fbf4e2"/><path d="M40 30Q47 30 45 36Q44 39 40 39" fill="none" stroke="#fbf4e2" stroke-width="3"/><path d="M27 23Q25 21 27 18M34 23Q32 21 34 18" stroke="#e9c9d8" stroke-width="2.2" fill="none" stroke-linecap="round"/>`),
+    v_cuerno: ticket(`<path d="M46 22Q30 18 20 42Q34 44 47 36Z" fill="#c98a4b"/><path d="M31 25L38 41M25 32L30 42" stroke="#8a5a2b" stroke-width="2"/><circle cx="45" cy="25" r="4.5" fill="#e2574a"/><circle cx="48" cy="32" r="4.5" fill="#8fce5a"/><circle cx="41" cy="31" r="4" fill="#f6b92e"/>`),
+    v_tel: ticket(`<path d="M18 33L40 20L45 28L23 40Z" fill="#7fc4d8"/><path d="M39 18L43 16L50 28L46 30Z" fill="#fbf4e2"/><path d="M31 35L26 46M33 34L40 46" stroke="#f3d27a" stroke-width="3" stroke-linecap="round"/>`),
+    v_banco: ticket(`<path d="M19 28L32 18L45 28Z" fill="#fbf4e2"/><path d="M23 30V40M29 30V40M35 30V40M41 30V40" stroke="#fbf4e2" stroke-width="3.5"/><rect x="19" y="41" width="26" height="4" fill="#fbf4e2"/>`),
+    v_mercader: ticket(`<path d="M18 20H46L49 29H15Z" fill="#fbf4e2"/><path d="M23 20H29L28 29H21.5ZM35 20H41L42.5 29H36Z" fill="#e2574a"/><path d="M19 29V45M45 29V45" stroke="#c98a4b" stroke-width="3"/><rect x="18" y="36" width="28" height="5" fill="#c98a4b"/>`),
+    // Ciegas
+    b_small: chip('#4fa3dc','#23608f','<path d="M32 23L40 31L32 39L24 31Z" fill="#fff"/>'),
+    b_big:   chip('#ee9440','#a3561a','<path d="M26 24L32 31L26 38L20 31ZM38 24L44 31L38 38L32 31Z" fill="#fff"/>'),
+    menos_mano: svg(`<path d="M20 30V20Q20 7 32 7Q44 7 44 20V30" fill="none" stroke="#b9c6cf" stroke-width="6"/><rect x="12" y="28" width="40" height="30" rx="5" fill="#e0a83a"/><circle cx="32" cy="40" r="4.5" fill="#4a2f0c"/><path d="M30 41H34L36 51H28Z" fill="#4a2f0c"/>`),
+    menos_descarte: svg(`<path d="M6 20V10H16V16H22V10H42V16H48V10H58V20V58H6Z" fill="#8f4a3c"/><g fill="#c0705a"><rect x="9" y="23" width="14" height="8"/><rect x="26" y="23" width="14" height="8"/><rect x="43" y="23" width="12" height="8"/><rect x="9" y="34" width="7" height="8"/><rect x="19" y="34" width="14" height="8"/><rect x="36" y="34" width="19" height="8"/><rect x="9" y="45" width="14" height="10"/><rect x="26" y="45" width="14" height="10"/><rect x="43" y="45" width="12" height="10"/></g>`),
+    corazones_debiles: svg(`${suit('H',32,33,56,'#e0504c')}<circle cx="38" cy="29" r="17" fill="#1a1626"/><path d="M22 29A17 17 0 0 1 38 12" stroke="#ffd98a" stroke-width="2.5" fill="none"/>`),
+    figuras_debiles: svg(`<path d="M32 8V52M18 56H46M12 18H52" stroke="#e0b45a" stroke-width="4" stroke-linecap="round"/><path d="M12 18L5 36H19ZM52 18L45 36H59Z" fill="none" stroke="#e0b45a" stroke-width="2"/><path d="M4 36H20Q19 45 12 45T4 36ZM44 36H60Q59 45 52 45T44 36Z" fill="#e0b45a"/><path d="M6 35L5 27L9 31L12 26L15 31L19 27L18 35Z" fill="#fff0b8"/>`),
+    una_mano: svg(`<circle cx="17" cy="13" r="7" fill="#e0504c"/><circle cx="47" cy="13" r="7" fill="#e0504c"/><path d="M17 50L11 58M47 50L53 58" stroke="#8b98a3" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="34" r="22" fill="#e0504c"/><circle cx="32" cy="34" r="16" fill="#fbf4e2"/><path d="M32 34V22A12 12 0 0 1 42 28Z" fill="#e0504c"/><path d="M32 23V34L39 39" stroke="#2a2430" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+    sin_descartes: svg(`<path d="M6 44Q8 20 32 20Q56 20 58 44L52 38L48 45L42 37L37 44L32 36L27 44L22 37L16 45L12 38Z" fill="#a9b6bf"/><path d="M6 46L12 52L16 45L22 53L27 46L32 54L37 46L42 53L48 45L52 52L58 46Q54 60 32 60Q10 60 6 46Z" fill="#75838e"/><path d="M32 20V12" stroke="#75838e" stroke-width="4"/><circle cx="32" cy="8" r="5" fill="none" stroke="#75838e" stroke-width="3"/>`),
+    palo_debil: svg(`<path d="M16 34Q5 34 6 24Q8 15 17 17Q20 6 32 7Q44 7 46 18Q58 17 58 26Q58 34 48 34Z" fill="#c6dbe8"/><g stroke="#8fd6f5" stroke-width="2.6" stroke-linecap="round">${[[16,44],[32,50],[48,44]].map(([x,y])=>`<path d="M${x} ${y-6}V${y+6}M${x-5} ${y-3}L${x+5} ${y+3}M${x+5} ${y-3}L${x-5} ${y+3}"/>`).join('')}</g>`),
+    bajas_debiles: svg(`<ellipse cx="32" cy="40" rx="28" ry="17" fill="#6d5480"/><ellipse cx="32" cy="41" rx="22" ry="12.5" fill="#3b2a50"/><ellipse cx="32" cy="43" rx="15" ry="8" fill="#120c1c"/><rect x="25" y="6" width="17" height="24" rx="3" fill="#fbf4e2" transform="rotate(16 33 18)"/><path d="M32 13V22M28.5 19L32 23L35.5 19" stroke="#d8453f" stroke-width="2.6" fill="none" transform="rotate(16 33 18)"/>`),
+    objetivo_alto: svg(`<path d="M4 58L22 20L31 36L42 12L60 58Z" fill="#7b8fa8"/><path d="M22 20L16 33L22 31L26 34L29 32ZM42 12L35 27L41 25L46 29L50 31Z" fill="#f4f9ff"/><path d="M42 13V2L53 6L42 9" fill="#e0504c" stroke="#e0504c" stroke-width="2"/>`),
+    // Marcas de edición y de mejora
+    m_foil: svg(`<circle cx="32" cy="32" r="29" fill="#2f6fc7"/>${star(32,32,24,'#e4f2ff')}`),
+    m_holo: svg(`<circle cx="32" cy="32" r="29" fill="#c23a86"/><circle cx="25" cy="32" r="13" fill="#ffc2e4"/><circle cx="39" cy="32" r="13" fill="#7ff0f0" opacity=".85"/>`),
+    m_poly: svg(['#ff6b6b','#ffb84d','#7fe08a','#5fd0f0','#6f8cff','#d07bff'].map((c,i)=>`<path d="M32 32L32 3A29 29 0 0 1 57.1 17.5Z" fill="${c}" transform="rotate(${i*60} 32 32)"/>`).join('')+'<circle cx="32" cy="32" r="10" fill="#fff"/>'),
+    m_oro: svg(`<circle cx="32" cy="32" r="29" fill="#b67a14"/><circle cx="32" cy="32" r="22" fill="#ffcb45"/>${star(32,32,15,'#fff3c4')}`),
+    m_acero: svg(`<path d="M16 14H48L60 50H4Z" fill="#66747f"/><path d="M19 18H45L50 34H14Z" fill="#d3dde4"/>`),
+    m_cristal: svg(`<path d="M16 8H48L61 26L32 60L3 26Z" fill="#2f9cc4"/><path d="M16 8L24 26H3ZM48 8L40 26H24L32 8Z" fill="#c7f3ff"/>`),
+    // Interfaz
+    u_moneda: svg(`<circle cx="32" cy="35" r="27" fill="#a86c10"/><circle cx="32" cy="31" r="27" fill="#ffcb45"/><circle cx="32" cy="31" r="20" fill="none" stroke="#c98a1c" stroke-width="3"/>${suit('D',32,31,24,'#c98a1c')}`),
+    u_sonido: svg(`<path d="M8 24H20L34 12V52L20 40H8Z" fill="#f2f7f4"/><path d="M42 22Q50 32 42 42M49 15Q62 32 49 49" stroke="#f2f7f4" stroke-width="5" fill="none" stroke-linecap="round"/>`),
+    u_mudo: svg(`<path d="M8 24H20L34 12V52L20 40H8Z" fill="#8aa6a2"/><path d="M43 24L57 40M57 24L43 40" stroke="#ff5a5a" stroke-width="5" stroke-linecap="round"/>`),
+  };
+})();
+function artFor(o){ return (o && (JOKER_ART[o.id] || ICON_ART[o.id])) || ''; }
 
 /* ---------------- Consumibles (planetas / tarots originales) ---------------- */
 const CONSUMABLE_POOL = [
   // Planetas: suben el nivel de una mano concreta
-  { id:'pl_pareja', kind:'planeta', name:'Orbe de Pareja', art:'🪐', price:3, hand:'Pareja',
+  { id:'pl_pareja', kind:'planeta', name:'Orbe de Pareja', price:3, hand:'Pareja',
     desc:'Sube el nivel de Pareja (+15 Fichas, +1 Mult base).' },
-  { id:'pl_doble', kind:'planeta', name:'Orbe de Doble Pareja', art:'🪐', price:3, hand:'Doble Pareja',
+  { id:'pl_doble', kind:'planeta', name:'Orbe de Doble Pareja', price:3, hand:'Doble Pareja',
     desc:'Sube el nivel de Doble Pareja.' },
-  { id:'pl_trio', kind:'planeta', name:'Orbe de Trío', art:'🪐', price:3, hand:'Trío',
+  { id:'pl_trio', kind:'planeta', name:'Orbe de Trío', price:3, hand:'Trío',
     desc:'Sube el nivel de Trío.' },
-  { id:'pl_escalera', kind:'planeta', name:'Orbe de Escalera', art:'🪐', price:3, hand:'Escalera',
+  { id:'pl_escalera', kind:'planeta', name:'Orbe de Escalera', price:3, hand:'Escalera',
     desc:'Sube el nivel de Escalera.' },
-  { id:'pl_color', kind:'planeta', name:'Orbe de Color', art:'🪐', price:3, hand:'Color',
+  { id:'pl_color', kind:'planeta', name:'Orbe de Color', price:3, hand:'Color',
     desc:'Sube el nivel de Color.' },
-  { id:'pl_full', kind:'planeta', name:'Orbe de Full', art:'🪐', price:3, hand:'Full',
+  { id:'pl_full', kind:'planeta', name:'Orbe de Full', price:3, hand:'Full',
     desc:'Sube el nivel de Full.' },
-  { id:'pl_poker', kind:'planeta', name:'Orbe de Póker', art:'🪐', price:4, hand:'Póker',
+  { id:'pl_poker', kind:'planeta', name:'Orbe de Póker', price:4, hand:'Póker',
     desc:'Sube el nivel de Póker.' },
-  { id:'pl_repoker', kind:'planeta', name:'Orbe de Repóker', art:'🌍', price:4, hand:'Repóker',
+  { id:'pl_repoker', kind:'planeta', name:'Orbe de Repóker', price:4, hand:'Repóker',
     desc:'Sube el nivel de Repóker.' },
-  { id:'pl_ecolor', kind:'planeta', name:'Orbe de Escalera de Color', art:'🌍', price:4, hand:'Escalera de Color',
+  { id:'pl_ecolor', kind:'planeta', name:'Orbe de Escalera de Color', price:4, hand:'Escalera de Color',
     desc:'Sube el nivel de Escalera de Color.' },
-  { id:'pl_alta', kind:'planeta', name:'Orbe de Carta Alta', art:'🌑', price:3, hand:'Carta Alta',
+  { id:'pl_alta', kind:'planeta', name:'Orbe de Carta Alta', price:3, hand:'Carta Alta',
     desc:'Sube el nivel de Carta Alta.' },
-  { id:'pl_real', kind:'planeta', name:'Orbe de Escalera Real', art:'☀️', price:5, hand:'Escalera Real',
+  { id:'pl_real', kind:'planeta', name:'Orbe de Escalera Real', price:5, hand:'Escalera Real',
     desc:'Sube el nivel de Escalera Real.' },
 
   // Tarots originales: mejoran cartas / dan dinero
-  { id:'tr_oro', kind:'tarot', name:'El Alquimista', art:'⚗️', price:3,
+  { id:'tr_oro', kind:'tarot', name:'El Alquimista', price:3,
     desc:'Convierte hasta 2 cartas seleccionadas en Oro (+ $3 al retener al final de ronda).', enh:'oro', max:2, needSel:true },
-  { id:'tr_acero', kind:'tarot', name:'El Herrero', art:'🔨', price:3,
+  { id:'tr_acero', kind:'tarot', name:'El Herrero', price:3,
     desc:'Convierte hasta 2 cartas seleccionadas en Acero (+30 Fichas al puntuar).', enh:'acero', max:2, needSel:true },
-  { id:'tr_cristal', kind:'tarot', name:'El Joyero', art:'💎', price:3,
+  { id:'tr_cristal', kind:'tarot', name:'El Joyero', price:3,
     desc:'Convierte hasta 2 cartas seleccionadas en Cristal (+4 Mult al puntuar).', enh:'cristal', max:2, needSel:true },
-  { id:'tr_mago', kind:'tarot', name:'El Mago', art:'🪄', price:3,
+  { id:'tr_mago', kind:'tarot', name:'El Mago', price:3,
     desc:'Sube +1 el valor de hasta 2 cartas seleccionadas de tu mano.', rankUp:true, max:2, needSel:true },
-  { id:'tr_rojo', kind:'tarot', name:'Pintor Carmesí', art:'🎨', price:3,
+  { id:'tr_rojo', kind:'tarot', name:'Pintor Carmesí', price:3,
     desc:'Convierte hasta 3 cartas seleccionadas en Corazones.', setSuit:'H', max:3, needSel:true },
-  { id:'tr_negro', kind:'tarot', name:'Pintor Obsidiana', art:'🖌️', price:3,
+  { id:'tr_negro', kind:'tarot', name:'Pintor Obsidiana', price:3,
     desc:'Convierte hasta 3 cartas seleccionadas en Picas.', setSuit:'S', max:3, needSel:true },
-  { id:'tr_azul', kind:'tarot', name:'Pintor Zafiro', art:'🖊️', price:3,
+  { id:'tr_azul', kind:'tarot', name:'Pintor Bermellón', price:3,
     desc:'Convierte hasta 3 cartas seleccionadas en Diamantes.', setSuit:'D', max:3, needSel:true },
-  { id:'tr_verde', kind:'tarot', name:'Pintor Esmeralda', art:'✒️', price:3,
+  { id:'tr_verde', kind:'tarot', name:'Pintor Carbón', price:3,
     desc:'Convierte hasta 3 cartas seleccionadas en Tréboles.', setSuit:'C', max:3, needSel:true },
-  { id:'tr_clon', kind:'tarot', name:'El Espejo Negro', art:'🔮', price:4,
+  { id:'tr_clon', kind:'tarot', name:'El Espejo Negro', price:4,
     desc:'Crea una copia de 1 carta seleccionada y la añade a tu mazo.', duplicate:true, max:1, needSel:true },
-  { id:'tr_muerte', kind:'tarot', name:'El Segador', art:'💀', price:3,
+  { id:'tr_muerte', kind:'tarot', name:'El Segador', price:3,
     desc:'Destruye 1 carta seleccionada de tu mazo (lo adelgaza).', destroy:true, max:1, needSel:true },
-  { id:'tr_suerte', kind:'tarot', name:'La Fortuna', art:'🎰', price:3,
+  { id:'tr_suerte', kind:'tarot', name:'La Fortuna', price:3,
     desc:'Gana $4 al instante.', instant:(st)=>{ st.money+=4; } },
-  { id:'tr_herencia', kind:'tarot', name:'La Herencia', art:'💰', price:5,
+  { id:'tr_herencia', kind:'tarot', name:'La Herencia', price:5,
     desc:'Gana $8 al instante.', instant:(st)=>{ st.money+=8; } },
 ];
 const ENH_INFO = {
-  oro:    { sym:'🟡', scored:(ctx)=>{} },
-  acero:  { sym:'⬜', scored:(ctx)=>ctx.addChips(30) },
-  cristal:{ sym:'🔵', scored:(ctx)=>ctx.addMult(4) },
+  oro:    { mark:'m_oro', scored:(ctx)=>{} },
+  acero:  { mark:'m_acero', scored:(ctx)=>ctx.addChips(30) },
+  cristal:{ mark:'m_cristal', scored:(ctx)=>ctx.addMult(4) },
 };
 
 /* ---------------- Ediciones (cartas y Jokers) ---------------- */
 const EDITIONS = {
-  foil: { sym:'📘', name:'Foil', desc:'+50 Fichas', apply:(ctx)=>ctx.addChips(50) },
-  holo: { sym:'✨', name:'Holográfico', desc:'+10 Mult', apply:(ctx)=>ctx.addMult(10) },
-  poly: { sym:'🌈', name:'Policromático', desc:'×1.5 Mult', apply:(ctx)=>ctx.xMult(1.5) },
+  foil: { mark:'m_foil', name:'Foil', desc:'+50 Fichas', apply:(ctx)=>ctx.addChips(50) },
+  holo: { mark:'m_holo', name:'Holográfico', desc:'+10 Mult', apply:(ctx)=>ctx.addMult(10) },
+  poly: { mark:'m_poly', name:'Policromático', desc:'×1.5 Mult', apply:(ctx)=>ctx.xMult(1.5) },
 };
 /* ---------------- Sellos ---------------- */
 const SEAL_INFO = {
@@ -904,37 +1011,37 @@ const SEAL_INFO = {
 
 /* ---------------- Cartas Espectrales (consumibles potentes) ---------------- */
 const SPECTRAL_POOL = [
-  { id:'sp_aura', kind:'espectral', name:'Aura', art:'🌈', price:4,
+  { id:'sp_aura', kind:'espectral', name:'Arrebol', price:4,
     desc:'Añade edición Policromática (×1.5 Mult) a 1 carta seleccionada.', edition:'poly', max:1, needSel:true },
-  { id:'sp_foil', kind:'espectral', name:'Destello', art:'📘', price:4,
+  { id:'sp_foil', kind:'espectral', name:'Destello', price:4,
     desc:'Añade edición Foil (+50 Fichas) a 1 carta seleccionada.', edition:'foil', max:1, needSel:true },
-  { id:'sp_holo', kind:'espectral', name:'Espejismo', art:'✨', price:4,
+  { id:'sp_holo', kind:'espectral', name:'Espejismo', price:4,
     desc:'Añade edición Holográfica (+10 Mult) a 1 carta seleccionada.', edition:'holo', max:1, needSel:true },
-  { id:'sp_rojo', kind:'espectral', name:'Médium', art:'🩸', price:4,
+  { id:'sp_rojo', kind:'espectral', name:'Lacre de Eco', price:4,
     desc:'Añade un Sello Rojo (se puntúa 2 veces) a 1 carta seleccionada.', seal:'rojo', max:1, needSel:true },
-  { id:'sp_dorado', kind:'espectral', name:'Talismán', art:'🔱', price:4,
+  { id:'sp_dorado', kind:'espectral', name:'Lacre Solar', price:4,
     desc:'Añade un Sello Dorado (+$3 al puntuar) a 1 carta seleccionada.', seal:'dorado', max:1, needSel:true },
-  { id:'sp_azul', kind:'espectral', name:'Clarividencia', art:'🫧', price:4,
+  { id:'sp_azul', kind:'espectral', name:'Lacre de Marea', price:4,
     desc:'Añade un Sello Azul (+40 Fichas si retienes) a 1 carta seleccionada.', seal:'azul', max:1, needSel:true },
-  { id:'sp_fantasma', kind:'espectral', name:'Fantasma', art:'👻', price:5,
+  { id:'sp_fantasma', kind:'espectral', name:'Fantasma', price:5,
     desc:'Añade un As Policromático aleatorio a tu mazo.', special:'fantasma' },
-  { id:'sp_eclipse', kind:'espectral', name:'Eclipse Total', art:'🌚', price:6,
+  { id:'sp_eclipse', kind:'espectral', name:'Eclipse Total', price:6,
     desc:'Convierte hasta 3 cartas seleccionadas en Cristal (+4 Mult).', enh:'cristal', max:3, needSel:true },
 ];
 
 /* ---------------- Vales (mejoras permanentes de la tienda) ---------------- */
 const VOUCHER_POOL = [
-  { id:'v_lupa', name:'Lupa', art:'🔍', price:10,
+  { id:'v_lupa', name:'Lupa', price:10,
     desc:'+1 al tamaño de mano (robas 1 carta más cada ronda).', apply:(st)=>{ st.handSize++; } },
-  { id:'v_cafe', name:'Cafetera', art:'☕', price:10,
+  { id:'v_cafe', name:'Cafetera', price:10,
     desc:'+1 mano por ronda.', apply:(st)=>{ st.handsBase++; } },
-  { id:'v_cuerno', name:'Cuerno de Abundancia', art:'🌽', price:10,
+  { id:'v_cuerno', name:'Cuerno de Abundancia', price:10,
     desc:'+1 descarte por ronda.', apply:(st)=>{ st.discardsBase++; } },
-  { id:'v_tel', name:'Telescopio', art:'🔭', price:8,
+  { id:'v_tel', name:'Telescopio', price:8,
     desc:'Los rerolls cuestan $2 menos (mín $1).', apply:(st)=>{ st.rerollDiscount=(st.rerollDiscount||0)+2; } },
-  { id:'v_banco', name:'Bono del Banco', art:'🏦', price:10,
+  { id:'v_banco', name:'Bono del Banco', price:10,
     desc:'El interés al final de ronda sube a $10.', apply:(st)=>{ st.interestCap=10; } },
-  { id:'v_mercader', name:'Mercader', art:'🛒', price:10,
+  { id:'v_mercader', name:'Mercader', price:10,
     desc:'La tienda muestra 1 Joker/consumible extra.', apply:(st)=>{ st.shopSlots=(st.shopSlots||3)+1; } },
 ];
 
@@ -985,7 +1092,7 @@ function render(){
   $('discardsVal').textContent = S.discards;
   $('blindname').textContent = S.blindName;
   $('targetVal').textContent = S.target.toLocaleString();
-  const tok=$('blindToken'); if(tok){ tok.className='tok-'+S.blindType; $('blindCoin').textContent = S.blindType==='small'?'◆' : S.blindType==='big'?'◆◆' : '☠'; }
+  const tok=$('blindToken'); if(tok){ tok.className='tok-'+S.blindType; $('blindCoin').innerHTML = ICON_ART[S.blindType==='boss' ? S.bossEffect : 'b_'+S.blindType] || ''; }
   $('roundscore').textContent = Math.floor(S.roundScore).toLocaleString();
   $('jokerCount').textContent = S.jokers.length;
   $('consCount').textContent = S.consumables.length;
@@ -1045,7 +1152,7 @@ function courtSvg(rankId, suit){
   }
   const beard = rankId===13 ? `<path d="M36 64 Q50 92 64 64 Q64 76 50 80 Q36 76 36 64 Z" fill="${hair}"/>` : '';
   const qHair = rankId===12 ? `<path d="M32 50 Q24 72 34 88 L40 88 Q34 70 40 56 Z" fill="${hair}"/><path d="M68 50 Q76 72 66 88 L60 88 Q66 70 60 56 Z" fill="${hair}"/>` : '';
-  return `<svg class="court-fig" viewBox="0 0 100 120" preserveAspectRatio="xMidYMid meet">`
+  return `<svg class="court-fig" viewBox="17 8 66 112" preserveAspectRatio="xMidYMid meet">`
     + `<path d="M18 120 L18 94 Q50 76 82 94 L82 120 Z" fill="${robe}"/>`
     + `<path d="M18 120 L18 94 Q34 86 34 120 Z" fill="${robe2}"/><path d="M82 120 L82 94 Q66 86 66 120 Z" fill="${robe2}"/>`
     + qHair
@@ -1098,13 +1205,13 @@ function cardEl(card, where){
   }
   if(card.enh){
     const e=document.createElement('div'); e.className='enh';
-    e.textContent = ENH_INFO[card.enh]?.sym || '';
+    e.innerHTML = ICON_ART[ENH_INFO[card.enh]?.mark] || '';
     el.appendChild(e);
   }
   if(card.edition){
     el.classList.add('ed-'+card.edition);
     const ed=document.createElement('div'); ed.className='editbadge';
-    ed.textContent = EDITIONS[card.edition]?.sym || '';
+    ed.innerHTML = ICON_ART[EDITIONS[card.edition]?.mark] || '';
     el.appendChild(ed);
   }
   if(card.seal && SEAL_INFO[card.seal]){
@@ -1154,7 +1261,7 @@ function renderJokers(){
     const el = document.createElement('div');
     el.className='joker'+(j.edition?' ed-'+j.edition:'');
     el.style.setProperty('--jdelay', (i*0.2).toFixed(2)+'s');
-    const edtag = j.edition ? `<div class="edtag">${EDITIONS[j.edition].sym}</div>` : '';
+    const edtag = j.edition ? `<div class="edtag">${ICON_ART[EDITIONS[j.edition].mark]}</div>` : '';
     el.innerHTML = `${edtag}<div class="jframe"><div class="jart">${artFor(j)}</div></div><div class="jname">${j.name}</div><div class="jsell" title="Vender">$</div>`;
     const edDesc = j.edition ? ' · '+EDITIONS[j.edition].name+' ('+EDITIONS[j.edition].desc+')' : '';
     el.addEventListener('mousemove', e=>showTip(e, j.name, tipDesc(j)+edDesc, `Vender por $${sellPrice(j)}`));
@@ -1172,8 +1279,8 @@ function renderConsumables(){
   const box = $('consSlots'); box.innerHTML='';
   S.consumables.forEach((c,i)=>{
     const el = document.createElement('div');
-    el.className='joker'; el.style.borderColor = c.kind==='planeta' ? 'var(--blue)' : c.kind==='espectral' ? 'var(--purple)' : 'var(--gold)';
-    el.innerHTML = `<div class="jframe"><div class="jart">${c.art}</div></div><div class="jname">${c.name}</div><div class="jsell" title="Vender">$</div>`;
+    el.className='joker k-'+c.kind; el.style.borderColor = c.kind==='planeta' ? 'var(--blue)' : c.kind==='espectral' ? 'var(--purple)' : 'var(--gold)';
+    el.innerHTML = `<div class="jframe"><div class="jart">${artFor(c)}</div></div><div class="jname">${c.name}</div><div class="jsell" title="Vender">$</div>`;
     el.addEventListener('mousemove', e=>showTip(e, c.name, c.desc, 'Click para usar · botón $ vende'));
     el.addEventListener('mouseleave', hideTip);
     el.addEventListener('click', ()=>useConsumable(i));
@@ -1493,10 +1600,10 @@ function rollShop(){
   S.shop.items=items;
   // sobres (incluye espectral ocasional)
   const packs=[
-    {type:'pack', kind:'joker', name:'Sobre de Jokers', art:'🎁', price:4, count:3, pick:1},
-    {type:'pack', kind:'celestial', name:'Sobre Celestial', art:'🌌', price:4, count:3, pick:1},
+    {type:'pack', id:'pk_joker', kind:'joker', name:'Sobre de Jokers', price:4, count:3, pick:1},
+    {type:'pack', id:'pk_celestial', kind:'celestial', name:'Sobre Celestial', price:4, count:3, pick:1},
   ];
-  if(Math.random()<0.5) packs.push({type:'pack', kind:'espectral', name:'Sobre Espectral', art:'🔮', price:5, count:3, pick:1});
+  if(Math.random()<0.5) packs.push({type:'pack', id:'pk_espectral', kind:'espectral', name:'Sobre Espectral', price:5, count:3, pick:1});
   S.shop.packs=packs;
   // un vale no comprado (si quedan)
   const ownedV=new Set(S.vouchersOwned);
@@ -1508,10 +1615,10 @@ function rollShop(){
 function shopItemCard({art, name, tag, price, cls, edMark, affordable, hint, onBuy, tip}){
   const el=document.createElement('div');
   el.className='sitem '+(cls||'')+(affordable?'':' disabled');
-  el.innerHTML=`<div class="ptag">$${price}</div>
+  el.innerHTML=`${price!=null?`<div class="ptag">$${price}</div>`:''}
     <div class="scard">
       ${edMark?`<div class="sedbadge">${edMark}</div>`:''}
-      <div class="sbig">${art}</div>
+      <div class="jframe sbig">${art}</div>
       <div class="sname">${name}</div>
       <div class="stag">${tag||''}</div>
       <div class="shint">${hint||'Comprar'}</div>
@@ -1530,8 +1637,8 @@ function renderShop(){
     const edDesc = it.edition ? ' · '+EDITIONS[it.edition].name+' ('+EDITIONS[it.edition].desc+')' : '';
     box.appendChild(shopItemCard({
       art:artFor(d), name:d.name, tag, price:it.price,
-      cls:(it.type==='joker'?'joker':(d.kind||''))+(it.edition?' ed':''),
-      edMark: it.edition?` ${EDITIONS[it.edition].sym}`:'',
+      cls:(it.type==='joker'?'jk':'k-'+(d.kind||''))+(it.edition?' ed':''),
+      edMark: it.edition?ICON_ART[EDITIONS[it.edition].mark]:'',
       affordable:S.money>=it.price,
       tip:{name:d.name, desc:(it.type==='joker'?tipDesc(d):d.desc)+edDesc},
       onBuy:()=>buyShopItem(i),
@@ -1541,7 +1648,7 @@ function renderShop(){
   S.shop.packs.forEach((p,i)=>{
     if(!p) return;
     pbox.appendChild(shopItemCard({
-      art:p.art, name:p.name, tag:`Elige ${p.pick} de ${p.count}`, price:p.price, cls:'pack',
+      art:artFor(p), name:p.name, tag:`Elige ${p.pick} de ${p.count}`, price:p.price, cls:'pack',
       affordable:S.money>=p.price, hint:'Abrir',
       tip:{name:p.name, desc:'Abre el sobre y elige '+p.pick+' de '+p.count+'.'},
       onBuy:()=>buyPack(i),
@@ -1554,7 +1661,7 @@ function renderShop(){
     S.shop.vouchers.forEach((v,i)=>{
       if(!v) return;
       vbox.appendChild(shopItemCard({
-        art:v.art, name:v.name, tag:'Vale', price:v.price, cls:'voucher',
+        art:artFor(v), name:v.name, tag:'Vale', price:v.price, cls:'voucher',
         affordable:S.money>=v.price,
         tip:{name:v.name, desc:v.desc, cost:'Mejora permanente'},
         onBuy:()=>buyVoucher(i),
@@ -1637,25 +1744,25 @@ function openPack(p){
   const box=$('packItems'); box.innerHTML='';
   opts.forEach(o=>{
     const d=o.data;
-    const el=document.createElement('div'); el.className='shopcard';
-    el.innerHTML=`<div class="shopbig">${d.art}</div><div style="font-weight:800;font-size:12px;margin-top:4px;">${d.name}</div>
-      <button class="buybtn">Elegir</button>`;
-    el.addEventListener('mousemove',e=>showTip(e,d.name, o.type==='joker'?tipDesc(d):d.desc,''));
-    el.addEventListener('mouseleave',hideTip);
-    el.querySelector('.buybtn').addEventListener('click',()=>{
-      if(packState.picked>=packState.pick) return;
-      if(o.type==='joker'){
-        if(S.jokers.length>=5){ toast('Máx. 5 Jokers'); return; }
-        S.jokers.push(Object.assign({},d));
-      } else {
-        if(S.consumables.length>=2){ toast('Máx. 2 consumibles'); return; }
-        S.consumables.push({...d});
-      }
-      Sound.buy();
-      packState.picked++;
-      el.querySelector('.buybtn').disabled=true;
-      if(packState.picked>=packState.pick) closePack();
-      render();
+    const el=shopItemCard({
+      art:artFor(d), name:d.name, tag:o.type==='joker'?(d.rarity||''):(d.kind||''),
+      cls:o.type==='joker'?'jk':'k-'+d.kind, affordable:true, hint:'Elegir',
+      tip:{name:d.name, desc:o.type==='joker'?tipDesc(d):d.desc},
+      onBuy:()=>{
+        if(packState.picked>=packState.pick) return;
+        if(o.type==='joker'){
+          if(S.jokers.length>=5){ toast('Máx. 5 Jokers'); return; }
+          S.jokers.push(Object.assign({},d));
+        } else {
+          if(S.consumables.length>=2){ toast('Máx. 2 consumibles'); return; }
+          S.consumables.push({...d});
+        }
+        Sound.buy();
+        packState.picked++;
+        el.remove();
+        if(packState.picked>=packState.pick) closePack();
+        render();
+      },
     });
     box.appendChild(el);
   });
@@ -1735,15 +1842,15 @@ function destroyCard(card){
 
 /* ---------------- Selección de ciega ---------------- */
 const BOSS_EFFECTS = [
-  {id:'menos_mano', name:'El Candado', art:'🔒', desc:'Empiezas con 1 mano menos.'},
-  {id:'menos_descarte', name:'La Muralla', art:'🧱', desc:'Empiezas con 2 descartes menos.'},
-  {id:'corazones_debiles', name:'El Eclipse', art:'🌑', desc:'Las cartas de Corazones no dan fichas base.'},
-  {id:'figuras_debiles', name:'El Juicio', art:'⚖️', desc:'Las figuras (J,Q,K) no dan fichas base.'},
-  {id:'una_mano', name:'El Reloj', art:'⏰', desc:'Solo tienes 1 mano para toda la ciega.'},
-  {id:'sin_descartes', name:'El Cepo', art:'🪤', desc:'No tienes descartes esta ciega.'},
-  {id:'palo_debil', name:'La Ventisca', art:'🌨️', desc:'Un palo al azar no da fichas base.'},
-  {id:'bajas_debiles', name:'El Abismo', art:'🕳️', desc:'Las cartas del 2 al 8 no dan fichas base.'},
-  {id:'objetivo_alto', name:'El Muro', art:'🧊', desc:'Objetivo ×1.5 adicional.', targetMult:1.5},
+  {id:'menos_mano', name:'El Candado', desc:'Empiezas con 1 mano menos.'},
+  {id:'menos_descarte', name:'La Muralla', desc:'Empiezas con 2 descartes menos.'},
+  {id:'corazones_debiles', name:'El Eclipse', desc:'Las cartas de Corazones no dan fichas base.'},
+  {id:'figuras_debiles', name:'El Juicio', desc:'Las figuras (J,Q,K) no dan fichas base.'},
+  {id:'una_mano', name:'El Reloj', desc:'Solo tienes 1 mano para toda la ciega.'},
+  {id:'sin_descartes', name:'El Cepo', desc:'No tienes descartes esta ciega.'},
+  {id:'palo_debil', name:'La Ventisca', desc:'Un palo al azar no da fichas base.'},
+  {id:'bajas_debiles', name:'El Abismo', desc:'Las cartas del 2 al 8 no dan fichas base.'},
+  {id:'objetivo_alto', name:'El Muro', desc:'Objetivo ×1.5 adicional.', targetMult:1.5},
 ];
 function showBlindSelect(){
   // Determina qué ciega toca. Secuencia: pequeña -> grande -> jefe por ante.
@@ -1751,19 +1858,19 @@ function showBlindSelect(){
   const box=$('blindselect'); box.innerHTML='';
   const bt=S.blindType; // la próxima a jugar
   let opt;
-  if(bt==='small') opt={type:'small',name:'Ciega Pequeña',reward:3,desc:'Objetivo estándar.',art:'⚪',canSkip:true};
-  else if(bt==='big') opt={type:'big',name:'Ciega Grande',reward:4,desc:'Objetivo ×1.5.',art:'🔵',canSkip:true};
+  if(bt==='small') opt={type:'small',name:'Ciega Pequeña',reward:3,desc:'Objetivo estándar.',icon:'b_small',canSkip:true};
+  else if(bt==='big') opt={type:'big',name:'Ciega Grande',reward:4,desc:'Objetivo ×1.5.',icon:'b_big',canSkip:true};
   else {
     const eff=BOSS_EFFECTS[Math.floor(Math.random()*BOSS_EFFECTS.length)];
     S._pendingBoss=eff.id;
     S._pendingTargetMult=eff.targetMult||1;
-    opt={type:'boss',name:'Ciega Jefe: '+eff.name,reward:5,desc:eff.desc,art:eff.art,canSkip:false};
+    opt={type:'boss',name:'Ciega Jefe: '+eff.name,reward:5,desc:eff.desc,icon:eff.id,canSkip:false};
   }
   let target=targetFor(S.ante, opt.type);
   if(opt.type==='boss') target=Math.round(target*(S._pendingTargetMult||1));
   const el=document.createElement('div');
   el.className='blindopt'+(opt.type==='boss'?' boss':'');
-  el.innerHTML=`<div style="font-size:30px">${opt.art}</div>
+  el.innerHTML=`<div class="bicon">${ICON_ART[opt.icon]}</div>
     <div class="bn">${opt.name}</div>
     <div class="bt">${target.toLocaleString()}</div>
     <div class="br">Recompensa: $${opt.reward}</div>
@@ -1839,8 +1946,9 @@ $('nextRoundBtn').addEventListener('click',()=>{
   showBlindSelect();
 });
 $('muteBtn').addEventListener('click',()=>{
-  const m=Sound.toggle(); $('muteBtn').textContent = m?'🔇':'🔊';
+  const m=Sound.toggle(); $('muteBtn').innerHTML = ICON_ART[m?'u_mudo':'u_sonido'];
 });
+$('muteBtn').innerHTML = ICON_ART.u_sonido; $('coinIcon').innerHTML = ICON_ART.u_moneda;
 $('infoBtn').addEventListener('click',()=>{ renderHandLevels(); show('handsOverlay'); });
 $('handsCloseBtn').addEventListener('click',()=>hide('handsOverlay'));
 $('handsOverlay').addEventListener('click',e=>{ if(e.target.id==='handsOverlay') hide('handsOverlay'); });
