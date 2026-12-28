@@ -23,11 +23,18 @@ No necesitas instalar nada. Es un único archivo:
 - Supera el **objetivo** de la ciega antes de quedarte sin manos.
 - Entre ciegas visitas la **tienda**: compra **Jokers** (modifican el puntaje), consumibles y sobres.
   El dinero que no gastas genera **interés**.
-- Hay **ciegas jefe** con efectos especiales. Gana el **Ante 8** para ganar la partida.
+- Hay **30 ciegas jefe** con efectos especiales: anulan palos, tapan cartas, cobran dinero, apagan Jokers…
+  Algunas solo salen a partir de cierto ante, y 4 son **jefes finales** que solo aparecen en el Ante 8.
+- Gana el **Ante 8** para ganar la partida.
 
 ### Mazos
 Hay **15 mazos**, cada uno con su ventaja (o su reto). Se desbloquean en orden: ganar una partida
 con uno abre el siguiente.
+
+### Desafíos
+Al pulsar **Jugar** hay una pestaña con **20 desafíos**: partidas con reglas especiales (solo jefes, sin
+Jokers, una sola mano por ronda, precios que suben…). Están todos abiertos desde el principio. No
+desbloquean mazos, pero cuentan para el perfil. En una partida, sus reglas se ven en el **Menú**.
 
 ### Saltar ciegas
 Antes de cada ciega ves las **tres del ante**. La pequeña y la grande se pueden **saltar**: te quedas
@@ -48,11 +55,11 @@ Arriba a la derecha hay siempre dos botones, también en la tienda:
 Los Jokers se **reordenan arrastrándolos**: actúan de izquierda a derecha y el Camaleón copia al de su derecha.
 
 ### Perfil y colección
-- **Perfil** (abajo a la derecha en la portada): nombre, progreso, colección, retos, Jokers con
-  pegatina y victorias. El progreso es la media de colección, retos y pegatinas.
+- **Perfil** (abajo a la derecha en la portada): nombre, progreso, colección, retos, desafíos, Jokers
+  con pegatina y victorias. El progreso es la media de colección, retos, desafíos y pegatinas.
 - **Colección**: Jokers, planetas, tarots, espectrales, vales y jefes. Cada uno se descubre al
   conseguirlo (o, en los jefes, al enfrentarte a él) en una partida.
-- **Retos**: 12 objetivos, como puntuar 100.000 con una mano o superar un jefe sin descartar.
+- **Retos**: 54 objetivos, como puntuar 100.000 con una mano o superar un jefe sin descartar.
 - **Pegatinas**: al ganar una partida, los Jokers que tengas en ese momento reciben la suya.
 - Perfil, opciones y **partida en curso** se guardan solos en el navegador. Al volver a abrir el juego,
   pulsa **Continuar**. Si cierras a mitad de una mano, esa mano ya cuenta como jugada.
@@ -68,16 +75,17 @@ Los Jokers se **reordenan arrastrándolos**: actúan de izquierda a derecha y el
   sistema de reducir movimiento.
 - 70 Jokers originales con efectos variados (por carta, por mano, cartas retenidas,
   al descartar, crecimiento permanente, aleatorios, sinergias con ediciones/sellos…).
-- Cartas de consumo: planetas (suben niveles de mano) y tarots que mejoran o
-  **transforman** tus cartas (subir valor, cambiar de palo, duplicar, destruir).
+- Cartas de consumo: planetas (suben niveles de mano) y **26 tarots** que mejoran o
+  **transforman** tus cartas (subir valor, cambiar de palo, duplicar, destruir), crean otras cartas o dan dinero.
+  También salen en el **Sobre de Tarots**.
 - **Cartas Espectrales** (9): añaden ediciones y sellos a tus cartas, o crean cartas nuevas.
 - **Ediciones** (Foil, Holográfico, Policromático) para cartas y Jokers, y **Negativo** solo para
   Jokers: da +1 hueco.
 - **Sellos** de carta: Rojo (se puntúa 2 veces), Dorado (+$3) y Azul (+40 fichas si lo retienes).
-- Mejoras de carta (Oro, Acero, Cristal).
+- **8 mejoras de carta**: Oro, Acero, Cristal, Arcoíris (vale por cualquier palo), Mármol, Amuleto, Brasa e Imán.
 - **20 vales** en la tienda: mejoras permanentes (+tamaño de mano, +manos, descuentos, huecos…). La mitad
   son de segundo nivel y solo salen si ya tienes el primero.
-- **9 efectos de ciega jefe** distintos.
+- **30 efectos de ciega jefe** distintos (`BOSS_EFFECTS`) y **20 desafíos** (`CHALLENGES`).
 - Todos los iconos son dibujos SVG propios incluidos en el archivo (`JOKER_ART`, `CONS_ART`,
   `MISC_ART`, `BACK_ART`, `TAG_ART` e `ICON_ART`).
 
