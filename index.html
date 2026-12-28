@@ -4622,7 +4622,10 @@ function copySeed(b){
   if(navigator.clipboard) navigator.clipboard.writeText(S.seed).then(ok,old); else old();
 }
 function seedTag(){ const b=document.createElement('button'); b.className='seedtag'; b.title=T('Copiar la semilla'); b.innerHTML=`<small>${T('Semilla')}</small><b>${S.seed}</b><em>${T('Copiar')}</em>`; b.addEventListener('click',()=>copySeed(b)); return b; }
+/* ventanas que se abren por encima de la partida */
+function closeWindows(){ hideTip(); quitAsk(false); ['menuOverlay','dvOverlay','handsOverlay','setOverlay','helpOverlay','deckOverlay','colOverlay','profileOverlay'].forEach(hide); }
 function endScreen(win){
+  closeWindows();
   const st=S.stats, ch=chalNow(), top=topHand(), row=(l,v,c)=>`<div class="${c||''}"><span>${T(l)}</span><b>${v}</b></div>`;
   $('endTitle').textContent=T(win?(ch?'¡DESAFÍO SUPERADO!':'¡VICTORIA!'):'Derrota');
   $('endTitle').style.color=win?'var(--win)':'var(--lose)';
@@ -5487,7 +5490,7 @@ function renderTags(){ for(const id of ['tagrow','blindTags']){ const box=$(id),
 /* ---------------- Portada ---------------- */
 function refreshTitle(){ $('startLabel').textContent=T(runActive?'CONTINUAR':'JUGAR'); $('newRunBtn').style.display=runActive?'':'none'; $('pfBtnName').textContent=PROFILE.name||T('Jugador'); $('pfBtnPct').textContent=T('Progreso')+' '+pc(profileStats().total);
   $('menuBtn').style.display=$('startOverlay').classList.contains('show')?'none':''; }
-function goTitle(){ if(S.busy){ deny(T('Termina la mano primero')); return; } hide('setOverlay'); hide('menuOverlay'); hide('endOverlay'); hideTip(); document.body.classList.add('title'); show('startOverlay'); ambient('menu'); refreshTitle(); titleIn(); }
+function goTitle(){ if(S.busy){ deny(T('Termina la mano primero')); return; } closeWindows(); hide('endOverlay'); document.body.classList.add('title'); show('startOverlay'); ambient('menu'); refreshTitle(); titleIn(); }
 function leaveTitle(){ hide('startOverlay'); document.body.classList.remove('title'); setTimeout(refreshTitle,0); }
 function startRun(deckId,chId,opt){ resumePending=false; hide('deckOverlay'); hide('endOverlay'); leaveTitle(); FX.exit='deck'; slotExit='fade'; FX.resetMoney(); newGame(deckId,chId,opt); $('seedIn').value=''; S._sortMode='rank'; runActive=true; PROFILE.runs++; saveProfile(); render(); slotExit='sell'; showBlindSelect(); }
 function titleIn(){ document.querySelectorAll('#title span').forEach((s,i)=>s.animate([{translate:'0 -70vh',rotate:(i%2?25:-25)+'deg'},{translate:'0 14px',rotate:'0deg',offset:.6},{translate:'0 -6px',offset:.8},{translate:'0 0'}],{duration:ms(760),delay:ms(90+i*75),easing:'cubic-bezier(.3,.6,.4,1)',fill:'backwards'}));
