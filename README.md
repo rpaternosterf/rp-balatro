@@ -58,7 +58,7 @@ No necesitas instalar nada. Es un único archivo:
 - Mejoras de carta (Oro, Acero, Cristal).
 - **Vales** en la tienda: mejoras permanentes (+tamaño de mano, +manos, +descartes, interés…).
 - **9 efectos de ciega jefe** distintos.
-- Todos los iconos son dibujos SVG propios incluidos en el archivo (`JOKER_ART` e `ICON_ART`).
+- Todos los iconos son dibujos SVG propios incluidos en el archivo (`JOKER_ART`, `CONS_ART` e `ICON_ART`).
 
 ## Créditos
 - Fuente de los textos: **m6x11**, de Daniel Linssen (<https://managore.itch.io/m6x11>).
