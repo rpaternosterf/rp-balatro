@@ -12,7 +12,7 @@ ciegas, tienda, mejoras de cartas), pero con **arte y sonidos originales** (la f
 No necesitas instalar nada. Es un único archivo:
 
 1. Abre **`index.html`** con doble clic (se abre en tu navegador: Chrome, Firefox, Edge, Safari…).
-2. Pulsa **Empezar partida**.
+2. Pulsa **Jugar**.
 
 ### Reglas
 - Cada ronda tienes una **mano de 8 cartas**, **4 manos** para jugar y **3 descartes**.
@@ -26,13 +26,25 @@ No necesitas instalar nada. Es un único archivo:
 
 ### Atajos
 - **Enter** → jugar mano · **Espacio** → descartar · **M** → silenciar · **Esc** → cerrar ventana.
-- **Ajustes** (botón junto al altavoz): volumen de música y de efectos, y velocidad de las animaciones.
-  Se guardan en el navegador.
+- **Opciones** (en la portada o junto al altavoz): volumen de música y de efectos, velocidad de las
+  animaciones, idioma (**español / inglés**), ayuda y vuelta al menú principal.
+
+### Perfil y colección
+- **Perfil** (abajo a la derecha en la portada): nombre, progreso, colección, retos, Jokers con
+  pegatina y victorias. El progreso es la media de colección, retos y pegatinas.
+- **Colección**: Jokers, orbes, tarots, espectrales, vales y jefes. Cada uno se descubre al
+  conseguirlo (o, en los jefes, al enfrentarte a él) en una partida.
+- **Retos**: 12 objetivos, como puntuar 100.000 con una mano o superar un jefe sin descartar.
+- **Pegatinas**: al ganar una partida, los Jokers que tengas en ese momento reciben la suya.
+- Perfil y opciones se guardan en el navegador. La partida en curso **no** se guarda al cerrar la página.
+- En la tienda puedes **vender** Jokers y consumibles con la etiqueta roja de su esquina.
 
 ## 🛠️ Detalles técnicos
 - HTML + CSS + JavaScript puro, sin dependencias ni build.
 - Audio sintetizado con la Web Audio API (sin archivos de sonido externos): efectos y una banda
   sonora propia con temas de mesa, tienda y jefe (`SONGS`), que cambian según la escena.
+- Fondo líquido con WebGL (y una versión 2D si no hay GPU), y fuego calculado en canvas (`FLAME`).
+- Textos en español en el código; `EN` contiene la traducción al inglés.
 - Animaciones con la Web Animations API y partículas en canvas (`FX`). Respeta la opción del
   sistema de reducir movimiento.
 - 40 Jokers originales con efectos variados (por carta, por mano, cartas retenidas,
