@@ -24,12 +24,35 @@ No necesitas instalar nada. Es un único archivo:
 - Entre ciegas visitas la **tienda**: compra **Jokers** (modifican el puntaje), consumibles y sobres.
   El dinero que no gastas genera **interés**.
 - Hay **30 ciegas jefe** con efectos especiales: anulan palos, tapan cartas, cobran dinero, apagan Jokers…
-  Algunas solo salen a partir de cierto ante, y 4 son **jefes finales** que solo aparecen en el Ante 8.
-- Gana el **Ante 8** para ganar la partida.
+  Algunas solo salen a partir de cierto ante, y 4 son **jefes finales** que aparecen en el Ante 8 (y cada 8 antes en el modo infinito).
+- Gana el **Ante 8** para ganar la partida. La pantalla final resume la partida y deja elegir entre partida nueva,
+  menú principal o **modo infinito**: se sigue con el mismo mazo y objetivos que crecen sin parar.
+- Hay dos **manos secretas**, Full de Color y Repóker de Color. Ellas, el Repóker y sus planetas no aparecen
+  hasta que juegas esa mano por primera vez en la partida.
+- **Ordenar la mano**: pulsa una carta, vuelve a pulsarla y arrástrala. *Valor* y *Palo* la ordenan solas.
 
 ### Mazos
 Hay **15 mazos**, cada uno con su ventaja (o su reto). Se desbloquean en orden: ganar una partida
 con uno abre el siguiente.
+
+### Fichas de dificultad
+Cada mazo tiene **8 fichas**. Ganar con una abre la siguiente en ese mazo, y cada una suma su regla a las anteriores:
+
+| Ficha | Qué añade |
+|---|---|
+| Madera | La dificultad de siempre |
+| Cobre | La Ciega Pequeña no da recompensa |
+| Hierro | Los objetivos crecen más deprisa |
+| Plata | Jokers **Eternos**: no se venden ni se destruyen |
+| Jade | −1 descarte en cada ronda |
+| Ámbar | Los objetivos crecen todavía más deprisa |
+| Zafiro | Jokers **Caducos**: dejan de funcionar tras 5 rondas |
+| Diamante | Jokers **de Alquiler**: cuestan $1, pero pagas $3 por ellos cada ronda |
+
+### Semillas
+Cada partida tiene una **semilla** de 8 caracteres (se ve y se copia en el Menú y en la pantalla final). Si la
+escribes al elegir mazo, con las mismas decisiones salen las mismas cartas, tiendas y jefes. Las partidas con semilla escrita
+no cuentan para retos, desbloqueos ni victorias.
 
 ### Desafíos
 Al pulsar **Jugar** hay una pestaña con **20 desafíos**: partidas con reglas especiales (solo jefes, sin
@@ -59,8 +82,9 @@ Los Jokers se **reordenan arrastrándolos**: actúan de izquierda a derecha y el
   con pegatina y victorias. El progreso es la media de colección, retos, desafíos y pegatinas.
 - **Colección**: Jokers, planetas, tarots, espectrales, vales y jefes. Cada uno se descubre al
   conseguirlo (o, en los jefes, al enfrentarte a él) en una partida.
-- **Retos**: 54 objetivos, como puntuar 100.000 con una mano o superar un jefe sin descartar.
-- **Pegatinas**: al ganar una partida, los Jokers que tengas en ese momento reciben la suya.
+- **Retos**: 63 objetivos, como puntuar 100.000 con una mano o superar un jefe sin descartar. 23 de ellos **desbloquean
+  un Joker**: en la colección sale con un candado, y al pasar el ratón dice cómo conseguirlo.
+- **Pegatinas**: al ganar una partida, los Jokers que tengas en ese momento reciben la ficha con la que ganaste.
 - Perfil, opciones y **partida en curso** se guardan solos en el navegador. Al volver a abrir el juego,
   pulsa **Continuar**. Si cierras a mitad de una mano, esa mano ya cuenta como jugada.
 - En la tienda puedes **vender** Jokers y consumibles con la etiqueta roja de su esquina.
@@ -73,21 +97,26 @@ Los Jokers se **reordenan arrastrándolos**: actúan de izquierda a derecha y el
 - Textos en español en el código; `EN` contiene la traducción al inglés.
 - Animaciones con la Web Animations API y partículas en canvas (`FX`). Respeta la opción del
   sistema de reducir movimiento.
-- **100 Jokers** originales con efectos variados (por carta, por mano, cartas retenidas,
+- **150 Jokers** originales: 57 comunes, 60 poco comunes, 28 raros y 5 legendarios, con efectos variados (por carta, por mano, cartas retenidas,
   al descartar, crecimiento permanente, aleatorios, copiar o destruir cartas, echar a un jefe…).
-- Cartas de consumo: planetas (suben niveles de mano) y **26 tarots** que mejoran o
+  En la tienda salen un 70 % de comunes, un 25 % de poco comunes y un 5 % de raros. Los **legendarios** solo los crea
+  *La Piedra Filosofal*, que se cuela muy de vez en cuando en los Sobres de Tarots.
+- Cartas de consumo: 13 planetas (suben niveles de mano) y **26 tarots** que mejoran o
   **transforman** tus cartas (subir valor, cambiar de palo, duplicar, destruir), crean otras cartas o dan dinero.
-  También salen en el **Sobre de Tarots**.
-- **Cartas Espectrales** (9): añaden ediciones y sellos a tus cartas, o crean cartas nuevas.
+- **Sobres** de Jokers, tarots, planetas, naipes y espectrales, en tres tamaños: normal, Grande (más cartas) y Gigante
+  (más cartas y eliges 2). El vale *Baraja Suelta* añade a la tienda **cartas de juego sueltas**.
+- **Cartas Espectrales** (18): añaden ediciones y sellos, crean o destruyen cartas, copian un Joker…
 - **Ediciones** (Foil, Holográfico, Policromático) para cartas y Jokers, y **Negativo** solo para
   Jokers: da +1 hueco.
-- **Sellos** de carta: Rojo (se puntúa 2 veces), Dorado (+$3) y Azul (+40 fichas si lo retienes).
+- **Sellos** de carta: Rojo (se puntúa 2 veces), Dorado (+$3), Azul (+40 fichas si lo retienes) y Violeta (crea un tarot al
+  descartarla).
 - **8 mejoras de carta**: Oro, Acero, Cristal, Arcoíris (vale por cualquier palo), Mármol, Amuleto, Brasa e Imán.
-- **20 vales** en la tienda: mejoras permanentes (+tamaño de mano, +manos, descuentos, huecos…). La mitad
+- **32 vales** en la tienda: mejoras permanentes (+tamaño de mano, +manos, descuentos, huecos…). La mitad
   son de segundo nivel y solo salen si ya tienes el primero.
 - **30 efectos de ciega jefe** distintos (`BOSS_EFFECTS`) y **20 desafíos** (`CHALLENGES`).
 - Todos los iconos son dibujos SVG propios incluidos en el archivo (`JOKER_ART`, `CONS_ART`,
-  `MISC_ART`, `BACK_ART`, `TAG_ART` e `ICON_ART`).
+  `MISC_ART`, `BACK_ART`, `TAG_ART`, `STAKE_ART` e `ICON_ART`).
+- El azar de la partida sale de `rnd(clave)`, que depende de la semilla; lo puramente visual usa `Math.random`.
 
 ## Créditos
 - Fuente de los textos: **m6x11**, de Daniel Linssen (<https://managore.itch.io/m6x11>).
