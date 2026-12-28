@@ -25,11 +25,16 @@ No necesitas instalar nada. Es un único archivo:
 - Hay **ciegas jefe** con efectos especiales. Gana el **Ante 8** para ganar la partida.
 
 ### Atajos
-- **Enter** → jugar mano · **Espacio** → descartar · botón 🔊 → silenciar.
+- **Enter** → jugar mano · **Espacio** → descartar · **M** → silenciar · **Esc** → cerrar ventana.
+- **Ajustes** (botón junto al altavoz): volumen de música y de efectos, y velocidad de las animaciones.
+  Se guardan en el navegador.
 
 ## 🛠️ Detalles técnicos
 - HTML + CSS + JavaScript puro, sin dependencias ni build.
-- Audio sintetizado con la Web Audio API (sin archivos de sonido externos).
+- Audio sintetizado con la Web Audio API (sin archivos de sonido externos): efectos y una banda
+  sonora propia con temas de mesa, tienda y jefe (`SONGS`), que cambian según la escena.
+- Animaciones con la Web Animations API y partículas en canvas (`FX`). Respeta la opción del
+  sistema de reducir movimiento.
 - 40 Jokers originales con efectos variados (por carta, por mano, cartas retenidas,
   al descartar, crecimiento permanente, aleatorios, sinergias con ediciones/sellos…).
 - Cartas de consumo: planetas (suben niveles de mano) y tarots que mejoran o
