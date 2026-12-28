@@ -133,6 +133,7 @@
     box-shadow:inset 0 0 0 2px rgba(0,0,0,.22), inset 0 2px 6px rgba(0,0,0,.3);
   }
   .joker .jart { font-size:34px; text-align:center; filter:drop-shadow(0 2px 1px rgba(0,0,0,.55)); }
+  .joker .jart svg { width:50px; height:50px; display:block; }
   .joker .jname { font-size:8.5px; font-weight:700; color:#3c2f13; line-height:1; text-align:center;
     padding:3px 2px 4px; min-height:18px; display:flex; align-items:center; justify-content:center; }
   .joker .jsell {
@@ -303,6 +304,9 @@
   .sitem.planeta .scard { border-color:var(--blue); }
   .sitem.espectral .scard { border-color:var(--purple); }
   .sitem .sbig { font-size:34px; filter:drop-shadow(0 2px 1px rgba(0,0,0,.5)); margin-top:4px; }
+  .sitem .sbig svg { width:46px; height:46px; display:block; }
+  .sitem .scard { position:relative; }
+  .sitem .sedbadge { position:absolute; top:3px; right:5px; font-size:12px; z-index:2; }
   .sitem .sname { font-size:10px; font-weight:600; line-height:1.1; margin-top:4px; }
   .sitem .stag { font-size:8px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-top:2px; }
   .sitem.ed .stag { color:var(--purple); }
@@ -782,6 +786,51 @@ const JOKER_POOL = [
     onScored:(ctx)=>{ if(ctx.card.seal) ctx.addChips(40); } },
 ];
 
+/* ---------------- Arte propio (SVG) para cada Joker ---------------- */
+const JOKER_ART = {
+  comodin:`<svg viewBox="0 0 64 64"><circle cx="32" cy="39" r="15" fill="#f1c9a5"/><path d="M13 31Q9 11 20 16Q25 5 32 14Q39 5 44 16Q55 11 51 31Z" fill="#8a4fd0"/><circle cx="13" cy="31" r="4" fill="#ffcf4a"/><circle cx="32" cy="12" r="4" fill="#ffcf4a"/><circle cx="51" cy="31" r="4" fill="#ffcf4a"/><circle cx="26" cy="38" r="2.6" fill="#222"/><circle cx="38" cy="38" r="2.6" fill="#222"/><circle cx="24" cy="45" r="3" fill="#ff8a8a"/><circle cx="40" cy="45" r="3" fill="#ff8a8a"/><path d="M26 46Q32 53 38 46" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+  tejado:`<svg viewBox="0 0 64 64"><rect x="16" y="30" width="32" height="24" fill="#c98a5a"/><path d="M10 31L32 13L54 31Z" fill="#9aa6ad"/><path d="M10 31L32 13L54 31Z" fill="none" stroke="#6c7a82" stroke-width="2"/><rect x="28" y="40" width="9" height="14" fill="#6b4a2e"/><rect x="20" y="35" width="7" height="7" fill="#ffd97a"/></svg>`,
+  corazon:`<svg viewBox="0 0 64 64"><path d="M32 52C32 52 12 40 12 25C12 18 18 14 23 15C27 16 30 19 32 24C34 19 37 16 41 15C46 14 52 18 52 25C52 40 32 52 32 52Z" fill="#e23c3c"/><path d="M32 40Q27 28 32 20Q35 30 42 26Q40 38 32 40Z" fill="#ffb24a"/><path d="M32 36Q29 29 32 24Q34 31 38 28Q37 35 32 36Z" fill="#ffe27a"/></svg>`,
+  hielo:`<svg viewBox="0 0 64 64"><path d="M32 10L52 32L32 54L12 32Z" fill="#4fb6e8"/><path d="M32 10L52 32L32 54L12 32Z" fill="none" stroke="#bfeaff" stroke-width="2"/><path d="M32 10L32 54M12 32L52 32" stroke="#bfeaff" stroke-width="1.5"/><path d="M26 22L38 42M38 22L26 42" stroke="#eafaff" stroke-width="1"/></svg>`,
+  trebol:`<svg viewBox="0 0 64 64"><g fill="#2faa5a"><circle cx="32" cy="22" r="9"/><circle cx="22" cy="32" r="9"/><circle cx="42" cy="32" r="9"/><circle cx="32" cy="42" r="9"/></g><path d="M32 40Q33 50 40 55L24 55Q31 50 32 40Z" fill="#2a7d44"/><circle cx="32" cy="32" r="3" fill="#bff0cf"/></svg>`,
+  lapida:`<svg viewBox="0 0 64 64"><rect x="14" y="48" width="36" height="6" fill="#3f7a3f"/><path d="M18 50V26Q18 12 32 12Q46 12 46 26V50Z" fill="#9aa6ad"/><path d="M18 50V26Q18 12 32 12Q46 12 46 26V50Z" fill="none" stroke="#6c7a82" stroke-width="2"/><rect x="29" y="22" width="6" height="16" fill="#6c7a82"/><rect x="24" y="27" width="16" height="6" fill="#6c7a82"/></svg>`,
+  gemelos:`<svg viewBox="0 0 64 64"><g><circle cx="24" cy="26" r="10" fill="#f1c9a5"/><path d="M10 54V48Q10 38 24 38Q38 38 38 48V54Z" fill="#4a90d9"/></g><g><circle cx="42" cy="26" r="10" fill="#e9bd94"/><path d="M28 54V48Q28 38 42 38Q56 38 56 48V54Z" fill="#d95a5a"/></g></svg>`,
+  escalador:`<svg viewBox="0 0 64 64"><g fill="#5aa0c8"><rect x="10" y="44" width="12" height="10"/><rect x="22" y="36" width="12" height="18"/><rect x="34" y="28" width="12" height="26"/><rect x="46" y="18" width="10" height="36"/></g><path d="M51 18V8L62 12L51 15Z" fill="#e23c3c"/></svg>`,
+  avaro:`<svg viewBox="0 0 64 64"><g stroke="#b8922a" stroke-width="2"><ellipse cx="32" cy="46" rx="16" ry="6" fill="#ffcf4a"/><ellipse cx="32" cy="38" rx="16" ry="6" fill="#ffd97a"/><ellipse cx="32" cy="30" rx="16" ry="6" fill="#ffcf4a"/><ellipse cx="32" cy="22" rx="16" ry="6" fill="#ffd97a"/></g><text x="32" y="26" font-size="11" text-anchor="middle" fill="#8a6a10" font-family="m6x11,sans-serif">$</text></svg>`,
+  cara:`<svg viewBox="0 0 64 64"><circle cx="32" cy="33" r="18" fill="#f1c9a5"/><path d="M14 26Q22 18 30 24" stroke="#5a3a1e" stroke-width="2.5" fill="none"/><circle cx="42" cy="32" r="7" fill="none" stroke="#333" stroke-width="2.5"/><line x1="49" y1="34" x2="56" y2="40" stroke="#333" stroke-width="2"/><circle cx="24" cy="32" r="2.4" fill="#222"/><path d="M24 44Q32 48 40 43" stroke="#9a4a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+  as:`<svg viewBox="0 0 64 64"><g stroke="#ffcf4a" stroke-width="2"><line x1="32" y1="4" x2="32" y2="14"/><line x1="10" y1="12" x2="16" y2="20"/><line x1="54" y1="12" x2="48" y2="20"/></g><rect x="19" y="14" width="26" height="38" rx="5" fill="#f7f3e8" stroke="#d23b3b" stroke-width="2"/><text x="32" y="42" font-size="26" text-anchor="middle" fill="#d23b3b" font-family="m6x11,sans-serif">A</text></svg>`,
+  bola:`<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="18" fill="#eaf6ff"/><circle cx="26" cy="28" r="5" fill="#fff"/><g stroke="#9cd3ea" stroke-width="2"><path d="M32 16V52M16 34H48M20 22L44 46M44 22L20 46"/></g></svg>`,
+  cosecha:`<svg viewBox="0 0 64 64"><g stroke="#c89a2a" stroke-width="2" fill="#f2c14e"><path d="M32 54V22"/><g><path d="M32 24Q24 20 24 12Q32 14 32 22Z"/><path d="M32 24Q40 20 40 12Q32 14 32 22Z"/><path d="M32 34Q23 30 23 22Q32 24 32 32Z"/><path d="M32 34Q41 30 41 22Q32 24 32 32Z"/><path d="M32 44Q23 40 23 32Q32 34 32 42Z"/><path d="M32 44Q41 40 41 32Q32 34 32 42Z"/></g></g></svg>`,
+  espejo:`<svg viewBox="0 0 64 64"><ellipse cx="32" cy="28" rx="16" ry="19" fill="#bfe4f0" stroke="#ffcf4a" stroke-width="3"/><path d="M24 16Q22 24 26 34" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="29" y="46" width="6" height="12" fill="#ffcf4a"/></svg>`,
+  usurero:`<svg viewBox="0 0 64 64"><path d="M22 20Q32 12 42 20Q54 30 50 46Q46 56 32 56Q18 56 14 46Q10 30 22 20Z" fill="#8a5a2b"/><path d="M24 20Q28 10 32 10Q36 10 40 20Z" fill="#6b4420"/><text x="32" y="46" font-size="18" text-anchor="middle" fill="#ffcf4a" font-family="m6x11,sans-serif">$</text></svg>`,
+  recaudador:`<svg viewBox="0 0 64 64"><path d="M18 8H46V54L40 50L34 54L28 50L22 54L18 50Z" fill="#f7f3e8" stroke="#c5bda4" stroke-width="2"/><g stroke="#8a9aa2" stroke-width="2"><line x1="24" y1="18" x2="40" y2="18"/><line x1="24" y1="26" x2="40" y2="26"/><line x1="24" y1="34" x2="40" y2="34"/></g><text x="32" y="47" font-size="9" text-anchor="middle" fill="#2faa5a" font-family="m6x11,sans-serif">$4</text></svg>`,
+  cometa:`<svg viewBox="0 0 64 64"><path d="M14 50L44 20" stroke="#8fd6ff" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M20 48L42 26" stroke="#eafaff" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="18" r="9" fill="#ffd97a"/><circle cx="46" cy="18" r="9" fill="none" stroke="#ff9d43" stroke-width="2"/><g fill="#fff"><circle cx="20" cy="18" r="1.6"/><circle cx="52" cy="40" r="1.6"/><circle cx="34" cy="12" r="1.3"/></g></svg>`,
+  obelisco:`<svg viewBox="0 0 64 64"><path d="M22 54L24 20Q24 10 32 10Q40 10 40 20L42 54Z" fill="#8a9aa2"/><path d="M22 54L24 20Q24 10 32 10Q40 10 40 20L42 54Z" fill="none" stroke="#5f6c73" stroke-width="2"/><ellipse cx="28" cy="28" rx="3" ry="4" fill="#333"/><ellipse cx="38" cy="28" rx="3" ry="4" fill="#333"/><path d="M27 40H39" stroke="#333" stroke-width="2.5"/></svg>`,
+  motor:`<svg viewBox="0 0 64 64"><path d="M8 40Q10 30 24 30L34 22Q44 20 50 30L56 32Q58 38 54 42L10 42Q8 42 8 40Z" fill="#e23c3c"/><path d="M28 30L34 24Q40 23 44 30Z" fill="#8fd6ff"/><circle cx="20" cy="44" r="7" fill="#222"/><circle cx="46" cy="44" r="7" fill="#222"/><circle cx="20" cy="44" r="3" fill="#aaa"/><circle cx="46" cy="44" r="3" fill="#aaa"/></svg>`,
+  prisma:`<svg viewBox="0 0 64 64"><path d="M26 10L46 48H6Z" fill="#cfe8f5" opacity=".9" transform="translate(6,2)"/><path d="M30 12L48 46H14Z" fill="#dff1fb" stroke="#9ccbe0" stroke-width="2"/><g stroke-width="3"><line x1="46" y1="30" x2="60" y2="24" stroke="#e23c3c"/><line x1="46" y1="33" x2="60" y2="31" stroke="#ffcf4a"/><line x1="46" y1="36" x2="60" y2="38" stroke="#2faa5a"/><line x1="46" y1="39" x2="60" y2="45" stroke="#4a90d9"/></g><line x1="12" y1="30" x2="31" y2="33" stroke="#fff" stroke-width="2"/></svg>`,
+  reloj:`<svg viewBox="0 0 64 64"><rect x="16" y="10" width="32" height="5" rx="2" fill="#c89a2a"/><rect x="16" y="49" width="32" height="5" rx="2" fill="#c89a2a"/><path d="M20 15H44L32 32ZM20 49H44L32 32Z" fill="#cfe8f5" stroke="#9ccbe0" stroke-width="1.5"/><path d="M24 49H40L32 38Z" fill="#ffcf4a"/><path d="M26 15H38L32 25Z" fill="#ffd97a"/></svg>`,
+  banquero:`<svg viewBox="0 0 64 64"><path d="M10 24L32 10L54 24Z" fill="#d9c27a"/><rect x="12" y="24" width="40" height="4" fill="#b8922a"/><g fill="#eadfae"><rect x="16" y="28" width="5" height="20"/><rect x="26" y="28" width="5" height="20"/><rect x="36" y="28" width="5" height="20"/><rect x="46" y="28" width="5" height="20"/></g><rect x="10" y="48" width="44" height="6" fill="#b8922a"/><circle cx="32" cy="19" r="3" fill="#8a6a10"/></svg>`,
+  impar:`<svg viewBox="0 0 64 64"><rect x="14" y="14" width="36" height="36" rx="7" fill="#f7f3e8" stroke="#c5bda4" stroke-width="2"/><g fill="#d23b3b"><circle cx="24" cy="24" r="3.4"/><circle cx="40" cy="24" r="3.4"/><circle cx="32" cy="32" r="3.4"/><circle cx="24" cy="40" r="3.4"/><circle cx="40" cy="40" r="3.4"/></g></svg>`,
+  par:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="21" fill="#e23c3c"/><circle cx="32" cy="32" r="15" fill="#f7f3e8"/><circle cx="32" cy="32" r="9" fill="#e23c3c"/><circle cx="32" cy="32" r="3.5" fill="#f7f3e8"/></svg>`,
+  fibonacci:`<svg viewBox="0 0 64 64"><path d="M40 44Q50 44 50 33Q50 18 34 18Q14 18 14 38Q14 54 34 54" fill="none" stroke="#e8a24a" stroke-width="5" stroke-linecap="round"/><path d="M40 44Q44 44 44 36Q44 26 34 26Q24 26 24 38" fill="none" stroke="#ffcf4a" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="38" r="3" fill="#c87a2a"/></svg>`,
+  moneda:`<svg viewBox="0 0 64 64"><circle cx="32" cy="33" r="19" fill="#ffd34a" stroke="#c89a2a" stroke-width="3"/><circle cx="32" cy="33" r="14" fill="none" stroke="#e8b43a" stroke-width="1.5"/><g fill="#2faa5a"><circle cx="32" cy="26" r="5"/><circle cx="26" cy="33" r="5"/><circle cx="38" cy="33" r="5"/><circle cx="32" cy="40" r="5"/></g></svg>`,
+  guante:`<svg viewBox="0 0 64 64"><path d="M16 28Q16 16 30 16Q46 16 46 30V40Q46 52 32 52Q18 52 18 42Z" fill="#e23c3c"/><path d="M16 30Q8 30 8 38Q8 46 16 44Z" fill="#e23c3c"/><path d="M18 42Q32 48 46 42V48Q46 54 32 54Q18 54 18 48Z" fill="#b82a2a"/><path d="M30 16Q30 26 24 30" stroke="#b82a2a" stroke-width="2.5" fill="none"/></svg>`,
+  bufon:`<svg viewBox="0 0 64 64"><rect x="16" y="8" width="32" height="48" rx="6" fill="#f7f3e8" stroke="#8a4fd0" stroke-width="2"/><circle cx="32" cy="34" r="8" fill="#f1c9a5"/><path d="M22 28Q20 16 27 19Q32 11 37 19Q44 16 42 28Z" fill="#8a4fd0"/><circle cx="22" cy="28" r="2.6" fill="#ffcf4a"/><circle cx="32" cy="17" r="2.6" fill="#ffcf4a"/><circle cx="42" cy="28" r="2.6" fill="#ffcf4a"/></svg>`,
+  cuco:`<svg viewBox="0 0 64 64"><path d="M16 16H48V46H16Z" fill="#8a5a2b"/><path d="M12 16L32 6L52 16Z" fill="#6b4420"/><circle cx="32" cy="30" r="9" fill="#f7f3e8"/><g stroke="#333" stroke-width="2"><line x1="32" y1="30" x2="32" y2="24"/><line x1="32" y1="30" x2="37" y2="33"/></g><path d="M44 48Q52 48 52 56L44 56Z" fill="#e23c3c"/></svg>`,
+  coleccio:`<svg viewBox="0 0 64 64"><rect x="12" y="26" width="40" height="26" rx="3" fill="#c98a5a"/><rect x="12" y="20" width="40" height="8" rx="2" fill="#a86a3a"/><rect x="20" y="12" width="9" height="20" rx="2" fill="#f7f3e8" transform="rotate(-8 24 22)"/><rect x="30" y="10" width="9" height="20" rx="2" fill="#f7f3e8"/><rect x="40" y="12" width="9" height="20" rx="2" fill="#f7f3e8" transform="rotate(8 44 22)"/></svg>`,
+  parasito:`<svg viewBox="0 0 64 64"><path d="M32 12Q40 12 40 18Q48 16 50 24Q56 28 52 36Q56 44 48 46Q46 54 38 50Q32 56 26 50Q18 54 16 46Q8 44 12 36Q8 28 14 24Q16 16 24 18Q24 12 32 12Z" fill="#7ac043"/><circle cx="26" cy="30" r="3.5" fill="#2a6b1a"/><circle cx="40" cy="34" r="3" fill="#2a6b1a"/><circle cx="32" cy="42" r="2.5" fill="#2a6b1a"/><circle cx="24" cy="28" r="1.4" fill="#fff"/></svg>`,
+  arlequin:`<svg viewBox="0 0 64 64"><path d="M10 16H30V34Q20 46 10 34Z" fill="#ffcf4a"/><path d="M34 16H54V34Q44 46 34 34Z" fill="#8a4fd0"/><g fill="#333"><circle cx="16" cy="24" r="2"/><circle cx="24" cy="24" r="2"/><circle cx="40" cy="24" r="2"/><circle cx="48" cy="24" r="2"/></g><path d="M15 30Q20 34 25 30" stroke="#333" stroke-width="2" fill="none"/><path d="M39 32Q44 28 49 32" stroke="#fff" stroke-width="2" fill="none"/></svg>`,
+  rayo:`<svg viewBox="0 0 64 64"><path d="M36 6L18 36H30L26 58L48 26H34Z" fill="#ffd34a" stroke="#e8a42a" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  dado:`<svg viewBox="0 0 64 64"><rect x="14" y="14" width="36" height="36" rx="8" fill="#e23c3c" stroke="#a82a2a" stroke-width="2"/><g fill="#fff"><circle cx="24" cy="24" r="3.6"/><circle cx="40" cy="24" r="3.6"/><circle cx="32" cy="32" r="3.6"/><circle cx="24" cy="40" r="3.6"/><circle cx="40" cy="40" r="3.6"/></g></svg>`,
+  faro:`<svg viewBox="0 0 64 64"><path d="M24 54L27 24H37L40 54Z" fill="#f7f3e8"/><rect x="26" y="30" width="12" height="6" fill="#e23c3c"/><rect x="25" y="40" width="14" height="6" fill="#e23c3c"/><path d="M27 24H37L34 16H30Z" fill="#8a9aa2"/><circle cx="32" cy="14" r="5" fill="#ffd97a"/><path d="M37 14L54 9M37 16L54 22" stroke="#ffd97a" stroke-width="2"/></svg>`,
+  acerero:`<svg viewBox="0 0 64 64"><path d="M32 8l4 6 7-2 1 7 7 3-3 6 4 6-6 3-1 7-7-1-4 6-5-6-7 1-1-7-6-3 3-6-3-6 6-3 1-7 7 2z" fill="#9aa6ad" stroke="#6c7a82" stroke-width="1.5"/><circle cx="32" cy="33" r="9" fill="#2b3640"/></svg>`,
+  cuervo:`<svg viewBox="0 0 64 64"><path d="M14 30Q10 22 18 22Q22 12 34 16Q50 18 50 34Q50 48 34 50Q20 50 16 40Z" fill="#2b2f38"/><path d="M48 32L60 30L50 38Z" fill="#ff9d43"/><circle cx="40" cy="28" r="2.6" fill="#ffcf4a"/><path d="M20 38Q30 44 40 40L30 52Q22 48 20 38Z" fill="#1b1f26"/></svg>`,
+  mecenas:`<svg viewBox="0 0 64 64"><ellipse cx="32" cy="48" rx="24" ry="6" fill="#1b1f26"/><rect x="20" y="16" width="24" height="30" rx="3" fill="#2b2f38"/><rect x="18" y="40" width="28" height="7" rx="2" fill="#1b1f26"/><rect x="20" y="36" width="24" height="5" fill="#8a4fd0"/></svg>`,
+  reflejo:`<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="18" fill="#9fb8d9"/><g stroke="#5f7aa2" stroke-width="1.2"><path d="M14 34H50M32 16V52M19 21L45 47M45 21L19 47M20 28H44M20 40H44"/></g><g fill="#fff"><path d="M24 26l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g></svg>`,
+  anticuario:`<svg viewBox="0 0 64 64"><path d="M26 14Q26 10 32 10Q38 10 38 14L36 18Q46 24 46 38Q46 52 32 52Q18 52 18 38Q18 24 28 18Z" fill="#c98a5a" stroke="#8a5a2b" stroke-width="2"/><path d="M24 30Q32 36 40 30" stroke="#8a5a2b" stroke-width="2" fill="none"/><path d="M22 40Q32 46 42 40" stroke="#8a5a2b" stroke-width="2" fill="none"/></svg>`,
+};
+function artFor(o){ return (o && JOKER_ART[o.id]) ? JOKER_ART[o.id] : (o ? (o.art||'') : ''); }
+
 /* ---------------- Consumibles (planetas / tarots originales) ---------------- */
 const CONSUMABLE_POOL = [
   // Planetas: suben el nivel de una mano concreta
@@ -1106,7 +1155,7 @@ function renderJokers(){
     el.className='joker'+(j.edition?' ed-'+j.edition:'');
     el.style.setProperty('--jdelay', (i*0.2).toFixed(2)+'s');
     const edtag = j.edition ? `<div class="edtag">${EDITIONS[j.edition].sym}</div>` : '';
-    el.innerHTML = `${edtag}<div class="jframe"><div class="jart">${j.art}</div></div><div class="jname">${j.name}</div><div class="jsell" title="Vender">$</div>`;
+    el.innerHTML = `${edtag}<div class="jframe"><div class="jart">${artFor(j)}</div></div><div class="jname">${j.name}</div><div class="jsell" title="Vender">$</div>`;
     const edDesc = j.edition ? ' · '+EDITIONS[j.edition].name+' ('+EDITIONS[j.edition].desc+')' : '';
     el.addEventListener('mousemove', e=>showTip(e, j.name, tipDesc(j)+edDesc, `Vender por $${sellPrice(j)}`));
     el.addEventListener('mouseleave', hideTip);
@@ -1461,7 +1510,8 @@ function shopItemCard({art, name, tag, price, cls, edMark, affordable, hint, onB
   el.className='sitem '+(cls||'')+(affordable?'':' disabled');
   el.innerHTML=`<div class="ptag">$${price}</div>
     <div class="scard">
-      <div class="sbig">${art}${edMark||''}</div>
+      ${edMark?`<div class="sedbadge">${edMark}</div>`:''}
+      <div class="sbig">${art}</div>
       <div class="sname">${name}</div>
       <div class="stag">${tag||''}</div>
       <div class="shint">${hint||'Comprar'}</div>
@@ -1479,7 +1529,7 @@ function renderShop(){
     if(it.edition) tag = EDITIONS[it.edition].name;
     const edDesc = it.edition ? ' · '+EDITIONS[it.edition].name+' ('+EDITIONS[it.edition].desc+')' : '';
     box.appendChild(shopItemCard({
-      art:d.art, name:d.name, tag, price:it.price,
+      art:artFor(d), name:d.name, tag, price:it.price,
       cls:(it.type==='joker'?'joker':(d.kind||''))+(it.edition?' ed':''),
       edMark: it.edition?` ${EDITIONS[it.edition].sym}`:'',
       affordable:S.money>=it.price,
