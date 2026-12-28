@@ -748,7 +748,7 @@ function savePrefs(){ try { localStorage.setItem('jokero.prefs', JSON.stringify(
    manos) no cambian: solo se traduce al mostrar. */
 const EN = {
   // interfaz
-  'Jugar':'Play','JUGAR':'PLAY','CONTINUAR':'CONTINUE','OPCIONES':'OPTIONS','COLECCIÓN':'COLLECTION','Nueva partida':'New run','Perfil':'Profile','Opciones':'Options','Colección':'Collection','Cerrar':'Close','Idioma':'Language','Cómo jugar':'How to play','Menú principal':'Main menu',
+  'Jugar':'Play','JUGAR':'PLAY','CONTINUAR':'CONTINUE','OPCIONES':'OPTIONS','COLECCIÓN':'COLLECTION','Nueva partida':'New run','¿Seguro? Perderás la partida actual':'Sure? You will lose the current run','Perfil':'Profile','Opciones':'Options','Colección':'Collection','Cerrar':'Close','Idioma':'Language','Cómo jugar':'How to play','Menú principal':'Main menu',
   'Música':'Music','Efectos':'Effects','Velocidad':'Speed','Normal':'Normal','Rápida':'Fast','Turbo':'Turbo','Silenciar (M)':'Mute (M)',
   'Ciega Pequeña':'Small Blind','Ciega Grande':'Big Blind','Ciega Jefe':'Boss Blind','Puntúa':'Score','Puntuación de la ronda':'Round score','Manos':'Hands','Descartes':'Discards','Dinero':'Money','Ante':'Ante','Ronda':'Round','Manos de póker':'Poker hands','Jokers':'Jokers','Consumo':'Items','Jugar mano':'Play hand','Selecciona cartas':'Select cards','Valor':'Rank','Palo':'Suit','Descartar':'Discard','Mazo restante':'Cards left in deck',
   'Elige tu ciega':'Choose your blind','¡Ciega superada!':'Blind beaten!','Ir a la tienda →':'To the shop →','Siguiente':'Next','ronda':'round','Reroll':'Reroll','Sube de nivel con los orbes':'Level them up with orbs','Saltar':'Skip','Jugar de nuevo':'Play again','Sobre':'Pack',
@@ -1522,6 +1522,7 @@ function newGame(){
     vouchersOwned:[],
     rerollDiscount:0, interestCap:5, shopSlots:3,
     weakSuit:null,
+    phase:'ciega', cash:null, pack:null,
     busy:false,
   };
   for(const h of HAND_ORDER) S.handLevels[h]=1;
@@ -1744,6 +1745,7 @@ function render(){
   renderConsumables();
   renderHandLevels();
   updateSelInfo();
+  if(!S.busy) saveRun();
 }
 
 /* figuras (J,Q,K) con ilustración propia */
@@ -2138,7 +2140,7 @@ async function playHand(){
   S.roundScore += gained;
   S.handTypesThisRound.push(ev.type);
   S.hands--;
-  if(runActive){ PROFILE.hands++; if(gained>PROFILE.best) PROFILE.best=gained; saveProfile(); }
+  if(runActive){ PROFILE.hands++; if(gained>PROFILE.best) PROFILE.best=gained; saveProfile(); saveRun(); }
 
   // --- reproducción ---
   $('handsVal').textContent=S.hands; FX.hit($('handsVal').parentElement,.5);
@@ -2221,7 +2223,7 @@ async function discard(){
   // las descartadas van al fondo del discardPile (no vuelven esta ronda)
   S.discardPile.push(...sel);
   S.selected.clear();
-  S.discards--; S.usedDiscards=(S.usedDiscards||0)+1; FX.hit($('discardsVal').parentElement,.5);
+  S.discards--; S.usedDiscards=(S.usedDiscards||0)+1; saveRun(); FX.hit($('discardsVal').parentElement,.5);
   FX.exit='discard'; render();
   await sleep(ms(260));
   drawUpTo();
@@ -2247,21 +2249,26 @@ function winRound(){
   S.money += blindReward + handsReward + interest + goldReward;
   for(const j of S.jokers) if(j.onBlindWin) j.onBlindWin(S);
 
-  const cash=$('cashout');
   const jokerReward = S.money-moneyBefore-blindReward-handsReward-interest-goldReward;
   const rows=[['Ciega superada',blindReward],['Manos restantes (×$1)',handsReward],['Interés',interest]];
   if(goldReward) rows.push(['Cartas de Oro',goldReward]);
   if(jokerReward) rows.push(['Jokers',jokerReward]);
-  cash.innerHTML = rows.map(([t,n],i)=>`<div class="crow" style="animation-delay:${ms(300+i*170)}ms"><span>${T(t)}</span><b style="color:var(--green)">+$${n}</b></div>`).join('')+
-    `<div class="crow total" style="animation-delay:${ms(300+rows.length*170)}ms"><span>${T('Total')}</span><b style="color:var(--gold)">$${moneyBefore} → $${S.money}</b></div>`;
-  $('winSub').textContent = T('{b} · puntuación {a} / {t}',{b:blindLabel(),a:num(Math.floor(S.roundScore)),t:num(S.target)});
+  S.phase='premio'; S.cash={rows,moneyBefore,total:S.money};
   // la mano vuelve al mazo y, tras la fanfarria, sale el recuento
   setTimeout(()=>{ FX.exit='deck'; S.hand=[]; S.drawPile=S.deck.slice(); renderHand(); Sound.sort(); }, ms(350));
-  setTimeout(()=>{ S.busy=false; render(); show('winOverlay'); Sound.muffle(true); rows.forEach((_,i)=>Sound.coin(ms(340+i*170)/1000,i)); Sound.coin(ms(340+rows.length*170)/1000,rows.length+2); }, ms(1050));
+  saveRun();
+  setTimeout(()=>{ S.busy=false; render(); showCashout(); }, ms(1050));
 }
 
+function showCashout(){
+  const {rows,moneyBefore,total}=S.cash;
+  $('cashout').innerHTML = rows.map(([t,n],i)=>`<div class="crow" style="animation-delay:${ms(300+i*170)}ms"><span>${T(t)}</span><b style="color:var(--green)">+$${n}</b></div>`).join('')+
+    `<div class="crow total" style="animation-delay:${ms(300+rows.length*170)}ms"><span>${T('Total')}</span><b style="color:var(--gold)">$${moneyBefore} → $${total}</b></div>`;
+  $('winSub').textContent = T('{b} · puntuación {a} / {t}',{b:blindLabel(),a:num(Math.floor(S.roundScore)),t:num(S.target)});
+  show('winOverlay'); Sound.muffle(true); rows.forEach((_,i)=>Sound.coin(ms(340+i*170)/1000,i)); Sound.coin(ms(340+rows.length*170)/1000,rows.length+2);
+}
 function loseGame(){
-  runActive=false;
+  runActive=false; clearRun();
   Sound.lose(); FX.shake(9); ambient('menu',true);
   $('endTitle').textContent=T('Derrota');
   $('endTitle').style.color='var(--lose)';
@@ -2275,6 +2282,7 @@ function openShop(){
   S.shop.rerollCost=5; // el coste de reroll se reinicia cada tienda
   ambient('tienda');
   rollShop();
+  S.phase='tienda'; S.cash=null; saveRun();
   show('shopOverlay');
 }
 function ownedJokerIds(){ return new Set(S.jokers.map(j=>j.id)); }
@@ -2425,7 +2433,7 @@ $('rerollBtn')?.addEventListener('click',()=>{
 
 /* ---------------- Sobres ---------------- */
 let packState=null;
-function openPack(p){
+function openPack(p,saved){
   let opts=[];
   if(p.kind==='joker'){
     const owned=ownedJokerIds();
@@ -2441,6 +2449,8 @@ function openPack(p){
     opts=planets.slice(0,p.count).map(d=>({type:'consumable',data:d}));
     $('packTitle').textContent=T('Sobre Celestial');
   }
+  if(saved) opts=saved; // sobre ya abierto en una partida guardada
+  S.phase='sobre'; S.pack={p,opts}; saveRun();
   $('packSub').textContent=T('Elige {a}',{a:p.pick});
   packState={pick:p.pick, picked:0};
   const box=$('packItems'); box.innerHTML='';
@@ -2484,7 +2494,7 @@ function packReveal(p,box){
     el.animate([{translate:dx+'px 0px',scale:'.2',rotate:'0deg',opacity:0},{translate:dx*.5+'px -40px',scale:'.9',rotate:(i-1)*9+'deg',opacity:1,offset:.5},{translate:'0px 0px',scale:'1',rotate:'0deg',opacity:1}],{duration:ms(430),delay:ms(700+i*100),easing:'cubic-bezier(.2,1.1,.4,1)',fill:'backwards'}); Sound.card(ms(760+i*100)/1000); });
   setTimeout(()=>{ box.style.pointerEvents=''; }, ms(1000));
 }
-function closePack(){ hide('packOverlay'); show('shopOverlay'); renderShop(); render(); }
+function closePack(){ S.phase='tienda'; S.pack=null; hide('packOverlay'); show('shopOverlay'); renderShop(); render(); }
 $('packSkip')?.addEventListener('click', closePack);
 
 /* ---------------- Consumibles: uso ---------------- */
@@ -2594,7 +2604,7 @@ function showBlindSelect(){
   if(bt==='small') opt={type:'small',name:'Ciega Pequeña',reward:3,desc:'Objetivo estándar.',icon:'b_small',canSkip:true};
   else if(bt==='big') opt={type:'big',name:'Ciega Grande',reward:4,desc:'Objetivo ×1.5.',icon:'b_big',canSkip:true};
   else {
-    const eff=BOSS_EFFECTS[Math.floor(Math.random()*BOSS_EFFECTS.length)];
+    const eff=BOSS_EFFECTS.find(b=>b.id===S._pendingBoss) || BOSS_EFFECTS[Math.floor(Math.random()*BOSS_EFFECTS.length)];
     S._pendingBoss=eff.id;
     S._pendingTargetMult=eff.targetMult||1;
     opt={type:'boss',name:'Ciega Jefe',boss:eff.name,reward:5,desc:eff.desc,icon:eff.id,canSkip:false};
@@ -2614,12 +2624,14 @@ function showBlindSelect(){
   const sk=el.querySelector('.skip');
   if(sk) sk.addEventListener('click',()=>skipBlind());
   box.appendChild(el);
+  S.phase='ciega'; saveRun();
   ambient('ronda',true);
   show('blindOverlay'); Sound.chipspin();
 }
 function beginBlind(opt,target){
   S.blindType=opt.type; S.blindName=opt.name; S.target=target;
   S.bossEffect = opt.type==='boss' ? S._pendingBoss : null;
+  S._pendingBoss=null; S.phase='ronda';
   S.weakSuit = null;
   if(S.bossEffect==='palo_debil'){
     const s=SUITS[Math.floor(Math.random()*SUITS.length)];
@@ -2731,7 +2743,7 @@ function refreshTitle(){ $('startLabel').textContent=T(runActive?'CONTINUAR':'JU
   $('menuBtn').style.display=$('startOverlay').classList.contains('show')?'none':''; }
 function goTitle(){ if(S.busy){ deny(T('Termina la mano primero')); return; } hide('setOverlay'); hide('endOverlay'); document.body.classList.add('title'); show('startOverlay'); ambient('menu'); refreshTitle(); titleIn(); }
 function leaveTitle(){ hide('startOverlay'); document.body.classList.remove('title'); setTimeout(refreshTitle,0); }
-function startRun(){ leaveTitle(); FX.exit='deck'; slotExit='fade'; FX.resetMoney(); newGame(); S._sortMode='rank'; runActive=true; PROFILE.runs++; saveProfile(); render(); slotExit='sell'; showBlindSelect(); }
+function startRun(){ resumePending=false; leaveTitle(); FX.exit='deck'; slotExit='fade'; FX.resetMoney(); newGame(); S._sortMode='rank'; runActive=true; PROFILE.runs++; saveProfile(); render(); slotExit='sell'; showBlindSelect(); }
 function titleIn(){ document.querySelectorAll('#title span').forEach((s,i)=>s.animate([{translate:'0 -70vh',rotate:(i%2?25:-25)+'deg'},{translate:'0 14px',rotate:'0deg',offset:.6},{translate:'0 -6px',offset:.8},{translate:'0 0'}],{duration:ms(760),delay:ms(90+i*75),easing:'cubic-bezier(.3,.6,.4,1)',fill:'backwards'}));
   document.querySelectorAll('#titleMenu button, #profileBtn').forEach((b,i)=>b.animate([{translate:'0 160px',opacity:0},{translate:'0 0',opacity:1}],{duration:ms(420),delay:ms(620+i*80),easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'}));
   document.querySelectorAll('#titleCards > *').forEach((c,i)=>c.animate([{translate:'0 60vh',rotate:'0deg',opacity:0},{translate:'0 0',opacity:1}],{duration:ms(700),delay:ms(380+i*70),easing:'cubic-bezier(.2,1.1,.4,1)',fill:'backwards'})); }
@@ -2739,9 +2751,58 @@ function buildTitle(){ const box=$('titleCards'); const C=(r,s)=>{ const el=card
   [J('arlequin'),C(12,'H'),J('comodin'),C(13,'S'),C(11,'D'),J('cuervo')].forEach((el,i)=>{ const o=i-2.5; el.style.setProperty('--a',(o*9)+'deg'); el.style.setProperty('--x',`calc(var(--t)*${o*.41})`); el.style.setProperty('--y',`calc(var(--t)*${Math.pow(Math.abs(o),1.8)*.064})`); el.style.setProperty('--d',(-i*.9)+'s'); box.appendChild(el); });
   const fit=()=>{ const f=parseFloat(getComputedStyle($('logo')).fontSize); box.style.setProperty('--t',f+'px'); box.style.setProperty('--s',(f/190).toFixed(3)); }; fit(); addEventListener('resize',fit); }
 
+/* ---------------- Partida guardada ----------------
+   S.phase dice dónde se quedó: ciega, ronda, premio, tienda o sobre. Se guarda en cada
+   render y también al jugar o descartar, antes de animar: cerrar a media mano no la deshace. */
+const RUN_KEY='jokero.partida';
+let resumePending=false;
+const packDef = (o,def) => { const x={id:o.id}; for(const k in o) if(['number','string','boolean'].includes(typeof o[k]) && o[k]!==def[k]) x[k]=o[k]; return x; };
+const findById = (pool,id) => { const d=pool.find(x=>x.id===id); if(!d) throw new Error('desconocido: '+id); return d; };
+const offer = o => o && {...o, data:o.data.id};
+const unoffer = o => o && {...o, data:findById(o.type==='joker'?JOKER_POOL:CONS_ALL(),o.data)};
+function saveRun(){
+  if(!runActive) return;
+  try {
+    const cards=new Map(), ids=l=>(l||[]).map(c=>{ cards.set(c.uid,c); return c.uid; });
+    const d={...S, v:1, busy:false, selected:[], deck:ids(S.deck), hand:ids(S.hand), drawPile:ids(S.drawPile), discardPile:ids(S.discardPile),
+      jokers:S.jokers.map(j=>packDef(j,findById(JOKER_POOL,j.id))), consumables:S.consumables.map(c=>packDef(c,findById(CONS_ALL(),c.id))),
+      shop:{...S.shop, items:S.shop.items.map(offer), vouchers:S.shop.vouchers.map(v=>v&&v.id)}, pack:S.pack && {p:S.pack.p, opts:S.pack.opts.map(offer)} };
+    d.cards=[...cards.values()].map(c=>({...c, rank:c.rank.id, suit:c.suit.id}));
+    localStorage.setItem(RUN_KEY, JSON.stringify(d));
+  } catch(e){ console.warn('No se pudo guardar la partida', e); }
+}
+function clearRun(){ resumePending=false; try { localStorage.setItem(RUN_KEY,'null'); } catch(e){} }
+function loadRun(){
+  try {
+    const d=JSON.parse(localStorage.getItem(RUN_KEY)); if(!d || d.v!==1) return false;
+    const {cards:saved, v, ...rest}=d;
+    const cards=new Map(saved.map(c=>[c.uid,{...c, rank:findById(RANKS,c.rank), suit:findById(SUITS,c.suit)}]));
+    const list=l=>l.map(u=>{ if(!cards.has(u)) throw new Error('carta perdida'); return cards.get(u); });
+    const s={...rest, selected:new Set(), deck:list(d.deck), hand:list(d.hand), drawPile:list(d.drawPile), discardPile:list(d.discardPile),
+      jokers:d.jokers.map(j=>({...findById(JOKER_POOL,j.id),...j})), consumables:d.consumables.map(c=>({...findById(CONS_ALL(),c.id),...c})),
+      shop:{...d.shop, items:d.shop.items.map(unoffer), vouchers:d.shop.vouchers.map(x=>x&&findById(VOUCHER_POOL,x))}, pack:d.pack && {p:d.pack.p, opts:d.pack.opts.map(unoffer)} };
+    CARD_UID=Math.max(CARD_UID,...cards.keys()); S=s; runActive=resumePending=true; return true;
+  } catch(e){ console.warn('Partida guardada ilegible', e); return false; }
+}
+/* vuelve al punto exacto donde se cerró */
+function resumeRun(){
+  resumePending=false;
+  if(S.phase==='ciega'){ showBlindSelect(); return; }
+  if(S.phase==='tienda'){ ambient('tienda'); show('shopOverlay'); renderShop(); return; }
+  if(S.phase==='sobre'){ ambient('tienda'); openPack(S.pack.p,S.pack.opts); return; }
+  ambient(roundScene(),false);
+  if(S.phase==='premio'){ S.hand=[]; S.drawPile=S.deck.slice(); render(); showCashout(); return; }
+  // ronda: si se cerró a media mano, sigue por donde iba
+  if(S.roundScore>=S.target) winRound();
+  else if(S.hands<=0) loseGame();
+  else { drawUpTo(); render(); }
+}
+
 /* ---------------- Botones ---------------- */
-$('startBtn').addEventListener('click',()=>{ if(!runActive){ startRun(); return; } leaveTitle(); ambient(roundScene(),false); });
-$('newRunBtn').addEventListener('click',startRun);
+$('startBtn').addEventListener('click',()=>{ if(!runActive){ startRun(); return; } leaveTitle(); if(resumePending) resumeRun(); else ambient(roundScene(),false); });
+// empezar de cero pierde la partida guardada: pide un segundo clic
+$('newRunBtn').addEventListener('click',e=>{ const b=e.currentTarget, say=t=>{ b.firstChild.nodeValue=T(t); }; if(b._sure){ clearTimeout(b._sure); b._sure=0; say('Nueva partida'); startRun(); return; }
+  say('¿Seguro? Perderás la partida actual'); b._sure=setTimeout(()=>{ b._sure=0; say('Nueva partida'); },3000); });
 $('restartBtn').addEventListener('click',()=>{ hide('endOverlay'); startRun(); });
 $('endMenuBtn').addEventListener('click',goTitle);
 $('optBtn').addEventListener('click',()=>{ syncSettings(); show('setOverlay'); });
@@ -2756,8 +2817,8 @@ document.querySelectorAll('#langBtns button').forEach(b=>b.addEventListener('cli
 document.querySelectorAll('[data-avatar]').forEach(a=>{ a.innerHTML=JOKER_ART.comodin; });
 $('playBtn').addEventListener('click',playHand);
 $('discardBtn').addEventListener('click',discard);
-$('sortRank').addEventListener('click',()=>{ if(S.busy) return; S._sortMode='rank'; Sound.sort(); sortHand('rank'); });
-$('sortSuit').addEventListener('click',()=>{ if(S.busy) return; S._sortMode='suit'; Sound.sort(); sortHand('suit'); });
+$('sortRank').addEventListener('click',()=>{ if(S.busy) return; S._sortMode='rank'; Sound.sort(); sortHand('rank'); saveRun(); });
+$('sortSuit').addEventListener('click',()=>{ if(S.busy) return; S._sortMode='suit'; Sound.sort(); sortHand('suit'); saveRun(); });
 $('toShopBtn').addEventListener('click',openShop);
 $('nextRoundBtn').addEventListener('click',()=>{
   hide('shopOverlay');
@@ -2784,7 +2845,7 @@ $('infoBtn').addEventListener('click',()=>{ renderHandLevels(); show('handsOverl
 function winGame(){
   // la victoria pone la pegatina a los Jokers con los que terminas
   if(runActive){ PROFILE.wins++; S.jokers.forEach(j=>PROFILE.stickers[j.id]=1); saveProfile(); goal('g_gana'); }
-  runActive=false;
+  runActive=false; clearRun();
   $('endTitle').textContent=T('¡VICTORIA!');
   $('endTitle').style.color='var(--win)';
   $('endSub').textContent=T('Superaste el Ante 8. ¡Eres leyenda del póker! Dinero final: ${n}.',{n:S.money});
@@ -2852,8 +2913,7 @@ document.addEventListener('keydown',e=>{
 })();
 
 /* init */
-newGame();
-S._sortMode='rank';
+if(!loadRun()){ newGame(); S._sortMode='rank'; }
 buildTitle();
 scanStatic(); applyLang();
 ambient('menu');

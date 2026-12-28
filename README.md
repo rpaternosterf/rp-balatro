@@ -36,7 +36,8 @@ No necesitas instalar nada. Es un único archivo:
   conseguirlo (o, en los jefes, al enfrentarte a él) en una partida.
 - **Retos**: 12 objetivos, como puntuar 100.000 con una mano o superar un jefe sin descartar.
 - **Pegatinas**: al ganar una partida, los Jokers que tengas en ese momento reciben la suya.
-- Perfil y opciones se guardan en el navegador. La partida en curso **no** se guarda al cerrar la página.
+- Perfil, opciones y **partida en curso** se guardan solos en el navegador. Al volver a abrir el juego,
+  pulsa **Continuar**. Si cierras a mitad de una mano, esa mano ya cuenta como jugada.
 - En la tienda puedes **vender** Jokers y consumibles con la etiqueta roja de su esquina.
 
 ## 🛠️ Detalles técnicos
