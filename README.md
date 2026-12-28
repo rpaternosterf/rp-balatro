@@ -18,7 +18,7 @@ No necesitas instalar nada. Es un único archivo:
 - Cada ronda tienes una **mano de 8 cartas**, **4 manos** para jugar y **3 descartes**.
 - Selecciona hasta **5 cartas** y pulsa **Jugar mano** para formar una jugada de póker.
 - La puntuación es **Fichas × Multiplicador**. Cada tipo de mano tiene su base, y sube de nivel
-  con los **Orbes** (planetas).
+  con los **Planetas**.
 - Supera el **objetivo** de la ciega antes de quedarte sin manos.
 - Entre ciegas visitas la **tienda**: compra **Jokers** (modifican el puntaje), consumibles y sobres.
   El dinero que no gastas genera **interés**.
@@ -32,7 +32,7 @@ No necesitas instalar nada. Es un único archivo:
 ### Perfil y colección
 - **Perfil** (abajo a la derecha en la portada): nombre, progreso, colección, retos, Jokers con
   pegatina y victorias. El progreso es la media de colección, retos y pegatinas.
-- **Colección**: Jokers, orbes, tarots, espectrales, vales y jefes. Cada uno se descubre al
+- **Colección**: Jokers, planetas, tarots, espectrales, vales y jefes. Cada uno se descubre al
   conseguirlo (o, en los jefes, al enfrentarte a él) en una partida.
 - **Retos**: 12 objetivos, como puntuar 100.000 con una mano o superar un jefe sin descartar.
 - **Pegatinas**: al ganar una partida, los Jokers que tengas en ese momento reciben la suya.
