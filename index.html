@@ -121,16 +121,22 @@
   .jokerslots { display:flex; flex-wrap:nowrap; gap:6px; }
 
   .joker {
-    width:72px; height:96px; border-radius:10px; padding:5px; cursor:pointer; flex:0 0 auto;
-    background:linear-gradient(165deg,#28384a,#141f2b); border:3px solid var(--purple);
-    display:flex; flex-direction:column; justify-content:space-between; position:relative;
+    width:74px; height:100px; border-radius:10px; padding:0; cursor:pointer; flex:0 0 auto;
+    background:linear-gradient(180deg,#f6eed6,#e7dab8); border:3px solid var(--purple);
+    display:flex; flex-direction:column; position:relative;
     box-shadow:0 4px 0 rgba(0,0,0,.45), 0 7px 10px rgba(0,0,0,.35); transition:transform .1s;
     animation:jokeridle 3s ease-in-out infinite; animation-delay:var(--jdelay,0s);
   }
   @keyframes jokeridle { 0%,100%{ transform:translateY(0) rotate(-0.6deg); } 50%{ transform:translateY(-4px) rotate(0.8deg); } }
   .joker:hover { transform:translateY(-6px) rotate(-1deg) !important; animation:none; z-index:20; }
-  .joker .jname { font-size:9px; font-weight:600; line-height:1.05; text-align:center; }
-  .joker .jart { font-size:30px; text-align:center; filter:drop-shadow(0 2px 1px rgba(0,0,0,.5)); }
+  .joker .jframe {
+    flex:1; margin:4px 4px 0; border-radius:6px; overflow:hidden; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 50% 38%, #37607e, #16293c);
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,.22), inset 0 2px 6px rgba(0,0,0,.3);
+  }
+  .joker .jart { font-size:34px; text-align:center; filter:drop-shadow(0 2px 1px rgba(0,0,0,.55)); }
+  .joker .jname { font-size:8.5px; font-weight:700; color:#3c2f13; line-height:1; text-align:center;
+    padding:3px 2px 4px; min-height:18px; display:flex; align-items:center; justify-content:center; }
   .joker .jsell {
     position:absolute; top:-8px; right:-8px; background:var(--red); color:#fff;
     border-radius:50%; width:19px; height:19px; font-size:11px; display:none;
@@ -1102,7 +1108,7 @@ function renderJokers(){
     el.className='joker'+(j.edition?' ed-'+j.edition:'');
     el.style.setProperty('--jdelay', (i*0.2).toFixed(2)+'s');
     const edtag = j.edition ? `<div class="edtag">${EDITIONS[j.edition].sym}</div>` : '';
-    el.innerHTML = `${edtag}<div class="jname">${j.name}</div><div class="jart">${j.art}</div><div class="jsell" title="Vender">$</div>`;
+    el.innerHTML = `${edtag}<div class="jframe"><div class="jart">${j.art}</div></div><div class="jname">${j.name}</div><div class="jsell" title="Vender">$</div>`;
     const edDesc = j.edition ? ' · '+EDITIONS[j.edition].name+' ('+EDITIONS[j.edition].desc+')' : '';
     el.addEventListener('mousemove', e=>showTip(e, j.name, tipDesc(j)+edDesc, `Vender por $${sellPrice(j)}`));
     el.addEventListener('mouseleave', hideTip);
@@ -1120,7 +1126,7 @@ function renderConsumables(){
   S.consumables.forEach((c,i)=>{
     const el = document.createElement('div');
     el.className='joker'; el.style.borderColor = c.kind==='planeta' ? 'var(--blue)' : c.kind==='espectral' ? 'var(--purple)' : 'var(--gold)';
-    el.innerHTML = `<div class="jname">${c.name}</div><div class="jart">${c.art}</div><div class="jsell" title="Vender">$</div>`;
+    el.innerHTML = `<div class="jframe"><div class="jart">${c.art}</div></div><div class="jname">${c.name}</div><div class="jsell" title="Vender">$</div>`;
     el.addEventListener('mousemove', e=>showTip(e, c.name, c.desc, 'Click para usar · botón $ vende'));
     el.addEventListener('mouseleave', hideTip);
     el.addEventListener('click', ()=>useConsumable(i));
