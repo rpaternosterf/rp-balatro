@@ -41,23 +41,25 @@
     border-radius:16px; padding:10px; box-shadow:inset 0 0 0 2px #1d4a56, 0 8px 20px rgba(0,0,0,.45);
     overflow-y:auto;
   }
-  /* Blind token */
+  /* Blind token (ficha de ciega, protagonista como en Balatro) */
   #blindToken {
-    display:flex; align-items:center; gap:10px; border-radius:12px; padding:9px 11px;
+    display:flex; align-items:center; gap:11px; border-radius:14px; padding:11px 12px;
     background:#0a2129; border:3px solid var(--line); box-shadow:inset 0 0 0 2px #17424d;
   }
   #blindToken .bt-coin {
-    width:42px; height:42px; border-radius:50%; flex:0 0 42px; display:flex; align-items:center; justify-content:center;
-    font-size:20px; color:#06141a; font-weight:700;
-    background:radial-gradient(circle at 35% 30%, #7fd0ff, var(--blue)); box-shadow:inset 0 -3px 0 rgba(0,0,0,.25), 0 2px 0 rgba(0,0,0,.4);
+    width:56px; height:56px; border-radius:50%; flex:0 0 56px; display:flex; align-items:center; justify-content:center;
+    font-size:24px; color:#06141a; font-weight:700;
+    background:radial-gradient(circle at 35% 28%, #8fd6ff, var(--blue));
+    box-shadow:inset 0 -4px 0 rgba(0,0,0,.28), inset 0 0 0 4px rgba(255,255,255,.18), 0 3px 0 rgba(0,0,0,.45);
   }
-  #blindToken.tok-big .bt-coin { background:radial-gradient(circle at 35% 30%, #ffc98a, var(--orange)); }
-  #blindToken.tok-boss .bt-coin { background:radial-gradient(circle at 35% 30%, #ff9a9a, #d83030); }
+  #blindToken.tok-big .bt-coin { background:radial-gradient(circle at 35% 28%, #ffcf96, var(--orange)); }
+  #blindToken.tok-boss .bt-coin { background:radial-gradient(circle at 35% 28%, #ff9a9a, #d83030); animation:bosspulse 1.6s ease-in-out infinite; }
+  @keyframes bosspulse { 0%,100%{ box-shadow:inset 0 -4px 0 rgba(0,0,0,.28), inset 0 0 0 4px rgba(255,255,255,.18), 0 0 0 0 rgba(216,48,48,.5); } 50%{ box-shadow:inset 0 -4px 0 rgba(0,0,0,.28), inset 0 0 0 4px rgba(255,255,255,.18), 0 0 14px 4px rgba(216,48,48,.6); } }
   #blindToken.tok-boss { border-color:#5a1414; box-shadow:inset 0 0 0 2px #7a2222, 0 0 14px rgba(216,48,48,.4); }
   .bt-info { flex:1; min-width:0; }
-  #blindname { font-size:14px; font-weight:700; line-height:1.1; }
-  .bt-sub { font-size:10px; color:var(--muted); margin-top:2px; }
-  .bt-sub b { color:var(--gold); font-size:15px; }
+  #blindname { font-size:15px; font-weight:700; line-height:1.1; }
+  .bt-sub { font-size:11px; color:var(--muted); margin-top:3px; }
+  .bt-sub b { color:#ff7a4d; font-size:19px; text-shadow:0 2px 0 #04141a; }
 
   /* Score block (icónico) */
   #scorebox {
@@ -98,7 +100,14 @@
   #muteBtn:hover, #infoBtn:hover { border-color:var(--edge); }
 
   /* Center table */
-  #center { flex:1; display:flex; flex-direction:column; min-width:0; }
+  #center { flex:1; display:flex; flex-direction:column; min-width:0; position:relative; }
+  /* Mazo (abajo a la derecha, estilo Balatro) */
+  #deckpile { position:absolute; right:10px; bottom:84px; display:flex; flex-direction:column; align-items:center; gap:4px; z-index:3; }
+  .deckstack { width:70px; height:98px; filter:drop-shadow(0 6px 6px rgba(0,0,0,.45)); animation:jokeridle 3.4s ease-in-out infinite; }
+  .deckstack svg { display:block; width:100%; height:100%; }
+  .deckcount { font-size:14px; font-weight:700; color:var(--ink); background:#0a2129; border:3px solid var(--line);
+    box-shadow:inset 0 0 0 2px #15424d; border-radius:9px; padding:2px 9px; text-shadow:0 1px 0 #04141a; }
+  .deckcount b { color:var(--gold); }
   /* Joker bar (arriba) */
   #jokerbar { display:flex; gap:12px; justify-content:center; align-items:flex-start; padding:4px 6px 2px; flex-wrap:wrap; }
   .jb-group {
@@ -152,10 +161,11 @@
     font-family:'Trebuchet MS',system-ui,sans-serif;
   }
   .card { animation:cardidle 2.6s ease-in-out infinite; animation-delay:var(--delay,0s); }
-  @keyframes cardidle { 0%,100%{ transform:rotate(var(--rot,0deg)) translateY(0); } 50%{ transform:rotate(calc(var(--rot,0deg) + 0.6deg)) translateY(-4px); } }
-  .card:hover { transform:rotate(var(--rot,0deg)) translateY(-12px) !important; animation:none; z-index:10; }
-  .card.sel { transform:rotate(var(--rot,0deg)) translateY(-24px); animation:none; border-color:var(--gold); box-shadow:0 4px 0 #b89a3a, 0 14px 20px rgba(0,0,0,.5); }
-  .card.sel:hover { transform:rotate(var(--rot,0deg)) translateY(-30px) !important; }
+  #handcards .card + .card { margin-left:-8px; }
+  @keyframes cardidle { 0%,100%{ transform:rotate(var(--rot,0deg)) translateY(var(--dy,0px)); } 50%{ transform:rotate(calc(var(--rot,0deg) + 0.6deg)) translateY(calc(var(--dy,0px) - 4px)); } }
+  .card:hover { transform:rotate(var(--rot,0deg)) translateY(calc(var(--dy,0px) - 14px)) !important; animation:none; z-index:10; }
+  .card.sel { transform:rotate(var(--rot,0deg)) translateY(calc(var(--dy,0px) - 26px)); animation:none; z-index:8; border-color:var(--gold); box-shadow:0 4px 0 #b89a3a, 0 14px 20px rgba(0,0,0,.5); }
+  .card.sel:hover { transform:rotate(var(--rot,0deg)) translateY(calc(var(--dy,0px) - 32px)) !important; }
   .card .corner { position:absolute; display:flex; flex-direction:column; align-items:center; line-height:.82; font-weight:800; }
   .card .corner.tl { top:5px; left:6px; }
   .card .corner.br { bottom:5px; right:6px; transform:rotate(180deg); }
@@ -216,14 +226,11 @@
   }
   button.mini:hover { border-color:var(--edge); }
 
-  /* Right: hand levels */
-  #right {
-    width:206px; flex:0 0 206px; overflow-y:auto; padding:10px;
-    background:linear-gradient(180deg,#123039,#0b2029); border:3px solid var(--line);
-    border-radius:16px; box-shadow:inset 0 0 0 2px #1d4a56;
-  }
-  #right .sectitle { font-size:12px; color:#a9c7c2; letter-spacing:.5px; text-transform:uppercase; margin-bottom:8px; text-align:center; }
-  .handlevel { display:flex; justify-content:space-between; align-items:center; padding:5px 7px; border-radius:8px; font-size:12px; }
+  /* Poker-hands list (dentro de ventana) */
+  #handLevels { text-align:left; }
+  .handlevel { display:flex; justify-content:space-between; align-items:center; padding:7px 10px; border-radius:8px; font-size:13px; }
+  .handlevel + .handlevel { margin-top:2px; }
+  .handlevel:nth-child(odd){ background:rgba(255,255,255,.03); }
   .handlevel.active { background:#15424d; box-shadow:inset 0 0 0 2px var(--gold); }
   .handlevel .hl-name { font-weight:600; }
   .handlevel .hl-lv { color:var(--gold); font-size:11px; }
@@ -329,7 +336,7 @@
   }
   .toast.show { opacity:1; }
   .credit { text-align:center; color:var(--muted); font-size:11px; padding:4px; }
-  @media (max-width:860px){ #right{ display:none; } #left{ width:210px; flex-basis:210px; } }
+  @media (max-width:860px){ #left{ width:210px; flex-basis:210px; } #deckpile{ display:none; } }
 </style>
 </head>
 <body>
@@ -395,12 +402,11 @@
         </div>
         <button class="act discard" id="discardBtn">Descartar</button>
       </div>
+      <div id="deckpile" title="Mazo restante">
+        <div class="deckstack" id="deckStack"></div>
+        <div class="deckcount"><b id="deckRemain">52</b>/<span id="deckTotal">52</span></div>
+      </div>
     </section>
-
-    <aside id="right">
-      <div class="sectitle">Manos de póker</div>
-      <div id="handLevels"></div>
-    </aside>
   </div>
 </div>
 
@@ -444,6 +450,16 @@
       <div class="shelf-row" id="shopPacks"></div>
       <div class="shelf-row" id="shopVouchers"></div>
     </div>
+  </div>
+</div>
+
+<!-- Poker hands overlay (Run Info) -->
+<div class="overlay" id="handsOverlay">
+  <div class="panel center" style="width:min(420px,92vw);">
+    <h2 style="font-size:22px;">Manos de póker</h2>
+    <div class="sub">Sube de nivel con los planetas 🪐</div>
+    <div id="handLevels"></div>
+    <button class="mini" id="handsCloseBtn" style="margin-top:14px; padding:10px 20px;">Cerrar</button>
   </div>
 </div>
 
@@ -920,6 +936,12 @@ function render(){
   $('roundscore').textContent = Math.floor(S.roundScore).toLocaleString();
   $('jokerCount').textContent = S.jokers.length;
   $('consCount').textContent = S.consumables.length;
+  // mazo
+  const ds=$('deckStack'); if(ds && !ds.firstChild) ds.innerHTML = deckStackSvg();
+  const remain = (S.drawPile!=null) ? S.drawPile.length : (S.deck?S.deck.length:0);
+  const total = S.deck ? S.deck.length : 0;
+  if($('deckRemain')) $('deckRemain').textContent = remain;
+  if($('deckTotal')) $('deckTotal').textContent = total;
   renderHand();
   renderJokers();
   renderConsumables();
@@ -930,6 +952,23 @@ function render(){
 /* figuras (J,Q,K) con ilustración propia */
 /* pinta dibujada en SVG (hereda color via currentColor) */
 function suitSvg(suit){ return `<svg class="sv" viewBox="0 0 100 100"><path d="${SUIT_PATH[suit.id]}"/></svg>`; }
+/* reverso de carta (mazo apilado) dibujado en SVG */
+function deckStackSvg(){
+  const card = (x,y,top)=>{
+    let s = `<rect x="${x}" y="${y}" width="68" height="94" rx="9" fill="${top?'#b7222e':'#8a1a22'}" stroke="${top?'#f3ead3':'#6f141b'}" stroke-width="${top?3:2}"/>`;
+    if(top){
+      s += `<rect x="${x+6}" y="${y+6}" width="56" height="82" rx="6" fill="none" stroke="#f3ead3" stroke-width="1.5" opacity=".8"/>`;
+      const cx=x+34, cy=y+47;
+      s += `<circle cx="${cx}" cy="${cy}" r="15" fill="none" stroke="#f3ead3" stroke-width="2" opacity=".85"/>`;
+      s += `<path d="M${cx} ${cy-11} L${cx+11} ${cy} L${cx} ${cy+11} L${cx-11} ${cy} Z" fill="#f3ead3"/>`;
+      s += `<path d="M${cx} ${cy-6} L${cx+6} ${cy} L${cx} ${cy+6} L${cx-6} ${cy} Z" fill="#b7222e"/>`;
+      for(const [dx,dy] of [[0,-30],[0,30],[-24,0],[24,0]]) s += `<circle cx="${cx+dx}" cy="${cy+dy}" r="2.4" fill="#f3ead3" opacity=".8"/>`;
+    }
+    return s;
+  };
+  return `<svg viewBox="0 0 86 112" preserveAspectRatio="xMidYMid meet">`
+    + card(12,12,false) + card(8,8,false) + card(4,4,true) + `</svg>`;
+}
 /* figura dibujada (J/Q/K) en SVG; robe = color del palo */
 function courtSvg(rankId, suit){
   const red = suit.cls==='red';
@@ -1042,11 +1081,15 @@ function cardDesc(card){
 function renderHand(){
   const h = $('handcards'); h.innerHTML='';
   const n = S.hand.length;
+  const mid = (n-1)/2;
   S.hand.forEach((c,i)=>{
     const el = cardEl(c,'hand');
-    // abanico sutil: rotación según posición en la mano
-    const rot = n>1 ? (i-(n-1)/2) * 1.6 : 0;
+    // abanico: rotación + arco vertical (bordes más abajo), como en Balatro
+    const off = n>1 ? (i-mid) : 0;
+    const rot = off * 2.2;
+    const dy  = Math.pow(Math.abs(off),1.35) * 2.6; // px hacia abajo en los extremos
     el.style.setProperty('--rot', rot.toFixed(2)+'deg');
+    el.style.setProperty('--dy', dy.toFixed(1)+'px');
     el.style.setProperty('--delay', (i*0.14).toFixed(2)+'s'); // balanceo desfasado (ola)
     h.appendChild(el);
   });
@@ -1744,9 +1787,9 @@ $('nextRoundBtn').addEventListener('click',()=>{
 $('muteBtn').addEventListener('click',()=>{
   const m=Sound.toggle(); $('muteBtn').textContent = m?'🔇':'🔊';
 });
-$('infoBtn').addEventListener('click',()=>{
-  const r=$('right'); r.style.display = (r.style.display==='none') ? '' : (getComputedStyle(r).display==='none' ? 'block' : 'none');
-});
+$('infoBtn').addEventListener('click',()=>{ renderHandLevels(); show('handsOverlay'); });
+$('handsCloseBtn').addEventListener('click',()=>hide('handsOverlay'));
+$('handsOverlay').addEventListener('click',e=>{ if(e.target.id==='handsOverlay') hide('handsOverlay'); });
 function winGame(){
   $('endTitle').textContent='¡VICTORIA!';
   $('endTitle').style.color='var(--win)';
