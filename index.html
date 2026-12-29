@@ -156,10 +156,11 @@
     border-radius:12px; padding:10px 12px; font-size:12.5px; pointer-events:none; display:none;
     box-shadow:inset 0 0 0 2px #15424d, 0 10px 26px rgba(0,0,0,.6);
   }
-  #tooltip { background:linear-gradient(180deg,#5b666d,#4a545a); border-color:#2b3338; box-shadow:inset 0 0 0 2px #7d8990, 0 10px 24px rgba(0,0,0,.45); }
-  #tooltip .tt-name { font-weight:700; color:#ffdf80; margin-bottom:4px; font-size:14px; }
-  #tooltip .tt-desc { color:#fff; line-height:1.35; }
-  #tooltip .tt-cost { color:#b4f5c4; margin-top:6px; font-size:11px; }
+  #tooltip .tt-name { font-weight:700; color:var(--gold); margin-bottom:4px; font-size:14px; }
+  #tooltip .tt-desc { color:var(--ink); line-height:1.35; }
+  #tooltip .tt-cost { color:var(--green); margin-top:6px; font-size:11px; }
+  #tooltip.undisc { background:linear-gradient(180deg,#5b666d,#4a545a); border-color:#2b3338; box-shadow:inset 0 0 0 2px #7d8990, 0 10px 24px rgba(0,0,0,.45); }
+  #tooltip.undisc .tt-name { color:#ffdf80; } #tooltip.undisc .tt-desc { color:#fff; } #tooltip.undisc .tt-cost { color:#b4f5c4; }
 
   #played { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; padding:10px; min-height:120px; }
   #handrow { padding:6px 14px 2px; }
@@ -238,6 +239,9 @@
   .handlevel.active { background:#15424d; box-shadow:inset 0 0 0 2px var(--gold); }
   .handlevel .hl-name { font-weight:600; }
   .handlevel .hl-lv { color:var(--gold); font-size:11px; }
+  .handlevel:hover { background:#1b4b58; }
+  #tooltip.hand { width:296px; max-width:none; padding:12px 14px; text-align:center; } #tooltip.hand .tt-name { font-size:18px; } #tooltip.hand .tt-desc { font-size:14px; }
+  #tooltip .hx { display:flex; justify-content:center; gap:5px; margin:16px 0 10px; } #tooltip .hx > div { position:relative; width:48px; height:70px; } #tooltip .hx > div.on { top:-9px; } #tooltip .hx .card { position:absolute; left:0; top:0; margin:0; transform:scale(.545) !important; transform-origin:0 0; animation:none; } #tooltip .hx > div:not(.on) .card { filter:brightness(.55) saturate(.7); } #tooltip .hx > div.on::after { content:''; position:absolute; inset:-3px; border:2px solid var(--gold); border-radius:7px; }
   .handlevel .hl-val { color:var(--muted); font-size:10px; }
 
   /* Overlays */
@@ -4341,7 +4345,7 @@ function scoreForHandType(name){
 
 /* Tooltip */
 function showTip(e, name, desc, cost){
-  const t=$('tooltip');
+  const t=$('tooltip'); t._hand=null; t.className=[T('Sin descubrir'),T('Bloqueado')].includes(name)?'undisc':'';
   t.innerHTML = `<div class="tt-name">${name}</div><div class="tt-desc">${desc}</div>${cost?`<div class="tt-cost">${cost}</div>`:''}`;
   t.style.display='block';
   let x=e.clientX+14, y=e.clientY+14;
@@ -4349,7 +4353,36 @@ function showTip(e, name, desc, cost){
   if(y+120>window.innerHeight) y=window.innerHeight-130;
   t.style.left=x+'px'; t.style.top=y+'px';
 }
-function hideTip(){ $('tooltip').style.display='none'; }
+function hideTip(){ const t=$('tooltip'); t.style.display='none'; t._hand=null; }
+/* ejemplo de cada mano de póker: cinco cartas con las que puntúan levantadas (van primero) */
+const HAND_EX={
+  'Repóker de Color':['10H 10H 10H 10H 10H',5,'Cinco cartas del mismo valor y del mismo palo.','Five cards of the same rank and suit.'],
+  'Full de Color':['11D 11D 11D 9D 9D',5,'Un trío y una pareja, todo del mismo palo.','Three of a kind and a pair, all in one suit.'],
+  'Escalera Real':['14H 13H 12H 11H 10H',5,'As, K, Q, J y 10 del mismo palo.','Ace, K, Q, J and 10 of the same suit.'],
+  'Escalera de Color':['12S 11S 10S 9S 8S',5,'Cinco valores seguidos, todos del mismo palo.','Five ranks in a row, all in one suit.'],
+  'Repóker':['14S 14H 14C 14D 14H',5,'Cinco cartas del mismo valor.','Five cards of the same rank.'],
+  'Póker':['8S 8H 8C 8D 12H',4,'Cuatro cartas del mismo valor. La quinta puede ser cualquiera.','Four cards of the same rank. The fifth can be anything.'],
+  'Full':['13H 13C 13S 7D 7S',5,'Un trío y una pareja a la vez.','Three of a kind plus a pair.'],
+  'Color':['14C 11C 9C 6C 3C',5,'Cinco cartas del mismo palo, con cualquier valor.','Five cards of the same suit, whatever their rank.'],
+  'Escalera':['11D 10S 9H 8C 7D',5,'Cinco valores seguidos, de cualquier palo. El as vale por arriba y por abajo.','Five ranks in a row, in any suit. An ace can be high or low.'],
+  'Trío':['12D 12S 12C 8H 4S',3,'Tres cartas del mismo valor. Puedes añadir otras dos, pero no puntúan.','Three cards of the same rank. You can add two more, but they don\'t score.'],
+  'Doble Pareja':['11H 11S 5C 5D 14S',4,'Dos parejas distintas. Puedes añadir otra carta, pero no puntúa.','Two different pairs. You can add one more card, but it doesn\'t score.'],
+  'Pareja':['13D 13S 10C 6H 2S',2,'Dos cartas del mismo valor. Puedes añadir otras tres, pero no puntúan.','Two cards of the same rank. You can add three more, but they don\'t score.'],
+  'Carta Alta':['14S 12H 9D 6C 3H',1,'Si no formas nada más, solo puntúa tu carta más alta.','If you make nothing else, only your highest card scores.'],
+};
+function showHandTip(row){
+  const t=$('tooltip'), name=row.dataset.name, [cards,on,es,en]=HAND_EX[name];
+  if(t._hand!==name){
+    t._hand=name; t.className='hand'; t.innerHTML=`<div class="tt-name">${T(name)}</div><div class="hx"></div><div class="tt-desc">${PREFS.lang==='en'?en:es}</div>`; t.style.display='block';
+    const box=t.querySelector('.hx'); cards.split(' ').forEach((k,i)=>{ const d=document.createElement('div'), up=i<on; if(up) d.className='on'; d.append(cardEl(makeCard(RANKS.find(r=>r.id===parseInt(k)),SUITS.find(s=>s.id===k.slice(-1))),'ejemplo')); box.append(d);
+      d.animate([{opacity:0,translate:'0 '+(up?16:5)+'px'},{opacity:1,translate:'0 0'}],{duration:ms(170),delay:ms(i*28),easing:'ease-out',fill:'backwards'}); });
+  }
+  // al lado de la lista, a la altura de la mano; con el tutorial a la derecha, a la izquierda
+  const p=$('handLevels').closest('.panel').getBoundingClientRect(), r=row.getBoundingClientRect(), w=t.offsetWidth, h=t.offsetHeight, right=p.right+8, lft=p.left-w-8, fits=right+w<=innerWidth-4;
+  t.style.left=Math.max(4,tutOn||!fits?lft:right)+'px'; t.style.top=Math.max(6,Math.min(innerHeight-h-6,r.top+r.height/2-h/2))+'px';
+}
+$('handLevels').addEventListener('mousemove',e=>{ const row=e.target.closest('.handlevel'); if(row) showHandTip(row); }); $('handLevels').addEventListener('mouseleave',hideTip);
+
 
 /* ---------------- Selección ---------------- */
 function toggleSelect(uid){
@@ -5903,7 +5936,7 @@ const TUT=(()=>{
     { t:['Juega la mano','Play the hand'], x:['Fíjate en los dos recuadros mientras cuenta.','Watch the two boxes while it counts.'], a:['Pulsa Jugar mano','Press Play hand'], el:'#playBtn', go:()=>S.hands<S.handsBase },
     { t:['¡60 puntos!','60 points!'], x:['10 de la Pareja + 10 + 10 de los reyes = <b class="tc">30</b> fichas.<br><b class="tc">30</b> × <b class="tm">2</b> = <b>60 puntos</b>.<br><br>La barra enseña cuánto te falta. Las cartas jugadas se van y robas otras nuevas.','10 from the Pair + 10 + 10 from the kings = <b class="tc">30</b> chips.<br><b class="tc">30</b> × <b class="tm">2</b> = <b>60 points</b>.<br><br>The bar shows how far you have to go. Played cards leave and you draw new ones.'], el:'#roundscore, #goalbar', when:()=>table()&&S.roundScore>0, wait:500 },
     { t:['¿Qué manos hay?','What hands are there?'], x:['No hace falta saberse el póker: este botón las enseña todas.','You don\'t need to know poker: this button shows them all.'], a:['Pulsa Manos de póker','Press Poker hands'], el:'#infoBtn', go:()=>open('handsOverlay') },
-    { t:['De mejor a peor','Best to worst'], x:['Las de arriba valen más y cuestan más de conseguir.<br><br><b>Color</b>: 5 cartas del mismo palo.<br><b>Escalera</b>: 5 valores seguidos.<br><b>Trío</b> y <b>Póker</b>: 3 o 4 iguales.<br><b>Full</b>: trío y pareja.','The ones at the top are worth more and are harder to get.<br><br><b>Flush</b>: 5 cards of one suit.<br><b>Straight</b>: 5 ranks in a row.<br><b>Three</b> and <b>Four of a Kind</b>: 3 or 4 the same.<br><b>Full House</b>: three plus a pair.'], el:'#handLevels', wait:350 },
+    { t:['De mejor a peor','Best to worst'], x:['Las de arriba valen más y cuestan más de conseguir. <b>Pasa el ratón</b> por una mano para ver un ejemplo.<br><br><b>Color</b>: 5 cartas del mismo palo.<br><b>Escalera</b>: 5 valores seguidos.<br><b>Trío</b> y <b>Póker</b>: 3 o 4 iguales.<br><b>Full</b>: trío y pareja.','The ones at the top are worth more and are harder to get. <b>Hover</b> over a hand to see an example.<br><br><b>Flush</b>: 5 cards of one suit.<br><b>Straight</b>: 5 ranks in a row.<br><b>Three</b> and <b>Four of a Kind</b>: 3 or 4 the same.<br><b>Full House</b>: three plus a pair.'], el:'#handLevels', wait:350 },
     { t:['Volvemos a la mesa','Back to the table'], x:['Puedes abrir esta lista siempre que quieras, también en la tienda.','You can open this list whenever you like, even in the shop.'], a:['Pulsa Cerrar','Press Close'], el:'#handsCloseBtn', go:()=>!open('handsOverlay') },
     { t:['Ordena tus cartas','Sort your cards'], x:['Puedes ordenar por <b>valor</b> o por <b>palo</b>. Por palo se ve mejor si tienes un Color cerca.','You can sort by <b>rank</b> or by <b>suit</b>. By suit it\'s easier to spot a Flush.'], a:['Pulsa Palo','Press Suit'], el:'#sortSuit', go:()=>S._sortMode==='suit' },
     { t:['Casi un Color','Almost a Flush'], x:['Tienes <b>4 corazones</b>. Con uno más harías Color, que vale mucho más que una Pareja.','You have <b>4 hearts</b>. One more would make a Flush, worth much more than a Pair.'], el:()=>els(inHandNow(HEARTS)), wait:450 },
