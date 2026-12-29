@@ -534,6 +534,7 @@
   #svGrid p { margin:0; font-size:14px; line-height:1.35; color:#bfe3da; } #svGrid p:empty { display:none; } #svGrid p.bad { color:#ff9a8a; } #svAsk { font-size:14px; } #svAsk small { display:block; color:#a9c7c2; font-size:12px; } #svAsk b { display:block; margin-bottom:8px; font-size:15px; line-height:1.3; overflow-wrap:anywhere; } #svAsk > div { display:flex; gap:10px; } #svAsk .mini { flex:1; } #svYes { background:linear-gradient(180deg,#66d98a,#26974f) !important; }
   @media (max-width:900px){ #saveBtn { left:14px; } #saveBtn span { display:none; } #saveBtn { padding:9px 11px 11px; } } @media (max-width:640px){ #svGrid { grid-template-columns:1fr; } } @media (max-height:720px){ #saveOverlay .panel { padding:14px 20px; } #saveOverlay .sub, #saveOverlay .pfnote { margin-bottom:9px; } #svGrid { margin-bottom:9px; } #svGrid section { gap:7px; padding:11px 14px 12px; } #svGrid textarea { height:76px; } }
 
+  .sitem.undisc .sname { opacity:.72; font-style:italic; }
   /* ===== Perfil y colección ===== */
   input[type=text] { -webkit-user-select:text; user-select:text; }
   .pfhead { display:flex; align-items:center; gap:16px; margin-bottom:16px; text-align:left; } .pfhead .avatar { flex-basis:84px; width:84px; height:84px; } .pfhead label { flex:1; font-size:13px; color:#a9c7c2; }
@@ -4814,7 +4815,7 @@ function shopItemCard({art, name, tag, price, cls, edition, affordable, hint, on
   return el;
 }
 function renderShop(){
-  clampMoney();
+  clampMoney(); noteSeen();
   const box=$('shopitems'); box.innerHTML='';
   S.shop.items.forEach((it,i)=>{
     if(!it) return;
@@ -4824,11 +4825,11 @@ function renderShop(){
     if(it.edition) tag = EDITIONS[it.edition].name;
     const edDesc = edText(it.edition);
     box.appendChild(shopItemCard({
-      art:artFor(d), name:d.name, tag, price:cost(it.price),
-      cls:(it.type==='joker'?'jk'+(d.rarity==='legendario'?' rar-leg':''):'k-'+(d.kind||'')),
+      art:artFor(d), name:shownName(d), tag, price:cost(it.price),
+      cls:(it.type==='joker'?'jk'+(d.rarity==='legendario'?' rar-leg':''):'k-'+(d.kind||''))+(isNew(d)?' undisc':''),
       edition:it.edition, mods:it.mods,
       affordable:S.money>=cost(it.price),
-      tip:{name:d.name, desc:tipDesc(d)+edDesc+modText(it.mods)},
+      tip:{name:shownName(d), desc:tipDesc(d)+edDesc+modText(it.mods)},
       onBuy:()=>buyShopItem(i),
     }));
   });
@@ -4849,9 +4850,9 @@ function renderShop(){
     S.shop.vouchers.forEach((v,i)=>{
       if(!v) return;
       vbox.appendChild(shopItemCard({
-        art:artFor(v), name:v.name, tag:'Vale', price:cost(v.price), cls:'voucher',
+        art:artFor(v), name:shownName(v), tag:'Vale', price:cost(v.price), cls:'voucher'+(isNew(v)?' undisc':''),
         affordable:S.money>=cost(v.price),
-        tip:{name:v.name, desc:v.desc, cost:'Mejora permanente'},
+        tip:{name:shownName(v), desc:v.desc, cost:'Mejora permanente'},
         onBuy:()=>buyVoucher(i),
       }));
     });
@@ -4926,9 +4927,9 @@ function openPack(p,saved){
   opts.forEach(o=>{
     const d=o.data;
     const el=o.type==='card' ? cardItem(d,{affordable:true,hint:'Elegir',onBuy:()=>choose()}) : shopItemCard({
-      art:artFor(d), name:d.name, mods:o.mods, tag:o.edition?EDITIONS[o.edition].name:o.type==='joker'?(d.rarity||''):(d.kind||''), edition:o.edition,
-      cls:o.type==='joker'?'jk':'k-'+d.kind, affordable:true, hint:'Elegir',
-      tip:{name:d.name, desc:tipDesc(d)+edText(o.edition)+modText(o.mods)},
+      art:artFor(d), name:shownName(d), mods:o.mods, tag:o.edition?EDITIONS[o.edition].name:o.type==='joker'?(d.rarity||''):(d.kind||''), edition:o.edition,
+      cls:(o.type==='joker'?'jk':'k-'+d.kind)+(isNew(d)?' undisc':''), affordable:true, hint:'Elegir',
+      tip:{name:shownName(d), desc:tipDesc(d)+edText(o.edition)+modText(o.mods)},
       onBuy:()=>choose(),
     });
     function choose(){
@@ -5294,6 +5295,8 @@ const COLLECTION = () => [
   {key:'Espectrales', items:SPECTRAL_POOL}, {key:'Vales', items:VOUCHER_POOL}, {key:'Jefes', items:BOSS_EFFECTS},
 ];
 let runActive=false;
+const isNew = d => !PROFILE.seen[d.id], shownName = d => isNew(d) ? 'Sin descubrir' : d.name;
+function noteSeen(){ S.jokers.forEach(j=>discover(j.id)); S.consumables.forEach(c=>discover(c.id)); }
 function discover(id){ if(runActive && !S.seeded && !PROFILE.seen[id]){ PROFILE.seen[id]=1; S.stats.found++; saveProfile(); } }
 function goal(id,ok=true){ if(!ok || !runActive || S.seeded || PROFILE.goals[id]) return; // con semilla escrita no cuentan los retos
   PROFILE.goals[id]=1; saveProfile(); const g=GOALS.find(x=>x.id===id);
@@ -5305,7 +5308,7 @@ function showGoal(){ const g=goalQueue[0]; if(!g) return; const d=document.creat
 function winGoals(boss){ const h=S.handTypesThisRound; goal('g_pelos',S.hands===0); goal('g_alta',h[h.length-1]==='Carta Alta');
   if(boss){ goal('g_unica',h.length===1); goal('g_sinjoker',!S.jokers.length && !rule('noJokers')); goal('g_pobre',S.cash0<3); goal('g_final',!!(BOSS_EFFECTS.find(b=>b.id===(S.bossEffect||S.bossGone))||{}).final); } }
 /* se llama en cada render: retos que dependen del estado */
-function checkGoals(){ if(!runActive) return; S.jokers.forEach(j=>discover(j.id)); S.consumables.forEach(c=>discover(c.id));
+function checkGoals(){ if(!runActive) return; noteSeen();
   goal('g_inf',S.ante>=9); goal('g_inf12',S.ante>=12); goal('g_leg',S.jokers.some(j=>j.rarity==='legendario'));
   goal('g_ante8',S.ante>=8); goal('g_100',S.money>=100); goal('g_nivel10',Object.values(S.handLevels).some(l=>l>=10)); goal('g_siete',S.jokers.length>=7); goal('g_neg',S.jokers.some(j=>j.edition==='neg')); goal('g_ed3',S.jokers.filter(j=>j.edition).length>=3);
   goal('g_raros',S.jokers.filter(j=>j.rarity==='raro').length>=3); goal('g_vales8',S.vouchersOwned.length>=8); goal('g_salta',S.skips>=1); goal('g_salta5',S.skips>=5); goal('g_manos',PROFILE.hands>=500);

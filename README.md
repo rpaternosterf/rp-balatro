@@ -31,6 +31,10 @@ No necesitas instalar nada. Es un único archivo:
   hasta que juegas esa mano por primera vez en la partida.
 - **Ordenar la mano**: pulsa una carta, vuelve a pulsarla y arrástrala. *Valor* y *Palo* la ordenan solas.
 
+### Cartas sin descubrir
+En la tienda y los sobres, los Jokers, consumibles y vales que nunca has conseguido salen como **Sin descubrir**.
+Se ve su dibujo y lo que hacen; el nombre aparece al conseguirlos. Las partidas con semilla escrita no descubren nada.
+
 ### Llevar el progreso a otro ordenador
 En la portada, abajo a la izquierda, **Guardar / Cargar** crea un código con todo tu progreso (y, si quieres, la
 partida a medias). Pégalo en otro ordenador para seguir donde estabas. No hay servidor ni cuentas: el código
