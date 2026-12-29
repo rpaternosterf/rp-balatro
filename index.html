@@ -536,6 +536,7 @@
   @media (max-width:900px){ #saveBtn { left:14px; } #saveBtn span { display:none; } #saveBtn { padding:9px 11px 11px; } } @media (max-width:640px){ #svGrid { grid-template-columns:1fr; } } @media (max-height:720px){ #saveOverlay .panel { padding:14px 20px; } #saveOverlay .sub, #saveOverlay .pfnote { margin-bottom:9px; } #svGrid { margin-bottom:9px; } #svGrid section { gap:7px; padding:11px 14px 12px; } #svGrid textarea { height:76px; } }
 
   .sitem.undisc .sname { opacity:.72; font-style:italic; }
+  @media (min-width:861px){ #left div:has(> #infoBtn) { position:relative; z-index:55; } }
   /* ===== Perfil y colección ===== */
   input[type=text] { -webkit-user-select:text; user-select:text; }
   .pfhead { display:flex; align-items:center; gap:16px; margin-bottom:16px; text-align:left; } .pfhead .avatar { flex-basis:84px; width:84px; height:84px; } .pfhead label { flex:1; font-size:13px; color:#a9c7c2; }
@@ -612,8 +613,10 @@
   #tagrow { position:absolute; right:18px; bottom:224px; z-index:3; display:flex; flex-direction:column-reverse; gap:4px; align-items:center; }
   #tagrow .tagico + .tagico { margin-bottom:-14px; }
   .sitem .ptag.free { background:linear-gradient(180deg,#8ff0a0,#3fb85c); border-color:#1d6a39; color:#0c3a1c; }
-  .shop-voucher:has(.sitem:nth-child(2)), .shop-tarot:has(.sitem:nth-child(2)) { flex-basis:236px; } .shop-voucher .shelf-row, .shop-tarot .shelf-row { flex-wrap:nowrap; } #shopTarots:has(.sitem:nth-child(3)) { gap:0; } #shopTarots:has(.sitem:nth-child(3)) .sitem + .sitem { margin-left:-30px; } #shopTarots .sitem:hover { z-index:3; }
-  @media (max-width:1150px){ .shop-tarot:has(.sitem:nth-child(2)) { flex-basis:176px; } .shop-tarot:has(.sitem:nth-child(2)) .shelf-row { gap:0; } #shopTarots .sitem + .sitem { margin-left:-54px !important; } #shopTarots:has(.sitem:nth-child(2)):not(:has(.sitem:nth-child(3))) .sitem + .sitem { margin-left:-40px !important; } #shopPacks:has(.sitem:nth-child(3)) { gap:5px; } #shopitems:has(.sitem:nth-child(5)) { gap:6px; } }
+  .shop-voucher:has(.sitem:nth-child(2)), .shop-tarot:has(.sitem:nth-child(2)) { flex-basis:236px; } .shop-voucher .shelf-row, .shop-tarot .shelf-row { flex-wrap:nowrap; } #shopTarots { gap:8px; } #shopTarots .sitem:hover { z-index:3; }
+  .shop-tarot { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 12px 10px; border-radius:16px; } .shop-tarot .shelf-row { width:100%; } .shop-shelf { min-width:0; }
+  #shopitems, #shopTarots { flex-wrap:nowrap; } #shopitems .sitem, #shopTarots .sitem { flex:0 1 92px; min-width:0; align-items:flex-start; } #shopitems .sitem:last-child, #shopTarots .sitem:last-child { flex-shrink:0; } #shopitems .sitem > *, #shopTarots .sitem > * { flex:none; } #shopitems .ptag, #shopTarots .ptag { left:44px; translate:-50% 0; } #shopitems .sitem:hover { z-index:3; }
+  @media (max-width:1150px){ .shop-tarot:has(.sitem:nth-child(2)) { flex-basis:176px; } #shopitems:has(.sitem:nth-child(3)) { gap:8px; } }
   #shopitems:has(.sitem:nth-child(6)) { gap:8px; }
   @media (max-width:700px){ #deckPick { grid-template-columns:36px 1fr 36px; } #deckInfo { grid-column:1/-1; grid-row:2; min-height:0; text-align:center; } .blindopt { padding-inline:7px; } .blindopt .bn { font-size:15px; } .blindopt .bt { font-size:20px; } .btag { flex-direction:column; text-align:center; } .btag em { overflow-wrap:anywhere; } }
   @media (max-width:860px){ #tagrow { bottom:auto; top:180px; right:6px; } }
@@ -788,11 +791,11 @@
         <div class="shelf-row" id="shopitems"></div>
         <div class="shelf-base"></div>
       </div>
+      <div class="shop-tarot"><div class="boxlbl">Tarots</div><div class="shelf-row" id="shopTarots"></div></div>
     </div>
     <div class="shop-lower">
       <div class="shop-voucher"><div class="boxlbl">Vale</div><div class="shelf-row" id="shopVouchers"></div></div>
       <div class="shop-bottom"><div class="boxlbl">Sobres</div><div class="shelf-row" id="shopPacks"></div></div>
-      <div class="shop-tarot"><div class="boxlbl">Tarots</div><div class="shelf-row" id="shopTarots"></div></div>
     </div>
   </div>
 </div>
