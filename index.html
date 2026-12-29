@@ -238,7 +238,8 @@
   .handlevel:nth-child(odd){ background:rgba(255,255,255,.03); }
   .handlevel.active { background:#15424d; box-shadow:inset 0 0 0 2px var(--gold); }
   .handlevel .hl-name { font-weight:600; }
-  .handlevel .hl-lv { color:var(--gold); font-size:11px; }
+  .handlevel .hl-lv { order:-1; flex:none; min-width:54px; margin-right:12px; padding:4px 8px 5px; box-sizing:border-box; border-radius:8px; text-align:center; font-size:15px; font-weight:700; line-height:1; color:#14242b; background:var(--lv); box-shadow:inset 0 -3px 0 rgba(0,0,0,.2), 0 2px 0 rgba(0,0,0,.35); }
+  .handlevel.up { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lv) 45%,transparent); background:color-mix(in srgb,var(--lv) 13%,transparent) !important; } .handlevel.up .hl-name { color:var(--lv); } .handlevel.up:hover { background:color-mix(in srgb,var(--lv) 26%,transparent) !important; } .handlevel.up.active { box-shadow:inset 0 0 0 2px var(--gold); }
   .handlevel:hover { background:#1b4b58; }
   #tooltip.hand { width:296px; max-width:none; padding:12px 14px; text-align:center; } #tooltip.hand .tt-name { font-size:18px; } #tooltip.hand .tt-desc { font-size:14px; }
   #tooltip .hx { display:flex; justify-content:center; gap:5px; margin:16px 0 10px; } #tooltip .hx > div { position:relative; width:48px; height:70px; } #tooltip .hx > div.on { top:-9px; } #tooltip .hx .card { position:absolute; left:0; top:0; margin:0; transform:scale(.545) !important; transform-origin:0 0; animation:none; } #tooltip .hx > div:not(.on) .card { filter:brightness(.55) saturate(.7); } #tooltip .hx > div.on::after { content:''; position:absolute; inset:-3px; border:2px solid var(--gold); border-radius:7px; }
@@ -4320,6 +4321,7 @@ function renderConsumables(){
     return el;
   }, slotExit);
 }
+const LEVEL_COL=['#e9eef0','#86b4ff','#5fe3a1','#ffe06b','#ffb04a','#ff7a72','#c795f5'];
 function renderHandLevels(){
   const box = $('handLevels'); box.innerHTML='';
   for(const name of HAND_ORDER){
@@ -4329,7 +4331,7 @@ function renderHandLevels(){
     const el = document.createElement('div');
     el.className='handlevel';
     el.innerHTML = `<div><div class="hl-name">${T(name)}</div><div class="hl-val">${sc.chips} × ${sc.mult}</div></div><div class="hl-n" title="${T('Veces jugada')}">×${S.played[name]||0}</div><div class="hl-lv">${T('Nv.{n}',{n:lv})}</div>`;
-    el.dataset.name=name;
+    el.dataset.name=name; if(lv>1) el.classList.add('up'); el.style.setProperty('--lv',LEVEL_COL[Math.min(Math.max(lv,1),LEVEL_COL.length)-1]);
     box.appendChild(el);
   }
 }
