@@ -569,9 +569,9 @@
   .shop-lower { display:flex; gap:14px; }
   .shop-lower > div { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:8px 14px 10px; border-radius:16px; }
   .shop-voucher { flex:0 0 150px; box-sizing:border-box; background:linear-gradient(180deg,#3d2f10,#21190a); border:3px solid #5f470f; box-shadow:inset 0 0 0 2px #c9962c; }
-  .shop-lower .shop-bottom { flex:1; gap:0; }
-  .boxlbl { font-size:13px; letter-spacing:1.5px; text-transform:uppercase; color:#8fb5b0; margin-bottom:4px; } .shop-voucher .boxlbl { color:var(--gold); }
-  .shop-voucher .shop-emptyvoucher { padding:34px 0; color:#c9b27a; }
+  .shop-tarot { flex:0 0 150px; box-sizing:border-box; background:linear-gradient(180deg,#3a2459,#1d1230); border:3px solid #4a2f74; box-shadow:inset 0 0 0 2px #a274dc; } .shop-lower .shop-bottom { flex:1; gap:0; min-width:0; }
+  .boxlbl { font-size:13px; letter-spacing:1.5px; text-transform:uppercase; color:#8fb5b0; margin-bottom:4px; } .shop-voucher .boxlbl { color:var(--gold); } .shop-tarot .boxlbl { color:#d9bcff; }
+  .shop-voucher .shop-emptyvoucher { padding:34px 0; color:#c9b27a; } .shop-tarot .shop-emptyvoucher { padding:34px 0; color:#b9a3d6; }
   .sitem .sbig { position:relative; height:90px; overflow:hidden; }
   .sitem:not(.pack) .sbig::after { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 1.6px #1b1322, inset 0 0 0 2.6px rgba(255,255,255,.28), inset 0 5px 8px -3px rgba(0,0,0,.45); }
 
@@ -612,7 +612,8 @@
   #tagrow { position:absolute; right:18px; bottom:224px; z-index:3; display:flex; flex-direction:column-reverse; gap:4px; align-items:center; }
   #tagrow .tagico + .tagico { margin-bottom:-14px; }
   .sitem .ptag.free { background:linear-gradient(180deg,#8ff0a0,#3fb85c); border-color:#1d6a39; color:#0c3a1c; }
-  .shop-voucher:has(.sitem:nth-child(2)) { flex-basis:236px; } .shop-voucher .shelf-row { flex-wrap:nowrap; }
+  .shop-voucher:has(.sitem:nth-child(2)), .shop-tarot:has(.sitem:nth-child(2)) { flex-basis:236px; } .shop-voucher .shelf-row, .shop-tarot .shelf-row { flex-wrap:nowrap; } #shopTarots:has(.sitem:nth-child(3)) { gap:0; } #shopTarots:has(.sitem:nth-child(3)) .sitem + .sitem { margin-left:-30px; } #shopTarots .sitem:hover { z-index:3; }
+  @media (max-width:1150px){ .shop-tarot:has(.sitem:nth-child(2)) { flex-basis:176px; } .shop-tarot:has(.sitem:nth-child(2)) .shelf-row { gap:0; } #shopTarots .sitem + .sitem { margin-left:-54px !important; } #shopTarots:has(.sitem:nth-child(2)):not(:has(.sitem:nth-child(3))) .sitem + .sitem { margin-left:-40px !important; } #shopPacks:has(.sitem:nth-child(3)) { gap:5px; } #shopitems:has(.sitem:nth-child(5)) { gap:6px; } }
   #shopitems:has(.sitem:nth-child(6)) { gap:8px; }
   @media (max-width:700px){ #deckPick { grid-template-columns:36px 1fr 36px; } #deckInfo { grid-column:1/-1; grid-row:2; min-height:0; text-align:center; } .blindopt { padding-inline:7px; } .blindopt .bn { font-size:15px; } .blindopt .bt { font-size:20px; } .btag { flex-direction:column; text-align:center; } .btag em { overflow-wrap:anywhere; } }
   @media (max-width:860px){ #tagrow { bottom:auto; top:180px; right:6px; } }
@@ -791,6 +792,7 @@
     <div class="shop-lower">
       <div class="shop-voucher"><div class="boxlbl">Vale</div><div class="shelf-row" id="shopVouchers"></div></div>
       <div class="shop-bottom"><div class="boxlbl">Sobres</div><div class="shelf-row" id="shopPacks"></div></div>
+      <div class="shop-tarot"><div class="boxlbl">Tarots</div><div class="shelf-row" id="shopTarots"></div></div>
     </div>
   </div>
 </div>
@@ -1035,7 +1037,8 @@ const EN = {
   'Planta Golosa':'Greedy Plant','Al empezar cada ciega se come un consumible tuyo al azar y gana ×0.4 Mult.':'At the start of each blind it eats one of your consumables at random and gains ×0.4 Mult.',
   'Fotocopiadora':'Photocopier','Al vencer a un jefe, añade a tu mazo una copia de una carta al azar de tu mano.':'When you beat a boss, adds a copy of a random card in your hand to your deck.',
   'Bombo de Bingo':'Bingo Cage','Cada carta puntuada del número cantado da ×1.5 Mult. En cada ciega sale otro, de entre los de tu mazo.':'Each scored card of the called number gives ×1.5 Mult. A new one is drawn every blind, from those in your deck.',
-    // guardar y cargar con código
+    'Ahora no hay tarots':'No tarots right now',
+  // guardar y cargar con código
   'Tu progreso':'Your progress','Guardar / Cargar':'Save / Load','Tu progreso en un código':'Your progress in a code','Sin cuentas ni contraseñas: crea tu código aquí y cárgalo en cualquier otro ordenador.':'No accounts or passwords: create your code here and load it on any other computer.','Guardar':'Save','Incluir la partida a medias (código más largo)':'Include the run in progress (longer code)','Crear código':'Create code','Copiar código':'Copy code','Cargar':'Load','Pega aquí tu código':'Paste your code here','Cargar código':'Load code','En el código':'In the code','Se sustituye lo de este ordenador':'This computer’s progress gets replaced','Sí, cargar':'Yes, load','Deshacer':'Undo','El código guarda cómo vas ahora mismo. Si sigues jugando, crea uno nuevo antes de cambiar de ordenador.':'The code saves how you are doing right now. If you keep playing, create a new one before switching computers.','Eso no parece un código de Fool\'s Ante.':'That does not look like a Fool’s Ante code.','El código está incompleto o tiene alguna letra cambiada. Cópialo entero otra vez.':'The code is incomplete or has a wrong character. Copy it all again.','Este navegador no puede leer el código. Prueba con uno más actual.':'This browser cannot read the code. Try a newer one.','El código no es válido.':'The code is not valid.','{p} de progreso':'{p} progress','partida en el Ante {n}':'run at Ante {n}','sin partida a medias':'no run in progress','Escribe antes tu nombre.':'Type your name first.','{n} letras. Guárdalo entero: en un correo, una nota o un mensaje para ti.':'{n} characters. Keep all of it: in an email, a note or a message to yourself.','¡Copiado! Pégalo donde no lo pierdas.':'Copied! Paste it somewhere safe.','Está seleccionado: cópialo con Ctrl+C.':'It is selected: copy it with Ctrl+C.','¡Hola, {n}! Tu progreso ya está aquí.':'Hi, {n}! Your progress is here.','Progreso cargado, pero la partida a medias no se ha podido recuperar.':'Progress loaded, but the run in progress could not be recovered.','Hecho: vuelve a estar lo que tenías antes.':'Done: what you had before is back.',
   // ampliación: modo infinito, fichas, semillas, 150 Jokers
   'Para ordenar la mano a tu gusto, pulsa una carta, vuelve a pulsarla y arrástrala.':'To sort your hand your way, click a card, press it again and drag it.','Tras el Ante 8 puedes seguir en el modo infinito. Cada victoria abre la siguiente ficha de dificultad de ese mazo.':'After Ante 8 you can go on in endless mode. Each win opens the next difficulty chip for that deck.',
@@ -4749,7 +4752,7 @@ function rollShop(fresh){
   useTags('items');
   if(fresh){ rollShelves(); useTags('tienda'); }
   renderShop();
-  [...document.querySelectorAll(fresh?'#shopOverlay .sitem':'#shopitems .sitem')].forEach((el,i)=>{ FX.drop(el,140+i*75); Sound.drop(ms(300+i*75)/1000); });
+  [...document.querySelectorAll(fresh?'#shopOverlay .sitem':'#shopitems .sitem, #shopTarots .sitem')].forEach((el,i)=>{ FX.drop(el,140+i*75); Sound.drop(ms(300+i*75)/1000); });
 }
 /* sobres y vale: se quedan hasta la próxima tienda */
 function rollShelves(){
@@ -4817,7 +4820,7 @@ function shopItemCard({art, name, tag, price, cls, edition, affordable, hint, on
 }
 function renderShop(){
   clampMoney(); noteSeen();
-  const box=$('shopitems'); box.innerHTML='';
+  const box=$('shopitems'), tbox=$('shopTarots'); box.innerHTML=tbox.innerHTML='';
   S.shop.items.forEach((it,i)=>{
     if(!it) return;
     const d=it.data;
@@ -4825,7 +4828,7 @@ function renderShop(){
     let tag = it.type==='joker'? (d.rarity||'') : (d.kind||'');
     if(it.edition) tag = EDITIONS[it.edition].name;
     const edDesc = edText(it.edition);
-    box.appendChild(shopItemCard({
+    (d.kind==='tarot'?tbox:box).appendChild(shopItemCard({
       art:artFor(d), name:shownName(d), tag, price:cost(it.price),
       cls:(it.type==='joker'?'jk'+(d.rarity==='legendario'?' rar-leg':''):'k-'+(d.kind||''))+(isNew(d)?' undisc':''),
       edition:it.edition, mods:it.mods,
@@ -4834,6 +4837,7 @@ function renderShop(){
       onBuy:()=>buyShopItem(i),
     }));
   });
+  if(!tbox.children.length) tbox.innerHTML='<div class="shop-emptyvoucher">'+T('Ahora no hay tarots')+'</div>';
   const pbox=$('shopPacks'); pbox.innerHTML='';
   S.shop.packs.forEach((p,i)=>{
     if(!p) return;
