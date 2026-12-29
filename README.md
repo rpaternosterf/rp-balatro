@@ -14,6 +14,11 @@ No necesitas instalar nada. Es un único archivo:
 1. Abre **`index.html`** con doble clic (se abre en tu navegador: Chrome, Firefox, Edge, Safari…).
 2. Pulsa **Jugar** y elige mazo.
 
+### Tutorial
+En **Opciones → Tutorial** hay una partida guiada, desde la portada hasta vencer al primer jefe. Ilumina lo que explica
+(cartas, puntuación, descartes, tienda, tarots, planetas, jefes…) y dice qué pulsar; luego deja jugar por libre con un botón de
+**Pista**. Es una partida de práctica: no toca la partida guardada ni el perfil, y al acabar se puede seguir con ella.
+
 ### Reglas
 - Cada ronda tienes una **mano de 8 cartas**, **4 manos** para jugar y **3 descartes** (el mazo
   puede cambiarlo).

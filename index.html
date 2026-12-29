@@ -537,6 +537,23 @@
 
   .sitem.undisc .sname { opacity:.72; font-style:italic; }
   @media (min-width:861px){ #left div:has(> #infoBtn) { position:relative; z-index:55; } }
+  /* ===== Tutorial ===== */
+  #tutBtn { font-size:20px; padding:10px 34px 12px; margin-top:18px; }
+  #tutHole { display:none; position:fixed; z-index:90; pointer-events:none; border-radius:16px; border:3px solid var(--gold); box-shadow:0 0 0 200vmax rgba(3,9,14,.74), 0 0 22px 3px rgba(255,207,74,.55), inset 0 0 14px rgba(255,207,74,.35); transition:left .2s ease, top .2s ease, width .2s ease, height .2s ease; animation:tutglow 1.5s ease-in-out infinite; }
+  #tutHole.none { border-color:transparent; box-shadow:0 0 0 200vmax rgba(3,9,14,.74); animation:none; }
+  @keyframes tutglow { 50% { border-color:#fff3c4; } }
+  #tutBox { display:none; position:fixed; z-index:110; width:min(340px,calc(100vw - 20px)); box-sizing:border-box; padding:14px 16px 12px; border-radius:16px; color:#fff; background:linear-gradient(180deg,#24505d,#123039); border:3px solid #061319; box-shadow:inset 0 0 0 2px #4b8b9a, 0 14px 34px rgba(0,0,0,.6); font-family:var(--pix); }
+  #tutBox .tuthead { display:flex; align-items:center; gap:10px; margin-bottom:8px; } #tutBox .tuthead b { font-size:20px; line-height:1.1; color:var(--gold); }
+  #tutBox .tuthead i { flex:0 0 34px; height:42px; border-radius:7px; overflow:hidden; box-shadow:0 0 0 2px #061319; } #tutBox .tuthead i svg { width:100%; height:100%; display:block; }
+  #tutBox p { margin:0; font-size:16px; line-height:1.32; } #tutBox p b { color:#ffe6a0; } #tutBox p .tc { color:#7cc4ff; } #tutBox p .tm { color:#ff8f8f; }
+  #tutBox .tutdo { display:flex; align-items:center; gap:9px; margin-top:11px; padding-top:10px; border-top:2px dashed #4b8b9a; color:var(--gold); font-size:18px; font-weight:700; line-height:1.15; } #tutBox .tutdo::before { content:''; flex:none; border:7px solid transparent; border-left:11px solid var(--gold); border-right:0; animation:tutgo .8s ease-in-out infinite; } @keyframes tutgo { 50% { translate:4px 0; } }
+  #tutBox .tutbtns { display:flex; align-items:center; justify-content:flex-end; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  #tutBox button { font-family:var(--pix); cursor:pointer; border:none; } #tutBox .tutquit { margin-right:auto; padding:6px 0; background:none; color:#a9c3c6; font-size:14px; text-decoration:underline; } #tutBox .tutquit:hover { color:#fff; }
+  #tutBox .tutnext { padding:9px 18px; border-radius:10px; font-size:17px; font-weight:700; color:#fff; background:linear-gradient(180deg,#3aa6ff,#1b6fcb); box-shadow:0 4px 0 #0a3f72; } #tutBox .tutnext:active { transform:translateY(3px); box-shadow:0 1px 0 #0a3f72; } #tutBox .tutnext.alt { background:linear-gradient(180deg,#5b7a85,#3a525b); box-shadow:0 4px 0 #1b2b31; }
+  #tutBox .tutbar { height:4px; margin-top:12px; border-radius:3px; background:#0a2129; overflow:hidden; } #tutBox .tutbar i { display:block; height:100%; background:var(--gold); }
+  #tutBox.face { width:min(420px,calc(100vw - 20px)); } #tutBox.face p { font-size:17px; } #tutBox.face .tuthead i { flex-basis:50px; height:62px; } #tutBox.face .tuthead b { font-size:24px; }
+  #tutBox.dock { padding:9px 11px 9px; border-radius:13px; } #tutBox.dock .tuthead { margin-bottom:4px; } #tutBox.dock .tuthead b { font-size:16px; } #tutBox.dock p { font-size:14px; line-height:1.22; } #tutBox.dock .tutbtns { margin-top:7px; gap:6px; } #tutBox.dock .tutnext { padding:6px 14px; font-size:15px; } #tutBox.dock .tutquit { font-size:12px; } #tutBox.dock .tutbar { display:none; }
+  .card.tutpick { outline:4px solid var(--gold); outline-offset:3px; animation:tutpick 1s ease-in-out infinite; } @keyframes tutpick { 50% { outline-color:#fff6d0; outline-offset:6px; } }
   /* ===== Perfil y colección ===== */
   input[type=text] { -webkit-user-select:text; user-select:text; }
   .pfhead { display:flex; align-items:center; gap:16px; margin-bottom:16px; text-align:left; } .pfhead .avatar { flex-basis:84px; width:84px; height:84px; } .pfhead label { flex:1; font-size:13px; color:#a9c7c2; }
@@ -961,6 +978,7 @@
     <label class="setrow"><span>Efectos</span><input type="range" id="volSfx" min="0" max="100"><output id="volSfxOut"></output></label>
     <div class="setrow" id="speedBtns"><span>Velocidad</span><button class="mini" data-v="1">Normal</button><button class="mini" data-v="1.5">Rápida</button><button class="mini" data-v="2.5">Turbo</button></div>
     <div class="setrow" id="langBtns"><span>Idioma</span><button class="mini" data-l="es">Español</button><button class="mini" data-l="en">English</button></div>
+    <button class="tbtn green" id="tutBtn">Tutorial</button>
     <div class="setgrid"><button class="mini" id="helpBtn">Cómo jugar</button><button class="mini" id="menuBtn">Menú principal</button></div>
     <button class="mini" id="setCloseBtn" style="margin-top:14px; padding:10px 20px;">Cerrar</button>
   </div>
@@ -984,6 +1002,7 @@
 
 /* ---------------- Audio (WebAudio, sonidos sintetizados originales) ------- */
 /* ---------------- Preferencias (se guardan en este navegador) ---------------- */
+let tutOn=false; // con el tutorial en marcha no se guarda nada (ver TUT)
 const PREFS = Object.assign({ music:0.55, sfx:0.8, muted:false, speed:1, lang:'es' }, (() => {
   try { return JSON.parse(localStorage.getItem('jokero.prefs')) || {}; } catch(e){ return {}; }
 })());
@@ -1041,6 +1060,7 @@ const EN = {
   'Fotocopiadora':'Photocopier','Al vencer a un jefe, añade a tu mazo una copia de una carta al azar de tu mano.':'When you beat a boss, adds a copy of a random card in your hand to your deck.',
   'Bombo de Bingo':'Bingo Cage','Cada carta puntuada del número cantado da ×1.5 Mult. En cada ciega sale otro, de entre los de tu mazo.':'Each scored card of the called number gives ×1.5 Mult. A new one is drawn every blind, from those in your deck.',
     'Ahora no hay tarots':'No tarots right now',
+  'Tutorial':'Tutorial','Tutorial terminado':'Tutorial ended',
   // guardar y cargar con código
   'Tu progreso':'Your progress','Guardar / Cargar':'Save / Load','Tu progreso en un código':'Your progress in a code','Sin cuentas ni contraseñas: crea tu código aquí y cárgalo en cualquier otro ordenador.':'No accounts or passwords: create your code here and load it on any other computer.','Guardar':'Save','Incluir la partida a medias (código más largo)':'Include the run in progress (longer code)','Crear código':'Create code','Copiar código':'Copy code','Cargar':'Load','Pega aquí tu código':'Paste your code here','Cargar código':'Load code','En el código':'In the code','Se sustituye lo de este ordenador':'This computer’s progress gets replaced','Sí, cargar':'Yes, load','Deshacer':'Undo','El código guarda cómo vas ahora mismo. Si sigues jugando, crea uno nuevo antes de cambiar de ordenador.':'The code saves how you are doing right now. If you keep playing, create a new one before switching computers.','Eso no parece un código de Fool\'s Ante.':'That does not look like a Fool’s Ante code.','El código está incompleto o tiene alguna letra cambiada. Cópialo entero otra vez.':'The code is incomplete or has a wrong character. Copy it all again.','Este navegador no puede leer el código. Prueba con uno más actual.':'This browser cannot read the code. Try a newer one.','El código no es válido.':'The code is not valid.','{p} de progreso':'{p} progress','partida en el Ante {n}':'run at Ante {n}','sin partida a medias':'no run in progress','Escribe antes tu nombre.':'Type your name first.','{n} letras. Guárdalo entero: en un correo, una nota o un mensaje para ti.':'{n} characters. Keep all of it: in an email, a note or a message to yourself.','¡Copiado! Pégalo donde no lo pierdas.':'Copied! Paste it somewhere safe.','Está seleccionado: cópialo con Ctrl+C.':'It is selected: copy it with Ctrl+C.','¡Hola, {n}! Tu progreso ya está aquí.':'Hi, {n}! Your progress is here.','Progreso cargado, pero la partida a medias no se ha podido recuperar.':'Progress loaded, but the run in progress could not be recovered.','Hecho: vuelve a estar lo que tenías antes.':'Done: what you had before is back.',
   // ampliación: modo infinito, fichas, semillas, 150 Jokers
@@ -4406,6 +4426,7 @@ function startRound(){
   // reconstruir mazo de robo desde el mazo completo + mejoras aplicadas
   S.deck.forEach(c=>{ c.down=0; });
   S.drawPile = shuffle(S.deck.map(c=>c),'mazo'+S.ante); // referencia a cartas (con enh persistente)
+  if(tutOn) TUT.deal();
   S.hand=[]; S.discardPile=[];
   drawUpTo('inicio');
   render();
@@ -4663,6 +4684,7 @@ function showCashout(){
 function outOfHands(){
   const j=live().find(k=>k.savior);
   if(j && S.roundScore>=S.target*.25){ removeJoker(j,'¡El Salvavidas te ha rescatado!'); winRound(); return; }
+  if(tutOn){ TUT.fail(); return; }
   loseGame();
 }
 /* ---------------- Pantalla final: derrota, victoria y modo infinito ---------------- */
@@ -4751,7 +4773,7 @@ function rollShop(fresh){
   else for(let i=0;i<(rule('noJokers')?3:1);i++) pick(weighted([{k:'tarot',w:45*S.tarotRate},{k:'planeta',w:rule('noPlanets')?0:35*S.planetRate},{k:'espectral',w:20}],K).k);
   // Baraja Suelta: una carta de juego más en la estantería
   if(S.loose){ const c=rollCard(S.loose>1,'suelta'+S.ante); items.push({type:'card', data:c, price:1+(c.edition?EDITIONS[c.edition].price-1:0)}); }
-  S.shop.items=items;
+  S.shop.items=items; if(tutOn) TUT.stock();
   useTags('items');
   if(fresh){ rollShelves(); useTags('tienda'); }
   renderShop();
@@ -5232,7 +5254,7 @@ function toast(msg){
 const PROFILE = Object.assign({ name:'', wins:0, runs:0, hands:0, best:0, ante:1, seen:{}, goals:{}, stickers:{}, deck:'rojo', deckWins:null, deckStake:null, chWins:{} }, (() => { try { return JSON.parse(localStorage.getItem('jokero.perfil')) || {}; } catch(e){ return {}; } })());
 if(!PROFILE.deckWins) PROFILE.deckWins = PROFILE.wins ? {rojo:PROFILE.wins} : {}; // victorias de antes de que hubiera mazos
 if(!PROFILE.deckStake) PROFILE.deckStake = Object.fromEntries(Object.keys(PROFILE.deckWins).map(k=>[k,1])); // y de antes de las fichas
-function saveProfile(){ try { localStorage.setItem('jokero.perfil', JSON.stringify(PROFILE)); } catch(e){} }
+function saveProfile(){ if(tutOn) return; try { localStorage.setItem('jokero.perfil', JSON.stringify(PROFILE)); } catch(e){} }
 const GOALS = [
   {id:'g_gana', name:'Primera corona', desc:'Gana una partida.'},
   {id:'g_ante4', name:'A mitad de camino', desc:'Llega al Ante 4.'},
@@ -5306,7 +5328,7 @@ let runActive=false;
 const isNew = d => !PROFILE.seen[d.id], shownName = d => isNew(d) ? 'Sin descubrir' : d.name;
 function noteSeen(){ S.jokers.forEach(j=>discover(j.id)); S.consumables.forEach(c=>discover(c.id)); }
 function discover(id){ if(runActive && !S.seeded && !PROFILE.seen[id]){ PROFILE.seen[id]=1; S.stats.found++; saveProfile(); } }
-function goal(id,ok=true){ if(!ok || !runActive || S.seeded || PROFILE.goals[id]) return; // con semilla escrita no cuentan los retos
+function goal(id,ok=true){ if(!ok || !runActive || S.seeded || tutOn || PROFILE.goals[id]) return; // con semilla escrita no cuentan los retos
   PROFILE.goals[id]=1; saveProfile(); const g=GOALS.find(x=>x.id===id);
   const opens=JOKER_POOL.filter(j=>j.lock===id); goalQueue.push(g,...opens); if(goalQueue.length===1+opens.length) showGoal(); goal('g_llaves',JOKER_POOL.every(jokerOpen)); }
 const goalQueue=[];
@@ -5543,9 +5565,9 @@ function renderTags(){ for(const id of ['tagrow','blindTags']){ const box=$(id),
 /* ---------------- Portada ---------------- */
 function refreshTitle(){ $('startLabel').textContent=T(runActive?'CONTINUAR':'JUGAR'); $('newRunBtn').style.display=runActive?'':'none'; $('pfBtnName').textContent=PROFILE.name||T('Jugador'); $('pfBtnPct').textContent=T('Progreso')+' '+pc(profileStats().total);
   $('menuBtn').style.display=$('startOverlay').classList.contains('show')?'none':''; }
-function goTitle(){ if(S.busy){ deny(T('Termina la mano primero')); return; } closeWindows(); hide('endOverlay'); document.body.classList.add('title'); show('startOverlay'); ambient('menu'); refreshTitle(); titleIn(); }
+function goTitle(){ if(S.busy){ deny(T('Termina la mano primero')); return; } if(tutOn) TUT.quit(); closeWindows(); hide('endOverlay'); document.body.classList.add('title'); show('startOverlay'); ambient('menu'); refreshTitle(); titleIn(); }
 function leaveTitle(){ hide('startOverlay'); document.body.classList.remove('title'); setTimeout(refreshTitle,0); }
-function startRun(deckId,chId,opt){ resumePending=false; hide('deckOverlay'); hide('endOverlay'); leaveTitle(); FX.exit='deck'; slotExit='fade'; FX.resetMoney(); newGame(deckId,chId,opt); $('seedIn').value=''; S._sortMode='rank'; runActive=true; PROFILE.runs++; saveProfile(); render(); slotExit='sell'; showBlindSelect(); }
+function startRun(deckId,chId,opt){ resumePending=false; ['deckOverlay','endOverlay','shopOverlay','packOverlay','winOverlay','blindOverlay'].forEach(hide); leaveTitle(); FX.exit='deck'; slotExit='fade'; FX.resetMoney(); if(tutOn) opt={seed:'TUTORIAL'}; newGame(deckId,chId,opt); if(tutOn) TUT.run(); $('seedIn').value=''; S._sortMode='rank'; runActive=true; PROFILE.runs++; saveProfile(); render(); slotExit='sell'; showBlindSelect(); }
 function titleIn(){ document.querySelectorAll('#title span').forEach((s,i)=>s.animate([{translate:'0 -70vh',rotate:(i%2?25:-25)+'deg'},{translate:'0 14px',rotate:'0deg',offset:.6},{translate:'0 -6px',offset:.8},{translate:'0 0'}],{duration:ms(760),delay:ms(90+i*75),easing:'cubic-bezier(.3,.6,.4,1)',fill:'backwards'}));
   document.querySelectorAll('#titleMenu button, #profileBtn').forEach((b,i)=>b.animate([{translate:'0 160px',opacity:0},{translate:'0 0',opacity:1}],{duration:ms(420),delay:ms(620+i*80),easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'}));
   document.querySelectorAll('#titleCards > *').forEach((c,i)=>c.animate([{translate:'0 60vh',rotate:'0deg',opacity:0},{translate:'0 0',opacity:1}],{duration:ms(700),delay:ms(380+i*70),easing:'cubic-bezier(.2,1.1,.4,1)',fill:'backwards'})); }
@@ -5572,10 +5594,10 @@ function runData(){
     return d;
 }
 function saveRun(){
-  if(!runActive) return;
+  if(!runActive || tutOn) return;
   try { localStorage.setItem(RUN_KEY, JSON.stringify(runData())); } catch(e){ console.warn('No se pudo guardar la partida', e); }
 }
-function clearRun(){ resumePending=false; try { localStorage.setItem(RUN_KEY,'null'); } catch(e){} }
+function clearRun(){ resumePending=false; if(tutOn) return; try { localStorage.setItem(RUN_KEY,'null'); } catch(e){} }
 function loadRun(from){
   try {
     const d=from||JSON.parse(localStorage.getItem(RUN_KEY)); if(!d || d.v!==1) return false;
@@ -5707,7 +5729,7 @@ function abandonRun(){
   if(S.busy){ deny(T('Termina la mano primero')); return; }
   runActive=false; clearRun(); FLAME.set(0);
   ['menuOverlay','dvOverlay','shopOverlay','packOverlay','blindOverlay','winOverlay','handsOverlay'].forEach(hide);
-  S.pack=null; goTitle(); toast(T('Partida abandonada'));
+  const tut=tutOn; S.pack=null; goTitle(); toast(T(tut?'Tutorial terminado':'Partida abandonada'));
 }
 
 /* ---------------- Reordenar Jokers arrastrando ---------------- */
@@ -5833,6 +5855,208 @@ document.addEventListener('keydown',e=>{
   let ok=false; try { ok=webgl(); } catch(e){}
   if(!ok){ if(cv.getContext('2d')===null){ const n=cv.cloneNode(); cv.replaceWith(n); cv=n; } canvas2d(); }
 })();
+
+/* ---------------- Tutorial ----------------
+   Una partida de práctica de verdad, con las cartas y la tienda preparadas, desde la portada hasta vencer al
+   primer jefe. Cada paso ilumina lo que explica y solo deja pulsar lo que toca. Mientras `tutOn` está activo no se
+   guarda nada: la partida y el perfil de quien juega se apartan al empezar y vuelven tal cual al salir.
+   Paso: t título · x texto · a lo que hay que hacer · el qué se ilumina · allow qué se puede pulsar (si no, `el`)
+         when cuándo aparece · go cuándo se da por hecho (sin él, botón Siguiente) · free juego libre con ayudante */
+const TUT=(()=>{
+  const L=v=>{ const s=typeof v==='function'?v():v; return Array.isArray(s)?s[PREFS.lang==='en'?1:0]:s; };
+  const open=id=>$(id).classList.contains('show'), q=s=>[...document.querySelectorAll(s)].filter(e=>e.offsetWidth||e.getClientRects().length);
+  const inHandNow=ids=>S.hand.filter(c=>ids.includes(c.rank.id+c.suit.id)), els=l=>l.map(c=>handEls.get(c.uid)).filter(Boolean);
+  const chosen=ids=>{ const s=selectedCards(); return s.length===ids.length && s.every(c=>ids.includes(c.rank.id+c.suit.id)); };
+  const table=()=>S.phase==='ronda' && !S.busy && S.hand.length>=handMax() && !open('blindOverlay');
+  const cash=()=>S.phase==='premio' && open('winOverlay'), shop=()=>S.phase==='tienda' && open('shopOverlay'), blinds=()=>S.phase==='ciega' && open('blindOverlay');
+  const have=(l,id)=>l.some(o=>o.id===id);
+
+  /* cartas que salen arriba del mazo en cada ciega, en el orden en que se roban */
+  const DEAL={
+    small:'14H 13D 13S 11H 9H 8C 6H 3C 5D 2D 4H 12C 10D 7C',
+    big:'10S 10D 14C 12H 8S 6C 5D 3H 13C 7D',
+    boss:'13S 10S 7S 4S 14H 12H 8H 5D 9S 11C 3D 9C',
+  };
+  const KK=['13D','13S'], TT=['10S','10D'], JUNK=['8C','3C','5D','2D'], HEARTS=['14H','11H','9H','6H','4H'];
+
+  const STEPS=[
+    { t:['¡Hola! Vamos a aprender a jugar','Hi! Let\'s learn to play'], x:['Jugaremos el <b>primer ante</b> paso a paso, desde esta pantalla. Voy iluminando lo que explico y te digo qué pulsar.<br><br>Es una partida de práctica: tu partida guardada y tu perfil <b>no se tocan</b>.','We\'ll play the <b>first ante</b> step by step, starting from this screen. I\'ll light up what I\'m explaining and tell you what to press.<br><br>This is a practice run: your saved run and your profile <b>stay untouched</b>.'], face:1, wait:300 },
+    { t:['Tu perfil','Your profile'], x:['Aquí están tu nombre, tus victorias y cuánto llevas completado.','Your name, your wins and how much you\'ve completed are here.'], el:'#profileBtn' },
+    { t:['Colección','Collection'], x:['Todas las cartas del juego. Se van descubriendo conforme las consigues.','Every card in the game. You discover them as you get them.'], el:'#colBtn' },
+    { t:['Guardar y cargar','Save and load'], x:['Crea un código con tu progreso para seguir en otro ordenador.','Makes a code with your progress so you can carry on from another computer.'], el:'#saveBtn' },
+    { t:['Empezamos','Here we go'], x:['Este botón abre la elección de mazo.','This button opens the deck picker.'], a:['Pulsa JUGAR','Press PLAY'], el:'#startBtn', go:()=>open('deckOverlay') },
+    { t:['Tu mazo','Your deck'], x:['Cada mazo tiene su ventaja. Este te da <b>un descarte más</b> en cada ronda. Al ganar una partida con un mazo se abre el siguiente.','Each deck has its own perk. This one gives you <b>one extra discard</b> every round. Winning a run with a deck unlocks the next one.'], el:'#deckView, #deckInfo', enter:()=>{ setPick('mazos'); deckIx=0; PROFILE.stake=1; $('seedIn').value=''; drawDecks(0); } },
+    { t:['La dificultad','Difficulty'], x:['Las fichas hacen el juego más difícil. Se empieza por la de Madera.','Stakes make the game harder. You start with the wooden one.'], el:'#stakeRow' },
+    { t:['A la mesa','To the table'], x:['Con el mazo elegido, ya se puede empezar.','With your deck chosen, you\'re ready to start.'], a:['Pulsa Jugar','Press Play'], el:'#deckPlay', go:()=>blinds() },
+
+    { t:['Un ante son tres ciegas','An ante is three blinds'], x:['Una <b>ciega</b> es una ronda con una puntuación que alcanzar. Hay que superar las tres, en orden: pequeña, grande y jefe. Con ocho antes ganas la partida.','A <b>blind</b> is a round with a score to reach. You have to beat all three in order: small, big and boss. Beat eight antes to win the run.'], el:'.blindopt .bstate, .blindopt .bn, .blindopt .bt', when:blinds, wait:500 },
+    { t:['Objetivo y premio','Goal and reward'], x:['Esta ciega pide <b>300 puntos</b>. Si llegas, ganas <b>$3</b> para gastar en la tienda.','This blind asks for <b>300 points</b>. Get there and you earn <b>$3</b> to spend in the shop.'], el:'.blindopt.now .bt, .blindopt.now .br' },
+    { t:['El jefe','The boss'], x:['La tercera ciega tiene una <b>regla que te complica las cosas</b>. Puedes leerla desde ahora para prepararte.','The third blind has a <b>rule that makes life harder</b>. You can read it now and get ready.'], el:'.blindopt.boss' },
+    { t:['Saltar una ciega','Skipping a blind'], x:['La pequeña y la grande se pueden saltar a cambio de una <b>etiqueta</b> con un premio. Pero te quedas sin su dinero y sin pasar por la tienda. Hoy no saltamos.','You can skip the small and big blinds to get a <b>tag</b> with a prize. But you miss their money and the shop. Not today.'], el:'.blindopt.now .bskip' },
+    { t:['Primera ciega','First blind'], x:['Vamos a por esos 300 puntos.','Let\'s go for those 300 points.'], a:['Pulsa Jugar','Press Play'], el:'.blindopt.now .play', go:()=>S.phase==='ronda' },
+
+    { t:['Tu mano','Your hand'], x:['Estas son tus <b>8 cartas</b>. Con ellas formas manos de póker de <b>1 a 5 cartas</b>.','These are your <b>8 cards</b>. Use them to make poker hands of <b>1 to 5 cards</b>.'], el:'#handcards', when:table, wait:900 },
+    { t:['Lo que necesitas','What you need'], x:['Aquí ves en qué ciega estás y los puntos que pide.','This shows which blind you\'re on and the points it asks for.'], el:'#blindToken' },
+    { t:['Manos y descartes','Hands and discards'], x:['Tienes <b>4 manos</b> para jugar y <b>4 descartes</b> para cambiar cartas. Si te quedas sin manos antes de llegar al objetivo, pierdes.','You have <b>4 hands</b> to play and <b>4 discards</b> to swap cards. Run out of hands before reaching the goal and you lose.'], el:'.tile.hands, .tile.discards' },
+    { t:['Tu primera mano: una pareja','Your first hand: a pair'], x:['Dos cartas del mismo valor son una <b>Pareja</b>. Tienes dos reyes (K). Para quitar una carta elegida, pulsa otra vez sobre ella.','Two cards of the same rank make a <b>Pair</b>. You have two kings (K). To unpick a card, press it again.'], a:['Pulsa los dos reyes','Press both kings'], pick:KK, go:()=>chosen(KK) },
+    { t:['Cómo se puntúa','How scoring works'], x:['Puntos = <b class="tc">Fichas</b> × <b class="tm">Multiplicador</b>.<br><br>Una Pareja empieza con <b class="tc">10</b> × <b class="tm">2</b>, y cada carta que puntúa suma sus fichas al azul: del 2 al 10, su número; J, Q y K, 10; el as, 11.','Points = <b class="tc">Chips</b> × <b class="tm">Multiplier</b>.<br><br>A Pair starts at <b class="tc">10</b> × <b class="tm">2</b>, and each scoring card adds its chips to the blue box: 2 to 10 add their number; J, Q and K add 10; an ace adds 11.'], el:'#handtype, #calcrow' },
+    { t:['Juega la mano','Play the hand'], x:['Fíjate en los dos recuadros mientras cuenta.','Watch the two boxes while it counts.'], a:['Pulsa Jugar mano','Press Play hand'], el:'#playBtn', go:()=>S.hands<S.handsBase },
+    { t:['¡60 puntos!','60 points!'], x:['10 de la Pareja + 10 + 10 de los reyes = <b class="tc">30</b> fichas.<br><b class="tc">30</b> × <b class="tm">2</b> = <b>60 puntos</b>.<br><br>La barra enseña cuánto te falta. Las cartas jugadas se van y robas otras nuevas.','10 from the Pair + 10 + 10 from the kings = <b class="tc">30</b> chips.<br><b class="tc">30</b> × <b class="tm">2</b> = <b>60 points</b>.<br><br>The bar shows how far you have to go. Played cards leave and you draw new ones.'], el:'#roundscore, #goalbar', when:()=>table()&&S.roundScore>0, wait:500 },
+    { t:['¿Qué manos hay?','What hands are there?'], x:['No hace falta saberse el póker: este botón las enseña todas.','You don\'t need to know poker: this button shows them all.'], a:['Pulsa Manos de póker','Press Poker hands'], el:'#infoBtn', go:()=>open('handsOverlay') },
+    { t:['De mejor a peor','Best to worst'], x:['Las de arriba valen más y cuestan más de conseguir.<br><br><b>Color</b>: 5 cartas del mismo palo.<br><b>Escalera</b>: 5 valores seguidos.<br><b>Trío</b> y <b>Póker</b>: 3 o 4 iguales.<br><b>Full</b>: trío y pareja.','The ones at the top are worth more and are harder to get.<br><br><b>Flush</b>: 5 cards of one suit.<br><b>Straight</b>: 5 ranks in a row.<br><b>Three</b> and <b>Four of a Kind</b>: 3 or 4 the same.<br><b>Full House</b>: three plus a pair.'], el:'#handLevels', wait:350 },
+    { t:['Volvemos a la mesa','Back to the table'], x:['Puedes abrir esta lista siempre que quieras, también en la tienda.','You can open this list whenever you like, even in the shop.'], a:['Pulsa Cerrar','Press Close'], el:'#handsCloseBtn', go:()=>!open('handsOverlay') },
+    { t:['Ordena tus cartas','Sort your cards'], x:['Puedes ordenar por <b>valor</b> o por <b>palo</b>. Por palo se ve mejor si tienes un Color cerca.','You can sort by <b>rank</b> or by <b>suit</b>. By suit it\'s easier to spot a Flush.'], a:['Pulsa Palo','Press Suit'], el:'#sortSuit', go:()=>S._sortMode==='suit' },
+    { t:['Casi un Color','Almost a Flush'], x:['Tienes <b>4 corazones</b>. Con uno más harías Color, que vale mucho más que una Pareja.','You have <b>4 hearts</b>. One more would make a Flush, worth much more than a Pair.'], el:()=>els(inHandNow(HEARTS)), wait:450 },
+    { t:['Los descartes','Discards'], x:['Descartar cambia hasta 5 cartas por otras nuevas <b>sin gastar una mano</b>. Quédate con los corazones y elige las otras cuatro.','Discarding swaps up to 5 cards for new ones <b>without using a hand</b>. Keep the hearts and pick the other four.'], a:['Pulsa las 4 cartas marcadas','Press the 4 marked cards'], pick:JUNK, go:()=>chosen(JUNK) },
+    { t:['Fuera esas cuatro','Out they go'], x:['Te quedarán 3 descartes en esta ronda.','You\'ll have 3 discards left this round.'], a:['Pulsa Descartar','Press Discard'], el:'#discardBtn', go:()=>S.usedDiscards>0 },
+    { t:['¡Ha salido!','There it is!'], x:['Ya tienes <b>5 corazones</b>. También puedes elegirlos pulsando y arrastrando el ratón por encima.','You now have <b>5 hearts</b>. You can also pick them by pressing and dragging the mouse over them.'], a:['Elige los 5 corazones','Pick the 5 hearts'], pick:HEARTS, go:()=>chosen(HEARTS), when:table, wait:800 },
+    { t:['Mira la diferencia','See the difference'], x:['Un Color empieza con <b class="tc">35</b> × <b class="tm">4</b>. Con tus cartas serán <b class="tc">75</b> × <b class="tm">4</b> = <b>300 puntos</b> de una vez.','A Flush starts at <b class="tc">35</b> × <b class="tm">4</b>. With your cards that\'s <b class="tc">75</b> × <b class="tm">4</b> = <b>300 points</b> in one go.'], el:'#handtype, #calcrow' },
+    { t:['Remata la ciega','Finish the blind'], x:['Esta mano basta para superarla.','This hand is enough to beat it.'], a:['Pulsa Jugar mano','Press Play hand'], el:'#playBtn', go:()=>S.hands<S.handsBase-1 },
+
+    { t:['¡Ciega superada!','Blind beaten!'], x:['Cobras el premio de la ciega y <b>$1 por cada mano</b> que no hayas usado: ganar rápido da más dinero.<br><br>También hay <b>interés</b>: $1 por cada $5 ahorrados, hasta $5 por ronda.','You get the blind\'s reward and <b>$1 for each hand</b> you didn\'t use: winning fast pays more.<br><br>There\'s also <b>interest</b>: $1 for every $5 saved, up to $5 a round.'], el:'#cashout', when:cash, wait:1300 },
+    { t:['Hora de comprar','Time to shop'], x:['Después de cada ciega pasas por la tienda.','You visit the shop after every blind.'], a:['Pulsa Ir a la tienda','Press Go to shop'], el:'#toShopBtn', go:shop },
+
+    { t:['La tienda','The shop'], x:['Aquí tu mazo se hace fuerte. Arriba salen sobre todo <b>Jokers</b>: cada uno te ayuda en todas las manos. Pasa el ratón por una carta para leer lo que hace.<br><br>Las que nunca has tenido salen como <b>Sin descubrir</b>.','This is where you get stronger. The top shelf mostly has <b>Jokers</b>: each one helps you on every hand. Hover over a card to read what it does.<br><br>Cards you\'ve never owned show up as <b>Undiscovered</b>.'], el:'.shop-shelf', when:shop, wait:1000 },
+    { t:['Tu primer Joker','Your first Joker'], x:['Este suma <b class="tm">+4</b> al multiplicador en cada mano. Una Pareja pasaría de ×2 a ×6. Cuesta solo $2.','This one adds <b class="tm">+4</b> to the multiplier on every hand. A Pair would go from ×2 to ×6. It costs just $2.'], a:['Pulsa la carta para comprarla','Press the card to buy it'], el:'#shopitems .sitem:first-child', go:()=>have(S.jokers,'comodin') },
+    { t:['Aquí viven tus Jokers','Your Jokers live here'], x:['Caben <b>5</b>. Actúan solos y en orden, de izquierda a derecha; puedes arrastrarlos para cambiarlo. En la tienda también se venden.','You can hold <b>5</b>. They work on their own, left to right; drag them to change the order. You can sell them in the shop too.'], el:'#jokerbar .jb-group:not(.cons)', wait:500 },
+    { t:['Los tarots','Tarots'], x:['Un tarot se usa <b>una vez</b> y cambia tus cartas para siempre. Este convierte hasta 2 cartas en Cristal, que dan <b class="tm">+4</b> al multiplicador al puntuar.','A tarot is used <b>once</b> and changes your cards for good. This one turns up to 2 cards into Glass, which give <b class="tm">+4</b> to the multiplier when scored.'], a:['Pulsa el tarot para comprarlo','Press the tarot to buy it'], el:'#shopTarots .sitem', go:()=>have(S.consumables,'tr_cristal') },
+    { t:['Consumibles','Consumables'], x:['Se guarda aquí hasta que quieras usarlo. Caben <b>2</b>. Lo gastaremos en la próxima ciega.','It stays here until you want to use it. You can hold <b>2</b>. We\'ll use it in the next blind.'], el:'#jokerbar .jb-group.cons', wait:500 },
+    { t:['Vales','Vouchers'], x:['Un vale es una mejora <b>para toda la partida</b>. Son caros, pero suelen merecer la pena.','A voucher is an upgrade <b>for the whole run</b>. They\'re pricey but usually worth it.'], el:'.shop-voucher' },
+    { t:['Sobres','Packs'], x:['Al abrir uno ves varias cartas y te quedas con <b>una o dos</b>. Hay de Jokers, tarots, planetas, espectrales y naipes para tu mazo.','Open one to see several cards and keep <b>one or two</b>. There are Joker, tarot, planet, spectral and playing card packs.'], el:'.shop-bottom' },
+    { t:['Reroll','Reroll'], x:['Cambia las cartas de arriba por otras. Empieza en $5 y sube cada vez que lo usas en la misma tienda.','Swaps the top cards for new ones. It starts at $5 and goes up each time you use it in the same shop.'], el:'#rerollBtn' },
+    { t:['Gastar o ahorrar','Spend or save'], x:['No hace falta gastarlo todo: cada $5 que guardes te dan $1 más al superar la siguiente ciega.','You don\'t have to spend it all: every $5 you keep earns $1 more when you beat the next blind.'], el:'.shop-coin' },
+    { t:['Seguimos','On we go'], x:['Ya tienes un Joker y un tarot para la siguiente ciega.','You have a Joker and a tarot for the next blind.'], a:['Pulsa Siguiente ronda','Press Next round'], el:'#nextRoundBtn', go:blinds },
+
+    { t:['Ciega Grande','Big Blind'], x:['Ahora piden <b>450 puntos</b>. Cada ciega exige más que la anterior.','Now it\'s <b>450 points</b>. Each blind asks for more than the last.'], a:['Pulsa Jugar','Press Play'], el:'.blindopt.now .play', go:()=>S.phase==='ronda', when:blinds, wait:500 },
+    { t:['Usa el tarot (1 de 2)','Use the tarot (1 of 2)'], x:['Primero se eligen las cartas que quieres mejorar. Tienes una pareja de dieces: perfecta.','First pick the cards you want to improve. You have a pair of tens: perfect.'], a:['Pulsa los dos dieces','Press both tens'], pick:TT, go:()=>chosen(TT), when:table, wait:900 },
+    { t:['Usa el tarot (2 de 2)','Use the tarot (2 of 2)'], x:['Y ahora se pulsa el tarot para aplicarlo.','Now press the tarot to apply it.'], a:['Pulsa el tarot','Press the tarot'], el:'#consSlots .joker', allow:'#consSlots .joker .jframe, #consSlots .joker .jname', go:()=>!S.consumables.length },
+    { t:['Cartas de Cristal','Glass cards'], x:['Esos dieces ya son de Cristal para el resto de la partida. Juntos dan <b class="tm">+8</b> al multiplicador, y tu Joker suma <b class="tm">+4</b> más.','Those tens are Glass for the rest of the run. Together they give <b class="tm">+8</b> to the multiplier, and your Joker adds <b class="tm">+4</b> more.'], el:()=>els(inHandNow(TT)), wait:900 },
+    { t:['Te toca','Your turn'], x:['Ahora juegas a tu aire. Me quedo aquí, a la izquierda. Si dudas, pulsa <b>Pista</b> y te marco qué jugar o qué descartar.<br><br>Y si no llegas, repetimos la ciega.','Now you play your own way. I\'ll stay here on the left. If you\'re unsure, press <b>Hint</b> and I\'ll mark what to play or discard.<br><br>If you don\'t make it, we\'ll replay the blind.'], face:1 },
+    { free:1, t:['Ciega Grande','Big Blind'], x:()=>left(), hint:1, go:cash },
+    { t:['¡Muy bien!','Well done!'], x:['Ciega Grande superada. Solo queda el jefe, y antes hay otra tienda.','Big Blind beaten. Only the boss is left, and there\'s one more shop first.'], a:['Pulsa Ir a la tienda','Press Go to shop'], el:'#toShopBtn', go:shop, when:cash, wait:900 },
+
+    { t:['Los planetas','Planets'], x:['Un planeta <b>sube de nivel una mano</b> para toda la partida. Júpiter mejora el Color: de <b class="tc">35</b> × <b class="tm">4</b> pasa a <b class="tc">50</b> × <b class="tm">6</b>.','A planet <b>levels up a hand</b> for the whole run. Jupiter improves the Flush: from <b class="tc">35</b> × <b class="tm">4</b> to <b class="tc">50</b> × <b class="tm">6</b>.'], a:['Pulsa el planeta para comprarlo','Press the planet to buy it'], el:'#shopitems .sitem:first-child', go:()=>have(S.consumables,'pl_color'), when:shop, wait:1000 },
+    { t:['Úsalo ya','Use it now'], x:['Los planetas no necesitan que elijas cartas, así que se pueden usar en cualquier momento.','Planets don\'t need you to pick cards, so you can use them at any time.'], a:['Pulsa el planeta','Press the planet'], el:'#consSlots .joker', allow:'#consSlots .joker .jframe, #consSlots .joker .jname', go:()=>S.handLevels.Color>1, wait:500 },
+    { t:['Compra a tu gusto','Shop your way'], x:['Gasta el resto como quieras o guárdalo. Un segundo Joker siempre ayuda contra un jefe.<br><br>Cuando acabes, pulsa <b>Siguiente ronda</b>.','Spend the rest however you like, or save it. A second Joker always helps against a boss.<br><br>When you\'re done, press <b>Next round</b>.'], el:'.shoppanel', wait:900 },
+    { free:1, shop:1, t:['La tienda es tuya','The shop is yours'], x:['Pasa el ratón por las cartas para leerlas. Cuando acabes, pulsa <b>Siguiente ronda</b>.','Hover over cards to read them. When you\'re done, press <b>Next round</b>.'], go:blinds },
+
+    { t:['El primer jefe','The first boss'], x:['El Eclipse deja <b>sin fichas a los Corazones</b>. Piden <b>600 puntos</b>.','The Eclipse makes <b>Hearts give no chips</b>. It asks for <b>600 points</b>.'], a:['Pulsa Jugar','Press Play'], el:'.blindopt.now', allow:'.blindopt.now .play', go:()=>S.phase==='ronda', when:blinds, wait:500 },
+    { t:['Cartas anuladas','Disabled cards'], x:['Las cartas oscuras con la <b>cruz roja</b> no suman fichas. Sirven para formar una mano, pero mejor usa las demás.','Dark cards with a <b>red cross</b> add no chips. They still count towards a hand, but the others are better.'], el:()=>els(S.hand.filter(isNulled)), when:table, wait:1500 },
+    { t:['Consejo','A tip'], x:['Tienes varias picas y el Color a nivel 2. Descarta los corazones y busca la quinta pica… o juega como prefieras.','You have several spades and a level 2 Flush. Discard the hearts and look for a fifth spade… or play however you like.'], el:()=>els(S.hand.filter(c=>c.suit.id==='S')) },
+    { free:1, t:['Jefe: El Eclipse','Boss: The Eclipse'], x:()=>left(), hint:1, go:cash },
+    { t:['¡Primer ante superado!','First ante beaten!'], x:()=>[
+        'Ya sabes jugar. A partir de aquí:<br><br>· Los objetivos crecen, así que <b>consigue Jokers</b> que se ayuden entre sí.<br>· Sube de nivel la mano que más juegues.<br>· Supera el <b>ante 8</b> para ganar.<br><br>'+(snap.run?'Tu partida guardada te espera en el menú. Si sigues con esta, <b>la sustituirá</b>.':'Puedes seguir con esta partida o volver al menú.'),
+        'You know how to play. From here on:<br><br>· Goals keep growing, so <b>find Jokers</b> that work well together.<br>· Level up the hand you play most.<br>· Beat <b>ante 8</b> to win.<br><br>'+(snap.run?'Your saved run is waiting in the menu. If you carry on with this one, <b>it will replace it</b>.':'You can carry on with this run or go back to the menu.')],
+      face:1, when:cash, wait:1200, btns:()=>{ const a=[['Seguir esta partida','Keep this run'],keep], b=[['Volver al menú','Back to menu'],()=>goTitle()]; return snap.run?[b,a]:[a,b]; } },
+  ];
+  const FAIL={ t:['Casi','So close'], x:['Te has quedado sin manos. En una partida normal habrías perdido, pero aquí repetimos la ciega.<br><br>Usa los <b>descartes</b> para buscar algo mejor antes de jugar, y la <b>Pista</b> si te atascas.','You ran out of hands. In a normal run you\'d have lost, but here we replay the blind.<br><br>Use your <b>discards</b> to look for something better before playing, and the <b>Hint</b> if you get stuck.'], face:1, btns:()=>[[['Repetir la ciega','Replay the blind'],()=>{ startRound(); set(STEPS[ix]); }]] };
+
+  let ix=0, st=null, on=false, t0=0, since=0, snap=null, raf=0, lang='', box, hole, last='', advice=null, marks=new Set();
+  const left=()=>{ if(advice) return advice; const n=num(Math.max(0,Math.ceil(S.target-S.roundScore))); return ['Te faltan <b>'+n+'</b> puntos. Elige cartas y juega, o descarta para cambiarlas.','You need <b>'+n+'</b> more points. Pick cards and play, or discard to swap them.']; };
+
+  function build(){
+    if(box) return;
+    hole=document.createElement('div'); hole.id='tutHole'; box=document.createElement('div'); box.id='tutBox'; box.setAttribute('role','dialog'); box.setAttribute('aria-live','polite');
+    document.body.append(hole,box);
+  }
+  function set(s){ st=s; on=false; t0=performance.now(); since=0; advice=null; marks=new Set(); hideTip(); }
+  function next(){ if(!tutOn) return; ix++; set(STEPS[ix]); }
+  function draw(){
+    lang=PREFS.lang; last='';
+    const btns=st.btns?st.btns():st.free?[]:st.go?[]:[[['Siguiente','Next'],next]];
+    box.className=(st.free?'dock':'')+(st.face?' face':''); box.innerHTML='<div class="tuthead">'+(st.free?'':`<i>${JOKER_ART.comodin}</i>`)+'<b></b></div><p></p>'+(st.a?'<div class="tutdo"></div>':'')+'<div class="tutbtns"></div>'+`<div class="tutbar"><i style="width:${Math.round((ix+1)/STEPS.length*100)}%"></i></div>`;
+    box.querySelector('.tuthead b').textContent=L(st.t); if(st.a) box.querySelector('.tutdo').textContent=L(st.a); text();
+    const row=box.querySelector('.tutbtns'), add=(txt,cls,fn)=>{ const b=document.createElement('button'); b.className=cls; b.textContent=L(txt); b.addEventListener('click',fn); row.append(b); };
+    if(!st.btns) add(['Salir del tutorial','Leave tutorial'],'tutquit',()=>goTitle());
+    if(st.hint) add(['Pista','Hint'],'tutnext',hint);
+    btns.forEach(([t,fn],i)=>add(t,'tutnext'+(i?' alt':''),fn));
+    box.style.display=hole.style.display='block'; if(st.free) hole.style.display='none';
+    box.animate([{opacity:0,scale:'.94'},{opacity:1,scale:'1'}],{duration:180,easing:'ease-out'});
+  }
+  function text(){ const h=L(st.x), p=box.querySelector('p'); if(p._h!==h){ p._h=h; p.innerHTML=h; last=''; } }
+  const targets=()=>st.pick?els(inHandNow(st.pick)):!st.el?[]:typeof st.el==='function'?st.el():q(st.el);
+  /* las cartas se balancean: para ellas vale su sitio en la mesa, no el dibujo */
+  function rect(el){ if(!el.matches('.card,.joker')) return el.getBoundingClientRect(); const p=FX.layoutPos(el), c=el.matches('.card'); return {left:p.x-(c?5:0),top:p.y-(c?24:4),right:p.x+el.offsetWidth+(c?5:0),bottom:p.y+el.offsetHeight+(c?12:4)}; }
+  function place(){
+    const W=innerWidth, H=innerHeight;
+    if(st.free){ // el ayudante ocupa el hueco del panel izquierdo
+      const a=q('#left .tilerow').pop().getBoundingClientRect(), b=$('infoBtn').getBoundingClientRect(), k=[a.left,a.bottom,a.width,b.top].map(Math.round).join()+box.offsetHeight; if(k===last) return; last=k;
+      box.style.width=a.width+'px'; box.style.left=a.left+'px'; const h=box.offsetHeight; box.style.top=Math.max(8,Math.min(a.bottom+10,b.top-h-8))+'px'; return; }
+    const l=targets().map(rect); let r=null;
+    if(l.length){ const pad=8; r={x:Math.max(3,Math.min(...l.map(o=>o.left))-pad),y:Math.max(3,Math.min(...l.map(o=>o.top))-pad)}; r.w=Math.min(W-3,Math.max(...l.map(o=>o.right))+pad)-r.x; r.h=Math.min(H-3,Math.max(...l.map(o=>o.bottom))+pad)-r.y; }
+    const k=(r?[r.x,r.y,r.w,r.h].map(v=>Math.round(v/2)).join():'no')+W+'x'+H; if(k===last) return; last=k;
+    box.style.width=''; hole.classList.toggle('none',!r);
+    const s=hole.style, set4=(x,y,w,h)=>{ s.left=x+'px'; s.top=y+'px'; s.width=w+'px'; s.height=h+'px'; }; if(r) set4(r.x,r.y,r.w,r.h); else set4(W/2,H/2,0,0);
+    const g=16, side=r?Math.floor(Math.max(r.x,W-r.x-r.w))-g-10:0; if(r && side>=230 && side<box.offsetWidth && Math.max(r.y,H-r.y-r.h)<box.offsetHeight+g+10) box.style.width=side+'px'; // al lado, aunque sea más estrecho
+    const w=box.offsetWidth, h=box.offsetHeight, cx=v=>Math.max(10,Math.min(W-w-10,v)), cy=v=>Math.max(10,Math.min(H-h-10,v));
+    let best=[cx((W-w)/2),cy((H-h)/2)];
+    if(r){ const mx=r.x+r.w/2-w/2, my=r.y+r.h/2-h/2, opts=[[mx,r.y-h-g],[r.x+r.w+g,my],[r.x-w-g,my],[mx,r.y+r.h+g]].map(([x,y])=>[cx(x),cy(y)]);
+      const over=([x,y])=>Math.max(0,Math.min(x+w,r.x+r.w)-Math.max(x,r.x))*Math.max(0,Math.min(y+h,r.y+r.h)-Math.max(y,r.y)); best=opts.reduce((a,b)=>over(b)<over(a)-1?b:a); }
+    box.style.left=best[0]+'px'; box.style.top=best[1]+'px';
+  }
+  function paint(){ const want=st&&on&&st.pick?new Set(inHandNow(st.pick).map(c=>c.uid)):marks; for(const [uid,el] of handEls) el.classList.toggle('tutpick',want.has(uid)&&!(st.pick&&S.selected.has(uid))); }
+  function tick(){
+    if(!tutOn) return; raf=requestAnimationFrame(tick); const now=performance.now();
+    if(!on){
+      const ok=st.when?st.when():!S.busy; if(!ok) since=0; else if(!since) since=now;
+      // si algo no llega nunca, el paso sale igualmente: que nadie se quede sin poder pulsar
+      if((ok && now-since>=ms(st.wait||60)) || (now-t0>15000 && !S.busy)){ on=true; if(st.enter) st.enter(); draw(); } else { box.style.display=hole.style.display='none'; paint(); return; }
+    }
+    if(st.go && st.go()){ paint.off=1; next(); box.style.display=hole.style.display='none'; paint(); return; }
+    if(lang!==PREFS.lang) draw();
+    if(st.free){ if(marks.size && [...marks].some(u=>!S.hand.some(c=>c.uid===u))){ marks=new Set(); advice=null; } text();
+      box.style.display=(innerWidth<861 && !table()) || document.querySelector('#menuOverlay.show,#setOverlay.show,#helpOverlay.show,#dvOverlay.show,#handsOverlay.show') ? 'none' : 'block'; }
+    if(box.style.display!=='none') place(); paint();
+  }
+
+  /* pista: la mejor mano que hay ahora o, si es floja, qué descartar */
+  function hint(){
+    if(!table()) return;
+    const h=S.hand, val=l=>{ const ev=evaluate(l), b=handBase(ev.type); let c=b.chips, m=b.mult+(have(S.jokers,'comodin')?4:0); for(const k of ev.scoring){ if(!isNulled(k)) c+=k.rank.chips; c+=(k.bonusChips||0)+(k.enh==='acero'?30:0); if(k.enh==='cristal') m+=4; } if(have(S.jokers,'tejado')) c+=30; if(have(S.jokers,'gemelos')&&/Pareja/.test(ev.type)) m*=3; return {v:bossBlocks(ev.type,l.length)?0:c*m,type:ev.type,l:ev.scoring}; };
+    let best={v:-1}; for(let b=1;b<1<<h.length;b++){ const l=h.filter((_,i)=>b>>i&1); if(l.length>5) continue; const r=val(l); if(r.v>best.v) best=r; }
+    const need=S.target-S.roundScore, weak=['Carta Alta','Pareja'].includes(best.type) && best.v*S.hands<need;
+    let out=null; if(weak && S.discards>0){
+      const suits=SUITS.map(s=>h.filter(c=>isSuit(c,s.id))).sort((a,b)=>b.length-a.length)[0], pairs=h.filter(c=>h.some(k=>k!==c&&k.rank.id===c.rank.id)), stay=suits.length>=4?suits:pairs.length?pairs:suits;
+      out=h.filter(c=>!stay.includes(c)).sort((a,b)=>a.rank.id-b.rank.id).slice(0,5); }
+    marks=new Set((out||best.l).map(c=>c.uid)); const n=T(best.type);
+    advice=out?['Aún no hay nada fuerte. <b>Descarta</b> las cartas marcadas y busca algo mejor.','Nothing strong yet. <b>Discard</b> the marked cards and look for something better.']:['Juega las cartas marcadas: hacen <b>'+n+'</b>.','Play the marked cards: they make a <b>'+n+'</b>.'];
+    S.selected.clear(); if(S.forced) S.selected.add(S.forced); renderHand(); updateSelInfo(); Sound.magic();
+  }
+
+  /* con un paso guiado en pantalla solo responde lo que toca */
+  function guard(e){
+    if(!tutOn || (on && st.free)) return; const t=e.target, inBox=t.closest && t.closest('#tutBox');
+    if(e.type==='keydown'){ if(e.key==='m'||e.key==='M'||e.key==='F5'||e.key==='F11'||e.ctrlKey||e.metaKey) return; e.preventDefault(); e.stopImmediatePropagation(); if((e.key==='Enter'||e.key===' ')&&on&&!e.repeat){ const b=box.querySelector('.tutnext'); if(b) b.click(); } return; }
+    if(inBox) return;
+    if(on && st.go && t.closest){ const ok=st.pick ? els(S.hand.filter(c=>st.pick.includes(c.rank.id+c.suit.id)||S.selected.has(c.uid))) : st.allow ? q(st.allow) : targets(); if(ok.some(o=>o.contains(t))) return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    if(e.type==='click' && on){ (hole.classList.contains('none')?box:hole).animate([{scale:'1'},{scale:'1.05'},{scale:'1'}],{duration:240}); }
+  }
+  for(const k of ['pointerdown','mousedown','touchstart','click','dblclick','keydown']) addEventListener(k,guard,{capture:true,passive:false});
+
+  const RUN=['menuOverlay','dvOverlay','shopOverlay','packOverlay','blindOverlay','winOverlay','handsOverlay','endOverlay'];
+  function start(){
+    if(tutOn) return; if(playing()){ if(S.busy){ deny(T('Termina la mano primero')); return; } goTitle(); }
+    snap={run:runActive?JSON.stringify(runData()):null, profile:JSON.stringify(PROFILE)}; saveRun();
+    tutOn=true; runActive=resumePending=false; RUN.forEach(hide); closeWindows(); refreshTitle(); build(); ix=0; set(STEPS[0]); cancelAnimationFrame(raf); raf=requestAnimationFrame(tick);
+  }
+  const profileBack=()=>{ for(const k in PROFILE) delete PROFILE[k]; Object.assign(PROFILE,JSON.parse(snap.profile)); };
+  function close(){ tutOn=false; cancelAnimationFrame(raf); marks=new Set(); for(const el of handEls.values()) el.classList.remove('tutpick'); box.style.display=hole.style.display='none'; }
+  /* salir: vuelve todo a como estaba antes de empezar */
+  function quit(){ close(); RUN.forEach(hide); profileBack(); FLAME.set(0); FX.resetMoney(); if(!snap.run || !loadRun(JSON.parse(snap.run))){ newGame(); S._sortMode='rank'; runActive=resumePending=false; } render(); }
+  /* seguir: la partida de práctica pasa a ser una normal, con su propia semilla */
+  function keep(){ close(); profileBack(); PROFILE.runs++; S.seed=newSeed(); S.rng={}; saveProfile(); render(); refreshTitle(); saveRun(); toast(L(['¡Suerte!','Good luck!'])); }
+
+  /* preparación de la partida: la llaman startRun, startRound y rollShop */
+  return { start, quit, skip(n){ ix=n; set(STEPS[n]); }, // skip: para las pruebas
+    fail(){ set(FAIL); },
+    run(){ S.seeded=false; S._pendingBoss='corazones_debiles'; },
+    deal(){ const l=(DEAL[S.blindType]||'').split(' ').map(k=>S.drawPile.find(c=>c.rank.id+c.suit.id===k)).filter(Boolean); S.drawPile=S.drawPile.filter(c=>!l.includes(c)).concat(l.reverse()); },
+    stock(){ const J=id=>({type:'joker',data:findById(JOKER_POOL,id)}), C=id=>({type:'consumable',data:findById(CONS_ALL(),id)});
+      if(S.rerolls) return; S.shop.items=(S.round===1?[J('comodin'),J('tejado'),C('tr_cristal')]:[C('pl_color'),J('gemelos'),J('tejado'),C('tr_pluma')]).map(o=>({...o,price:o.data.price})); },
+  };
+})();
+$('tutBtn').addEventListener('click',()=>TUT.start());
 
 /* init */
 if(!loadRun()){ newGame(); S._sortMode='rank'; }
